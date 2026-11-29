@@ -120,10 +120,10 @@
 <link rel="stylesheet" href="/assets/project-views.css?v=2">
 <link rel="stylesheet" href="/assets/design-system.css?v=2">
 <link rel="stylesheet" href="/assets/hero.css?v=2">
-<link rel="stylesheet" href="/assets/components.css?v=15">
+<link rel="stylesheet" href="/assets/components.css?v=16">
 <link rel="stylesheet" href="/assets/liquid-glass.css?v=3">
 <script src="/assets/design-system.js?v=2"></script>
-<script src="/assets/i18n.js?v=13"></script>
+<script src="/assets/i18n.js?v=14"></script>
 <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -768,7 +768,84 @@
           </a>
         </li>
         <li class="work" id="project-netfoto" data-profile="netfoto" data-domain="event" data-plat="web" data-project-slug="netfoto">
-          <a class="work-link" href="/du-an/netfoto" data-demo="https://netrace.vn/giai-chay" data-code="NS-13" data-images="/assets/feat/nf-1.jpg,/assets/feat/nf-2.jpg,/assets/feat/nf-3.jpg,/assets/feat/nf-4.jpg,/assets/feat/nf-5.jpg,/assets/feat/nf-6.jpg,/assets/feat/nf-7.jpg,/assets/feat/nf-8.jpg,/assets/feat/nf-9.jpg,/assets/feat/nf-10.jpg,/assets/feat/nf-11.jpg,/assets/feat/nf-12.jpg,/assets/feat/nf-13.jpg,/assets/feat/nf-14.jpg,/assets/feat/nf-15.jpg">
+          <template id="NS-13-story">
+            <div class="nr-landing">
+              <nav class="nr-story-tabs" aria-label="Mục lục NetFoto" data-i18n-aria="nf.detail.index">
+                <ul class="nr-landing-index">
+                  <li><button type="button" data-story-jump="overview" aria-current="location"><span data-i18n="nf.detail.tab.overview">Tổng quan</span></button></li>
+                  <li><button type="button" data-story-jump="journey"><span data-i18n="nf.detail.tab.journey">Luồng sử dụng</span></button></li>
+                  <li><button type="button" data-story-jump="results"><span data-i18n="nf.detail.tab.results">Thông số</span></button></li>
+                  <li><button type="button" data-story-jump="screens"><span data-i18n="nf.detail.tab.screens">Thư viện màn hình</span></button></li>
+                </ul>
+              </nav>
+              <header class="nr-landing-hero nf-landing-hero" data-story-section="overview" tabindex="-1">
+                <div>
+                  <p class="nr-landing-role">NetSpace · NetFoto</p>
+                  <h3><span data-i18n="nf.detail.title">Tìm ảnh sự kiện bằng một tấm selfie</span></h3>
+                  <p><span data-i18n="nf.detail.lead">Ban tổ chức tải ảnh theo lô. Người tham dự dùng selfie để tìm, xem và tải ảnh của mình.</span></p>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-primary" data-story-jump="journey"><span data-i18n="nf.detail.flowCta">Xem luồng sử dụng</span></button>
+                    <a class="btn btn-secondary" href="/du-an/netrace"><span data-i18n="nf.detail.netrace">Xem ứng dụng tại NetRace</span></a>
+                  </div>
+                </div>
+                <figure class="nr-landing-cover">
+                  <a href="/assets/products/netfoto.png" data-story-preview="overview"><img src="/assets/products/netfoto.png" width="2500" height="1589" alt="Tổng quan NetFoto trên desktop và mobile" data-i18n-alt="nf.detail.cover" loading="lazy" decoding="async"></a>
+                </figure>
+              </header>
+
+              <section class="nr-landing-section" data-story-section="journey" tabindex="-1">
+                <h3><span data-i18n="nf.detail.flow">Từ album sự kiện đến ảnh của bạn</span></h3>
+                <div class="nr-landing-grid">
+                  <article class="nr-landing-card">
+                    <a class="nr-landing-frame" href="/assets/feat/nf-13.jpg" data-story-preview="image-13"><img src="/assets/feat/nf-13.jpg" width="1485" height="812" alt="Màn hình cấu hình sự kiện và album NetFoto" data-i18n-alt="nf.detail.setup.alt" loading="lazy" decoding="async"></a>
+                    <div>
+                      <h4 class="nf-card-title"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nf.detail.setup">Tạo album</span></h4>
+                      <ol class="nr-flow-diagram"><li><span data-i18n="nf.detail.setup.step0">Thông tin</span></li><li><span data-i18n="nf.detail.setup.step1">Ảnh bìa</span></li><li><span data-i18n="nf.detail.setup.step2">Link album</span></li></ol>
+                    </div>
+                  </article>
+                  <article class="nr-landing-card">
+                    <a class="nr-landing-frame" href="/assets/feat/nf-14.jpg" data-story-preview="image-14"><img src="/assets/feat/nf-14.jpg" width="2964" height="1502" alt="Màn hình tải ảnh theo lô và tiến độ xử lý NetFoto" data-i18n-alt="nf.detail.upload.alt" loading="lazy" decoding="async"></a>
+                    <div>
+                      <h4 class="nf-card-title"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg><span data-i18n="nf.detail.upload">Tải và xử lý ảnh</span></h4>
+                      <ol class="nr-flow-diagram"><li><span data-i18n="nf.detail.upload.step0">Tải theo lô</span></li><li><span data-i18n="nf.detail.upload.step1">Nhận diện</span></li><li><span data-i18n="nf.detail.upload.step2">Theo dõi</span></li></ol>
+                    </div>
+                  </article>
+                  <article class="nr-landing-card">
+                    <a class="nr-landing-frame" href="/assets/feat/nf-7.jpg" data-story-preview="image-7"><img src="/assets/feat/nf-7.jpg" width="2970" height="1624" alt="Màn hình chọn selfie để tìm ảnh NetFoto" data-i18n-alt="nf.detail.search.alt" loading="lazy" decoding="async"></a>
+                    <div>
+                      <h4 class="nf-card-title"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="nf.detail.search">Tìm ảnh bằng selfie</span></h4>
+                      <ol class="nr-flow-diagram"><li><span data-i18n="nf.detail.search.step0">Chọn selfie</span></li><li><span data-i18n="nf.detail.search.step1">Ghép ảnh</span></li><li><span data-i18n="nf.detail.search.step2">Xem kết quả</span></li></ol>
+                    </div>
+                  </article>
+                  <article class="nr-landing-card">
+                    <a class="nr-landing-frame" href="/assets/feat/nf-10.jpg" data-story-preview="image-10"><img src="/assets/feat/nf-10.jpg" width="2984" height="1542" alt="Màn hình chọn ảnh tải về trên NetFoto" data-i18n-alt="nf.detail.download.alt" loading="lazy" decoding="async"></a>
+                    <div>
+                      <h4 class="nf-card-title"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="nf.detail.download">Xem và tải ảnh</span></h4>
+                      <ol class="nr-flow-diagram"><li><span data-i18n="nf.detail.download.step0">Chọn ảnh</span></li><li><span data-i18n="nf.detail.download.step1">Watermark</span></li><li><span data-i18n="nf.detail.download.step2">Tải xuống</span></li></ol>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <section class="nr-landing-section" data-story-section="results" tabindex="-1">
+                <h3><span data-i18n="nf.detail.specs">NetFoto qua 5 con số</span></h3>
+                <p id="nf-spec-heading" class="nr-result-sample"><span data-i18n="nf.detail.scope">Tính năng và giới hạn gói miễn phí</span></p>
+                <dl class="nr-result-visual" aria-labelledby="nf-spec-heading">
+                  <div><dt><span data-i18n="nf.detail.selfie">Selfie để tìm ảnh</span></dt><dd class="nr-result-figure">1</dd></div>
+                  <div><dt><span data-i18n="nf.detail.featured">Ảnh nổi bật tối đa</span></dt><dd class="nr-result-figure">12</dd></div>
+                  <div><dt><span data-i18n="nf.detail.resolution">Cạnh dài khi tải</span></dt><dd class="nr-result-figure"><span data-i18n="nf.detail.resolution.value">2.048 px</span></dd></div>
+                  <div><dt><span data-i18n="nf.detail.free">Ảnh trong gói miễn phí</span></dt><dd class="nr-result-figure"><span data-i18n="nf.detail.free.value">1.000</span></dd></div>
+                  <div><dt><span data-i18n="nf.detail.duration">Lưu trữ gói miễn phí</span></dt><dd class="nr-result-figure"><span data-i18n="nf.detail.duration.value">10 ngày</span></dd></div>
+                </dl>
+              </section>
+
+              <h3 class="nr-landing-gallery-title" data-story-section="screens" tabindex="-1"><span data-i18n="nf.detail.screens">Thư viện màn hình sản phẩm</span></h3>
+              <div hidden>
+                <div data-preview-note="overview"><p data-story-copy="intro"></p><p data-story-copy="audience"></p></div>
+              </div>
+            </div>
+          </template>
+          <a class="work-link" href="/du-an/netfoto" data-demo="" data-code="NS-13" data-images="/assets/feat/nf-1.jpg,/assets/feat/nf-2.jpg,/assets/feat/nf-3.jpg,/assets/feat/nf-4.jpg,/assets/feat/nf-5.jpg,/assets/feat/nf-6.jpg,/assets/feat/nf-7.jpg,/assets/feat/nf-8.jpg,/assets/feat/nf-9.jpg,/assets/feat/nf-10.jpg,/assets/feat/nf-11.jpg,/assets/feat/nf-12.jpg,/assets/feat/nf-13.jpg,/assets/feat/nf-14.jpg,/assets/feat/nf-15.jpg" data-image-ratios="1485/812|1485/812|1485/812|1485/812|1485/812|1485/812|2970/1624|2930/1624|2970/1624|2984/1542|2930/1624|1485/812|1485/812|2964/1502|1485/812">
             <span class="work-media"><img src="/assets/thumb/netfoto.jpg" width="1616" height="1264" alt="NetFoto" loading="lazy" decoding="async"><span class="work-code">NS-13</span></span>
             <span class="work-body"><b class="work-title">NetFoto</b><span class="work-sub" data-i18n="profile.netfoto">Tìm ảnh sự kiện bằng selfie với AI nhận diện khuôn mặt.</span><span class="work-tags"><span class="badge">NetSpace</span><span class="badge badge-neutral" data-i18n="ns.aEvent">Sự kiện</span><span class="badge badge-neutral">Desktop · Mobile</span></span></span>
           </a>
@@ -1050,7 +1127,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="/assets/details.js?v=5"></script>
-<script src="/assets/site.js?v=9"></script>
+<script src="/assets/site.js?v=10"></script>
 <script src="/assets/project-views.js?v=2"></script>
 </body>
 </html>

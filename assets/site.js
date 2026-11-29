@@ -338,17 +338,25 @@
         }
         if (!template) return false;
         var content = template.content.cloneNode(true);
-        var copy = Object.assign({}, detail.story, {
-          intro: detail.d, problem: detail.problem,
-          pilotNumber: detail.s[0][0], pilotLabel: detail.s[0][1],
-          photoNumber: detail.s[1][0], photoLabel: detail.s[1][1]
-        });
-        ['before', 'during', 'after', 'passport'].forEach(function (phase, index) {
-          var text = detail.f[index];
-          copy[phase] = text.slice(text.indexOf(': ') + 2);
-        });
+        var copy = Object.assign({ intro: detail.d, audience: detail.a, problem: detail.problem }, detail.story);
+        if (key === 'pc-race') {
+          copy.pilotNumber = detail.s[0][0]; copy.pilotLabel = detail.s[0][1];
+          copy.photoNumber = detail.s[1][0]; copy.photoLabel = detail.s[1][1];
+          ['before', 'during', 'after', 'passport'].forEach(function (phase, index) {
+            var text = detail.f[index];
+            copy[phase] = text.slice(text.indexOf(': ') + 2);
+          });
+        }
         content.querySelectorAll('[data-story-copy]').forEach(function (element) {
           element.textContent = copy[element.dataset.storyCopy];
+        });
+        if (detail.fi) detail.fi.forEach(function (imageIndex, index) {
+          var body = document.createElement('div'), text = document.createElement('p');
+          body.hidden = true;
+          body.dataset.previewNote = 'image-' + (imageIndex + 1);
+          text.textContent = detail.f[index];
+          body.appendChild(text);
+          $('.nr-landing', content).appendChild(body);
         });
         I18N.translate(content);
         if (vStoryNav) vStoryNav.appendChild($('.nr-story-tabs', content));
@@ -551,7 +559,8 @@
         if (window.nsTrack) nsTrack('Project Viewed', { code: a.getAttribute('data-code'), title: a.querySelector('.work-title').textContent, source: 'list' });
         setInfo(a.getAttribute('data-code'));
         setDemo(a.hasAttribute('data-demo') ? a.getAttribute('data-demo') : a.getAttribute('href'));
-        vEl.col.classList.remove('is-feat');
+        var hasStory = vStory && !vStory.hidden;
+        vEl.col.classList.toggle('is-feat', Boolean(hasStory));
         vIdx = workLinks.indexOf(a);
         fill(a);
         var title = a.querySelector('.work-title').textContent;
@@ -570,6 +579,7 @@
         }
         // data-rows="3-5,6-8": gom các ảnh (đánh số từ 1) thành một hàng nhiều cột
         var rows = (a.getAttribute('data-rows') || '').split(',').filter(Boolean).map(function (r) { var b = r.split('-'); return [Number(b[0]), Number(b[1] || b[0])]; });
+        var ratios = (a.getAttribute('data-image-ratios') || '').split('|');
         var rowEl = null, rowEnd = 0;
         (a.getAttribute('data-images') || '').split(',').filter(Boolean).forEach(function (f, i) {
           var n = i + 1;
@@ -579,6 +589,19 @@
           img.alt = title + ' — ' + (I18N.lang === 'en' ? 'image ' : 'ảnh ') + n;
           img.decoding = 'async';
           if (i > 1) img.loading = 'lazy';
+          if (hasStory) {
+            var figure = document.createElement('figure'), caption = document.createElement('figcaption');
+            figure.className = 'vw-fig';
+            img.dataset.previewNote = 'image-' + n;
+            if (ratios[i]) {
+              var size = ratios[i].split('/');
+              img.width = Number(size[0]); img.height = Number(size[1]);
+            }
+            caption.textContent = img.alt;
+            figure.appendChild(img); figure.appendChild(caption);
+            vEl.col.appendChild(figure);
+            return;
+          }
           if (!rowEl) {
             var r = rows.filter(function (x) { return x[0] === n; })[0];
             if (r && r[1] > r[0]) { rowEl = document.createElement('div'); rowEl.className = 'vw-row'; rowEl.style.setProperty('--cols', r[1] - r[0] + 1); rowEnd = r[1]; vEl.col.appendChild(rowEl); }
