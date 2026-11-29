@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/du-an/:slug", "destination": "/du-an" }
+  ],
   "redirects": [
     { "source": "/pm-po", "destination": "/", "permanent": false },
     { "source": "/pm", "destination": "/", "permanent": false }

@@ -238,6 +238,21 @@
       var vIdx = 0, lastFocus = null, vMode = 'works', fIdx = 0;
       var pcards = $$('.pcard');
       var vEl = { code: $('#vw-code'), title: $('#vw-title'), sub: $('#vw-sub'), col: $('#vw-col'), scroll: $('#vw-scroll'), count: $('#vw-count') };
+      var projectPage = viewer.hasAttribute('data-project-page');
+      var projectRoutes = new Map();
+      if (projectPage) $$('[data-project-slug]').forEach(function (card) {
+        projectRoutes.set(card.dataset.projectSlug, card);
+      });
+      function routeSlug() {
+        var match = /^\/du-an\/([a-z0-9-]+)\/?$/.exec(location.pathname);
+        return match && match[1];
+      }
+      function setProjectRoute(card) {
+        if (!projectPage || !card || routeSlug() === card.dataset.projectSlug) return;
+        var path = '/du-an/' + card.dataset.projectSlug + location.search;
+        if (viewer.open) history.replaceState(history.state, '', path);
+        else history.pushState({ qkProject: true }, '', path);
+      }
       function visibleWorks() { return workLinks.filter(function (a) { return !a.closest('.work').hidden; }); }
       function fill(a) {
         var list = visibleWorks();
@@ -272,13 +287,42 @@
       /* Mô tả + con số của sản phẩm ở đầu trang xem trước */
       var vInfo = $('#vw-info'), vInfoD = $('#vw-info-d'), vStats = $('#vw-stats'), vInfoR = $('#vw-info-r'), vProfile = $('#vw-profile'), vKey = null;
       var vStory = $('#vw-story');
-      if (vStory) vStory.addEventListener('click', function (event) {
+      var vStoryNav = $('#vw-story-nav');
+      var storyFrame = 0;
+      function updateStoryTab() {
+        storyFrame = 0;
+        var tabs = vStoryNav && $('.nr-story-tabs', vStoryNav);
+        if (!tabs || vStory.hidden) return;
+        var edge = tabs.getBoundingClientRect().bottom + 26;
+        var active = 'overview';
+        $$('[data-story-section]', vStory).forEach(function (section) {
+          if (section.getBoundingClientRect().top <= edge) active = section.dataset.storySection;
+        });
+        $$('[data-story-jump]', tabs).forEach(function (button) {
+          if (button.dataset.storyJump !== active) {
+            button.removeAttribute('aria-current');
+          } else if (!button.hasAttribute('aria-current')) {
+            button.setAttribute('aria-current', 'location');
+            var item = button.getBoundingClientRect(), rail = tabs.getBoundingClientRect();
+            if (item.right > rail.right) tabs.scrollLeft += item.right - rail.right + 8;
+            if (item.left < rail.left) tabs.scrollLeft += item.left - rail.left - 8;
+          }
+        });
+      }
+      if (vStory) vEl.scroll.addEventListener('scroll', function () {
+        if (!vStory.hidden && !storyFrame) storyFrame = requestAnimationFrame(updateStoryTab);
+      }, { passive: true });
+      if (vStory) vEl.scroll.addEventListener('click', function (event) {
+        var preview = event.target.closest('[data-story-preview]');
+        if (preview && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+          event.preventDefault();
+          lbOpen(preview);
+          return;
+        }
         var button = event.target.closest('[data-story-jump]');
         if (!button) return;
         var section = vStory.querySelector('[data-story-section="' + button.dataset.storyJump + '"]');
         if (!section) return;
-        var index = button.closest('[data-story-index]');
-        if (index && matchMedia('(max-width: 900px)').matches) index.open = false;
         section.focus({ preventScroll: true });
         section.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'start' });
       });
@@ -288,6 +332,10 @@
         var template = detail && document.getElementById(key + '-story');
         vStory.hidden = !template;
         vStory.replaceChildren();
+        if (vStoryNav) {
+          vStoryNav.hidden = !template;
+          vStoryNav.replaceChildren();
+        }
         if (!template) return false;
         var content = template.content.cloneNode(true);
         var copy = Object.assign({}, detail.story, {
@@ -304,8 +352,7 @@
           element.textContent = copy[element.dataset.storyCopy];
         });
         I18N.translate(content);
-        var index = content.querySelector('[data-story-index]');
-        if (index) index.open = matchMedia('(min-width: 901px)').matches;
+        if (vStoryNav) vStoryNav.appendChild($('.nr-story-tabs', content));
         vStory.appendChild(content);
         return true;
       }
@@ -418,8 +465,9 @@
         vEl.sub.textContent = card.querySelector('.pc-lead').textContent;
         setCount(seqPos({ p: card }));
       }
-      function openFeat(i, start) {
+      function openFeat(i, start, fromRoute) {
         vMode = 'feat'; fIdx = i;
+        if (!fromRoute) setProjectRoute(pcards[i]);
         if (window.nsTrack) nsTrack('Project Viewed', { code: pcards[i].getAttribute('aria-labelledby'), title: pcards[i].querySelector('.pc-name').textContent, source: 'featured' });
         setInfo(pcards[i].getAttribute('aria-labelledby'));
         var live = pcards[i].querySelector('.pc-live');
@@ -437,11 +485,14 @@
           coverFigure.appendChild(coverImage); coverFigure.appendChild(coverCaption); vEl.col.appendChild(coverFigure);
         }
         var tabs = [].slice.call(card.querySelectorAll('.feat-item'));
+        var notes = { 'ft-race-6': 'passport', 'ft-race-2': 'after', 'ft-race-3': 'after', 'ft-race-4': 'before', 'ft-race-5': 'during', 'ft-race-1': 'roadmap' };
         var target = null;
         tabs.forEach(function (t, k) {
           var src = document.getElementById(t.getAttribute('aria-controls'));
           var fig = document.createElement('figure'); fig.className = 'vw-fig';
           var img = new Image(); img.src = src.getAttribute('src'); img.alt = src.alt; img.decoding = 'async';
+          img.tabIndex = 0; img.setAttribute('role', 'button');
+          if (notes[t.id]) img.dataset.previewNote = notes[t.id];
           if (src.hasAttribute('width') && src.hasAttribute('height')) {
             img.width = src.width;
             img.height = src.height;
@@ -457,6 +508,8 @@
             var bits = pair.split('~'), label = (window.I18N && I18N.lang === 'en' && I18N.t && I18N.t(exk[j])) || bits[1];
             var f2 = document.createElement('figure'); f2.className = 'vw-fig';
             var im2 = new Image(); im2.src = bits[0]; im2.alt = label; im2.decoding = 'async'; im2.loading = 'lazy';
+            im2.tabIndex = 0; im2.setAttribute('role', 'button');
+            if (notes[t.id]) im2.dataset.previewNote = /\/nr-detect\.jpg$/.test(bits[0]) ? 'decision' : notes[t.id];
             if (ratios[j]) {
               var size = ratios[j].split('/');
               im2.width = Number(size[0]);
@@ -477,7 +530,11 @@
       }
       pcards.forEach(function (card, i) {
         var detail = card.querySelector('[data-open-featured]');
-        if (detail) detail.addEventListener('click', function () { openFeat(i, 0); });
+        if (detail) detail.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          openFeat(i, 0);
+        });
         var view = card.querySelector('.br-view');
         if (!view) return;
         function go() {
@@ -488,8 +545,10 @@
         view.addEventListener('click', go);
         view.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       });
-      function openWork(a) {
+      function openWork(a, fromRoute) {
         vMode = 'works';
+        var card = a.closest('.work');
+        if (!fromRoute) setProjectRoute(card);
         if (window.nsTrack) nsTrack('Project Viewed', { code: a.getAttribute('data-code'), title: a.querySelector('.work-title').textContent, source: 'list' });
         setInfo(a.getAttribute('data-code'));
         setDemo(a.hasAttribute('data-demo') ? a.getAttribute('data-demo') : a.getAttribute('href'));
@@ -498,13 +557,26 @@
         fill(a);
         var title = a.querySelector('.work-title').textContent;
         vEl.col.innerHTML = '';
+        if (projectPage && card.classList.contains('is-locked')) {
+          var pending = document.createElement('p');
+          pending.className = 'vw-project-pending';
+          pending.textContent = $('.work-lock span', card).textContent.trim();
+          vEl.col.appendChild(pending);
+          if (vInfo && vInfo.hidden) {
+            var summary = document.createElement('p');
+            summary.className = 'vw-project-pending';
+            summary.textContent = vEl.sub.textContent;
+            vEl.col.appendChild(summary);
+          }
+        }
         // data-rows="3-5,6-8": gom các ảnh (đánh số từ 1) thành một hàng nhiều cột
         var rows = (a.getAttribute('data-rows') || '').split(',').filter(Boolean).map(function (r) { var b = r.split('-'); return [Number(b[0]), Number(b[1] || b[0])]; });
         var rowEl = null, rowEnd = 0;
         (a.getAttribute('data-images') || '').split(',').filter(Boolean).forEach(function (f, i) {
           var n = i + 1;
           var img = new Image();
-          img.src = /^(https?:|assets\/)/.test(f) ? f : CDN + f;
+          img.src = /^(https?:|\/?assets\/)/.test(f) ? f : CDN + f;
+          img.tabIndex = 0; img.setAttribute('role', 'button');
           img.alt = title + ' — ' + (I18N.lang === 'en' ? 'image ' : 'ảnh ') + n;
           img.decoding = 'async';
           if (i > 1) img.loading = 'lazy';
@@ -527,35 +599,65 @@
         if (nx.p) openFeat(pcards.indexOf(nx.p), 0); else openWork(nx.w);
       }
       /* Bấm ảnh trong trang xem trước để xem toàn màn hình; ← → chuyển ảnh, Esc đóng */
-      var lb = document.createElement('div'), lbImg = new Image(), lbCap = document.createElement('p'), lbList = [], lbIdx = 0;
+      var lb = document.createElement('div'), lbImg = new Image(), lbCap = document.createElement('h3'), lbList = [], lbIdx = 0, lbTrigger;
       lb.className = 'vw-lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
       lb.innerHTML = '<button class="btn btn-icon vw-lb-close" type="button" aria-label="Đóng"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>' +
         '<button class="btn btn-icon vw-lb-nav" type="button" data-lb="-1" aria-label="Ảnh trước"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>' +
-        '<div class="vw-lb-stage"></div>' +
+        '<div class="vw-lb-main"><div class="vw-lb-stage"></div><aside class="vw-lb-info"><div class="vw-lb-notes"></div></aside></div>' +
         '<button class="btn btn-icon vw-lb-nav" type="button" data-lb="1" aria-label="Ảnh sau"><svg class="ico" aria-hidden="true"><use href="#i-chev-r"/></svg></button>';
       lbCap.className = 'vw-lb-cap';
+      lbCap.id = 'vw-preview-title';
+      lb.setAttribute('aria-labelledby', lbCap.id);
       lb.querySelector('.vw-lb-stage').appendChild(lbImg);
-      lb.appendChild(lbCap);
+      var lbNotes = $('.vw-lb-notes', lb);
+      lbNotes.before(lbCap);
       viewer.appendChild(lb);
       function lbShow(k) {
         lbIdx = (k + lbList.length) % lbList.length;
-        var im = lbList[lbIdx], fc = im.closest('figure') && im.closest('figure').querySelector('figcaption');
-        lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
-        lbCap.textContent = (fc ? fc.textContent + ' · ' : '') + (lbIdx + 1) + ' / ' + lbList.length;
+        var item = lbList[lbIdx], im = item.matches('img') ? item : $('img', item);
+        var figure = item.closest('figure'), caption = figure && $('figcaption', figure);
+        lbImg.src = item.href || (im.currentSrc || im.src);
+        lbImg.alt = im ? im.alt : item.textContent.trim();
+        lbCap.textContent = caption ? caption.textContent.trim() : lbImg.alt;
+        var key = item.dataset.storyPreview || item.dataset.previewNote;
+        var note = key && vStory && !vStory.hidden && vStory.querySelector('[data-preview-note="' + key + '"]');
+        lbNotes.replaceChildren();
+        if (note) {
+          var content = note.cloneNode(true);
+          lbNotes.append.apply(lbNotes, Array.from(content.childNodes));
+        } else {
+          var description = document.createElement('p');
+          description.textContent = vInfo && !vInfo.hidden ? vInfoD.textContent : vEl.sub.textContent;
+          lbNotes.appendChild(description);
+        }
+        $('.vw-lb-info', lb).scrollTop = 0;
         lb.querySelector('.vw-lb-stage').scrollTop = 0;
       }
-      function lbOpen(im) {
-        lbList = $$('img', vEl.col);
+      function lbOpen(trigger) {
+        lbTrigger = trigger;
+        lbList = trigger.matches('[data-story-preview]') ? $$('[data-story-preview]', vStory) : $$('img', vEl.col);
         lb.hidden = false; viewer.classList.add('lb-open');
-        lbShow(lbList.indexOf(im));
+        Array.from(viewer.children).forEach(function (part) { if (part !== lb) part.inert = true; });
+        lbShow(lbList.indexOf(trigger));
         lb.querySelector('.vw-lb-close').focus();
       }
-      function lbClose() { lb.hidden = true; viewer.classList.remove('lb-open'); }
+      function lbClose() {
+        if (lb.hidden) return;
+        lb.hidden = true;
+        viewer.classList.remove('lb-open');
+        Array.from(viewer.children).forEach(function (part) { if (part !== lb) part.inert = false; });
+        if (viewer.open && lbTrigger && lbTrigger.isConnected) lbTrigger.focus({ preventScroll: true });
+      }
       vEl.col.addEventListener('click', function (e) { var im = e.target.closest('img'); if (im) lbOpen(im); });
+      vEl.col.addEventListener('keydown', function (e) {
+        if (e.target.matches('img') && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); lbOpen(e.target);
+        }
+      });
       lb.addEventListener('click', function (e) {
         var nav = e.target.closest('[data-lb]');
         if (nav) lbShow(lbIdx + Number(nav.getAttribute('data-lb')));
-        else if (e.target.closest('.vw-lb-close') || !e.target.closest('img')) lbClose();
+        else if (e.target.closest('.vw-lb-close') || e.target === lb || e.target.matches('.vw-lb-stage')) lbClose();
       });
       viewer.addEventListener('cancel', function (e) { if (!lb.hidden) { e.preventDefault(); lbClose(); } });
       workLinks.forEach(function (a) {
@@ -566,14 +668,51 @@
       });
       $$('[data-vw]', viewer).forEach(function (b) { b.addEventListener('click', function () { step(Number(b.getAttribute('data-vw'))); }); });
       $('.vw-close', viewer).addEventListener('click', function () { viewer.close(); });
-      viewer.addEventListener('close', function () { lbClose(); document.body.classList.remove('vw-lock'); if (lastFocus) lastFocus.focus(); });
+      viewer.addEventListener('close', function () {
+        lbClose(); document.body.classList.remove('vw-lock');
+        if (projectPage && routeSlug()) {
+          if (history.state && history.state.qkProject) history.back();
+          else history.replaceState(null, '', '/du-an' + location.search);
+        }
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      });
       viewer.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lb.hidden) {
+          e.preventDefault();
+          lbClose();
+          return;
+        }
+        if (e.target.closest('.nr-story-tabs, .vw-lb-info')) return;
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
         e.preventDefault();
         if (!lb.hidden) lbShow(lbIdx + d); else step(d);
       });
       document.addEventListener('langchange', function () { if (viewer.open) { if (vMode === 'feat') fillFeat(fIdx); else fill(workLinks[vIdx]); } });
+      if (projectPage) {
+        var share = $('.vw-share', viewer), shareStatus = $('#vw-share-status');
+        share.addEventListener('click', function () {
+          var link = location.origin + location.pathname + location.search;
+          function showLink() { window.prompt(I18N.lang === 'en' ? 'Project link' : 'Link dự án', link); }
+          if (!navigator.clipboard) { showLink(); return; }
+          navigator.clipboard.writeText(link).then(function () {
+            shareStatus.textContent = I18N.lang === 'en' ? 'Project link copied' : 'Đã sao chép link dự án';
+            share.classList.add('is-copied');
+            setTimeout(function () { share.classList.remove('is-copied'); }, 1400);
+          }, showLink);
+        });
+        function openRoute() {
+          var card = projectRoutes.get(routeSlug());
+          if (!card) {
+            if (viewer.open) viewer.close();
+            return;
+          }
+          if (card.matches('.pcard')) openFeat(pcards.indexOf(card), 0, true);
+          else openWork($('a.work-link', card), true);
+        }
+        window.addEventListener('popstate', openRoute);
+        openRoute();
+      }
     }
   }
 
