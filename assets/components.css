@@ -316,6 +316,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-cover { grid-area:cover; margin:0; }
 .nr-landing-cover figcaption { margin-top:8px; color:var(--muted-foreground); font-size:13px; }
 .viewer[data-project-page] .vw-bar { gap:8px; padding:6px var(--gutter); }
+.viewer[data-project-page]:has(.vw-story-nav:not([hidden])) .vw-bar { border-block-end:0; }
 .viewer[data-project-page] .vw-avatar { width:32px; height:32px; }
 .viewer[data-project-page] .vw-code { font-size:12px; line-height:16px; }
 .viewer[data-project-page] .vw-titles h2 { line-height:22px; }
@@ -329,7 +330,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   z-index:6;
   top:0;
   margin-inline:calc(0px - var(--story-gutter));
-  padding-block:8px 6px;
+  padding-block-end:6px;
   background:var(--background);
 }
 .nr-story-tabs {
@@ -337,9 +338,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   overflow-x:auto;
   overscroll-behavior-inline:contain;
   scrollbar-width:thin;
-  border-block:1px solid var(--border);
   background:var(--card);
-  box-shadow:var(--elevation-quiet);
 }
 .nr-landing-facts { display:grid; gap:8px; margin:16px 0; }
 .nr-landing-facts > div {
@@ -365,7 +364,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .nr-landing-index button:is(:hover,[aria-current="location"]) { background:var(--accent); color:var(--accent-foreground); }
 .nr-landing-index button:focus-visible { outline:2px solid var(--ring); outline-offset:-2px; }
-.nr-landing [data-story-section] { scroll-margin-block-start:72px; }
+.nr-landing [data-story-section] { scroll-margin-block-start:62px; }
 .nr-landing :is([data-story-preview], .nr-visual-preview):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .nr-landing a[data-story-preview] { cursor:zoom-in; }
 .nr-visual-preview {
