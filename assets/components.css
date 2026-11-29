@@ -313,10 +313,14 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-hero > .nr-landing-metrics { grid-area:metrics; }
 .nr-landing-cover { grid-area:cover; margin:0; }
 .nr-landing-cover figcaption { margin-top:8px; color:var(--muted-foreground); font-size:13px; }
-.vw-story-nav { position:sticky; z-index:6; top:0; max-width:1200px; margin-inline:auto; }
+.viewer[data-project-page] .vw-bar { gap:8px; padding:6px var(--gutter); }
+.viewer[data-project-page] .vw-avatar { width:32px; height:32px; }
+.viewer[data-project-page] .vw-code { font-size:12px; line-height:16px; }
+.viewer[data-project-page] .vw-titles h2 { line-height:22px; }
+.viewer[data-project-page] .vw-scroll:has(> .vw-story-nav:not([hidden])) { padding-block-start:0; }
+.vw-story-nav { position:sticky; z-index:6; top:0; max-width:1200px; margin-inline:auto; padding-block-end:6px; background:var(--background); }
 .nr-story-tabs {
-  margin:0 0 12px;
-  padding:5px;
+  padding:2px;
   overflow-x:auto;
   overscroll-behavior-inline:contain;
   scrollbar-width:thin;
@@ -335,10 +339,10 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .nr-landing-facts dt { color:var(--muted-foreground); }
 .nr-landing-facts dd { margin:0; font-weight:600; }
-.nr-landing-index { list-style:none; display:flex; gap:4px; width:max-content; padding:0; margin:0; }
+.nr-landing-index { list-style:none; display:flex; gap:2px; width:max-content; padding:0; margin:0; }
 .nr-landing-index button {
   min-height:var(--touch-target);
-  padding:6px 12px;
+  padding:4px 9px;
   border:0;
   border-radius:var(--radius-md);
   background:transparent;
@@ -349,7 +353,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .nr-landing-index button:is(:hover,[aria-current="location"]) { background:var(--accent); color:var(--accent-foreground); }
 .nr-landing-index button:focus-visible { outline:2px solid var(--ring); outline-offset:-2px; }
-.nr-landing [data-story-section] { scroll-margin-block-start:76px; }
+.nr-landing [data-story-section] { scroll-margin-block-start:64px; }
 .nr-landing :is([data-story-preview], .nr-visual-preview):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .nr-landing a[data-story-preview] { cursor:zoom-in; }
 .nr-visual-preview {
