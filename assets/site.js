@@ -320,6 +320,7 @@
           new Promise(function (ok) { setTimeout(ok, 3500); })
         ]) : Promise.resolve();
         ready.then(function () {
+          if (!target.isConnected || !viewer.open) return;
           var box = vEl.scroll.getBoundingClientRect();
           var top = target.getBoundingClientRect().top - box.top + vEl.scroll.scrollTop - 24;
           var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -441,15 +442,26 @@
           var src = document.getElementById(t.getAttribute('aria-controls'));
           var fig = document.createElement('figure'); fig.className = 'vw-fig';
           var img = new Image(); img.src = src.getAttribute('src'); img.alt = src.alt; img.decoding = 'async';
+          if (src.hasAttribute('width') && src.hasAttribute('height')) {
+            img.width = src.width;
+            img.height = src.height;
+            if (vStory && !vStory.hidden) img.loading = 'lazy';
+          }
           var cap = document.createElement('figcaption');
           cap.innerHTML = '<span class="code">' + ('0' + (k + 1)).slice(-2) + '</span> ' + t.querySelector('.fi-title').textContent;
           fig.appendChild(img); fig.appendChild(cap); vEl.col.appendChild(fig);
           if (k === (start || 0)) target = fig;
           var ex = t.getAttribute('data-extra'), exk = (t.getAttribute('data-extra-i18n') || '').split('|');
+          var ratios = (t.getAttribute('data-extra-ratios') || '').split('|');
           if (ex) ex.split('|').forEach(function (pair, j) {
             var bits = pair.split('~'), label = (window.I18N && I18N.lang === 'en' && I18N.t && I18N.t(exk[j])) || bits[1];
             var f2 = document.createElement('figure'); f2.className = 'vw-fig';
             var im2 = new Image(); im2.src = bits[0]; im2.alt = label; im2.decoding = 'async'; im2.loading = 'lazy';
+            if (ratios[j]) {
+              var size = ratios[j].split('/');
+              im2.width = Number(size[0]);
+              im2.height = Number(size[1]);
+            }
             var c2 = document.createElement('figcaption');
             c2.innerHTML = '<span class="code">' + ('0' + (k + 1)).slice(-2) + '</span> ' + t.querySelector('.fi-title').textContent + ' · ' + label;
             f2.appendChild(im2); f2.appendChild(c2); vEl.col.appendChild(f2);
@@ -457,7 +469,10 @@
         });
         vEl.scroll.scrollTop = 0;
         if (!viewer.open) { lastFocus = document.activeElement; viewer.showModal(); document.body.classList.add('vw-lock'); }
-        if (target && start) setTimeout(function () { vEl.scroll.scrollTop = target.offsetTop - 24; }, 60);
+        if (target && start) {
+          if (vStory && !vStory.hidden) scrollToImage([].indexOf.call(vEl.col.querySelectorAll('img'), target.querySelector('img')));
+          else setTimeout(function () { vEl.scroll.scrollTop = target.offsetTop - 24; }, 60);
+        }
         if (window.gsap && !reduce.matches) gsap.fromTo(vEl.col, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
       }
       pcards.forEach(function (card, i) {

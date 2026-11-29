@@ -274,15 +274,29 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-flow li { padding:6px 10px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--accent); color:var(--accent-foreground); font-size:13px; font-weight:600; }
 .nr-landing .nr-landing-gallery-title { margin-top:clamp(32px,5vw,64px); }
 .vw-story:not([hidden]) ~ .vw-gallery .vw-col {
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
+  display:block;
+  max-width:1200px;
+  columns:3;
+  column-gap:12px;
   background:transparent;
 }
-.vw-story:not([hidden]) ~ .vw-gallery .vw-col .vw-fig { gap:8px; padding:10px; }
-.vw-story:not([hidden]) ~ .vw-gallery .vw-col img { aspect-ratio:8 / 5; object-fit:contain; }
+.vw-story:not([hidden]) ~ .vw-gallery .vw-col .vw-fig {
+  display:inline-flex;
+  width:100%;
+  gap:8px;
+  margin:0 0 12px;
+  padding:8px;
+  vertical-align:top;
+  break-inside:avoid;
+}
+.vw-story:not([hidden]) ~ .vw-gallery .vw-col .vw-fig figcaption {
+  font-size:13px;
+  line-height:18px;
+  text-align:start;
+}
 @media (max-width:760px) {
   .nr-landing-hero { grid-template-columns:minmax(0,1fr); }
-  .vw-story:not([hidden]) ~ .vw-gallery .vw-col { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vw-story:not([hidden]) ~ .vw-gallery .vw-col { columns:2; }
 }
 @media (max-width:560px) {
   .nr-landing-grid { grid-template-columns:minmax(0,1fr); }
