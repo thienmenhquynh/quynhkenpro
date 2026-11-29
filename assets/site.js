@@ -339,10 +339,9 @@
         if (!template) return false;
         var content = template.content.cloneNode(true);
         var copy = Object.assign({}, detail.story, {
-          intro: detail.d, problem: detail.problem, lesson: detail.lesson,
+          intro: detail.d, problem: detail.problem,
           pilotNumber: detail.s[0][0], pilotLabel: detail.s[0][1],
-          photoNumber: detail.s[1][0], photoLabel: detail.s[1][1],
-          greatRaceResult: detail.cases[0].text
+          photoNumber: detail.s[1][0], photoLabel: detail.s[1][1]
         });
         ['before', 'during', 'after', 'passport'].forEach(function (phase, index) {
           var text = detail.f[index];
