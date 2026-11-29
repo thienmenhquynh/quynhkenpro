@@ -120,10 +120,10 @@
 <link rel="stylesheet" href="assets/project-views.css">
 <link rel="stylesheet" href="assets/design-system.css?v=2">
 <link rel="stylesheet" href="assets/hero.css?v=2">
-<link rel="stylesheet" href="assets/components.css?v=4">
+<link rel="stylesheet" href="assets/components.css?v=5">
 <link rel="stylesheet" href="assets/liquid-glass.css?v=3">
 <script src="assets/design-system.js?v=2"></script>
-<script src="assets/i18n.js?v=5"></script>
+<script src="assets/i18n.js?v=6"></script>
 <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -336,8 +336,34 @@
                     <a class="btn btn-secondary" href="https://netrace.vn/giai-chay" target="_blank" rel="noopener"><span data-i18n="nr.detail.demo">Xem demo</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                   </div>
                 </div>
-                <img src="assets/products/netrace.png" width="2500" height="1589" alt="Tổng quan giao diện NetRace trên máy tính và điện thoại" data-i18n-alt="nr.detail.cover" decoding="async" loading="lazy">
+                <figure class="nr-landing-cover"><img src="assets/products/netrace.png" width="2500" height="1589" alt="Tổng quan giao diện NetRace trên máy tính và điện thoại" data-i18n-alt="nr.detail.cover" decoding="async" loading="lazy"><figcaption><span data-i18n="nr.structure.coverCaption">Giao diện NetRace trên desktop và điện thoại</span></figcaption></figure>
               </header>
+              <aside class="nr-landing-sidebar">
+                <details data-story-index>
+                  <summary><span data-i18n="nr.structure.index">Thông tin và mục lục</span></summary>
+                  <dl class="nr-landing-facts">
+                    <div><dt data-i18n="nr.structure.company">Đơn vị</dt><dd>NetSpace</dd></div>
+                    <div><dt data-i18n="nr.structure.area">Lĩnh vực</dt><dd><span data-i18n="nr.structure.event">Sự kiện chạy bộ</span></dd></div>
+                    <div><dt data-i18n="nr.structure.platform">Nền tảng</dt><dd>Desktop · Mobile</dd></div>
+                    <div><dt data-i18n="nr.structure.role">Vai trò</dt><dd>PM · Product Design</dd></div>
+                    <div><dt data-i18n="nr.structure.period">Thời gian</dt><dd>2025–2026</dd></div>
+                    <div><dt data-i18n="nr.structure.stage">Trạng thái</dt><dd><span data-i18n="nr.structure.stageValue">MVP đã chạy pilot</span></dd></div>
+                    <div><dt data-i18n="nr.structure.team">Phối hợp</dt><dd>NetSpace · GreatRace</dd></div>
+                  </dl>
+                  <h4><span data-i18n="nr.structure.nav">Trong bài này</span></h4>
+                  <ul class="nr-landing-index">
+                    <li><button type="button" data-story-jump="context"><span data-i18n="nr.structure.jump.context">Bối cảnh và MVP</span></button></li>
+                    <li><button type="button" data-story-jump="field"><span data-i18n="nr.structure.jump.field">Hậu trường Vân Sơn</span></button></li>
+                    <li><button type="button" data-story-jump="journey"><span data-i18n="nr.structure.jump.journey">Hành trình và tính năng</span></button></li>
+                    <li><button type="button" data-story-jump="decisions"><span data-i18n="nr.structure.jump.decisions">Quyết định và lộ trình</span></button></li>
+                    <li><button type="button" data-story-jump="results"><span data-i18n="nr.structure.jump.results">Kết quả và bài học</span></button></li>
+                    <li><button type="button" data-story-jump="screens"><span data-i18n="nr.structure.jump.screens">Thư viện màn hình</span></button></li>
+                  </ul>
+                  <a class="btn btn-secondary btn-sm" href="https://netrace.vn/giai-chay" target="_blank" rel="noopener"><span data-i18n="nr.structure.demo">Mở demo NetRace</span></a>
+                  <a class="btn btn-secondary btn-sm" href="case-study.html#netrace" target="_blank" rel="noopener"><span data-i18n="nr.structure.case">Đọc Case Study</span></a>
+                </details>
+              </aside>
+              <div class="nr-landing-main">
 
               <ul class="nr-landing-metrics">
                 <li><b data-story-copy="pilotNumber"></b><span data-story-copy="pilotLabel"></span></li>
@@ -345,16 +371,21 @@
                 <li><b>1 sprint</b><span data-i18n="nr.detail.sprint">Để hoàn thiện NetRace Photo</span></li>
               </ul>
 
-              <section class="nr-landing-section">
+              <section class="nr-landing-section" data-story-section="context" tabindex="-1">
                 <h3><span data-i18n="nr.detail.context">Từ bài toán đến pilot Vân Sơn</span></h3>
                 <div class="nr-landing-grid">
                   <article class="nr-landing-panel"><h4><span data-i18n="nr.detail.problem">Bài toán</span></h4><p data-story-copy="problem"></p></article>
                   <article class="nr-landing-panel"><h4><span data-i18n="nr.detail.pilot">MVP ở giải thật</span></h4><p data-story-copy="pilot"></p></article>
                 </div>
+                <div class="nr-landing-note">
+                  <h4><span data-i18n="nr.structure.questionTitle">Câu hỏi sản phẩm</span></h4>
+                  <p><span data-i18n="nr.structure.question">Làm sao để ban tổ chức và runner có thể đi từ đăng ký đến nhận ảnh, trong khi MVP vẫn đủ nhỏ để chạy ở một giải thật?</span></p>
+                  <p class="nr-landing-caption" data-i18n="nr.structure.goal">Mục tiêu trong roadmap: người chạy nhận ảnh trong 24 giờ sau khi về đích.</p>
+                </div>
                 <div class="nr-landing-note"><h4><span data-i18n="nr.detail.role">Vai trò của tôi</span></h4><p data-story-copy="role"></p></div>
               </section>
 
-              <section class="nr-evidence nr-field" aria-label="Hậu trường pilot Vân Sơn" data-i18n-aria="nr.fieldAria">
+              <section class="nr-evidence nr-field" data-story-section="field" tabindex="-1" aria-label="Hậu trường pilot Vân Sơn" data-i18n-aria="nr.fieldAria">
                 <h3 class="headline" data-i18n="nr.fieldTitle">Hậu trường tại Vân Sơn</h3>
                 <div class="nr-evidence-grid nr-field-grid">
                   <figure>
@@ -382,30 +413,31 @@
                 <div class="nr-landing-grid">
             <article class="nr-landing-card">
                   <a class="nr-landing-frame" href="assets/feat/nr2-event.jpg" target="_blank" rel="noopener"><img src="assets/feat/nr2-event.jpg" width="3024" height="1890" alt="Trang bán vé NetRace" data-i18n-alt="nr.detail.beforeAlt" decoding="async" loading="lazy"></a>
-                  <div><h4><span data-i18n="nr.detail.before">Trước giải</span></h4><p data-story-copy="before"></p></div>
+                  <div><h4><span data-i18n="nr.detail.before">Trước giải</span></h4><p data-story-copy="before"></p><p class="nr-landing-step"><span data-i18n="nr.structure.flow.before">Chọn giải và cự ly → thanh toán VietQR → vé và BIB về hồ sơ</span></p><p class="nr-landing-caption"><span data-i18n="nr.structure.caption.before">Trang bán vé hiển thị cự ly và đợt giá trước khi runner đặt chỗ.</span></p></div>
             </article>
             <article class="nr-landing-card">
                   <a class="nr-landing-frame" href="assets/feat/nr4-info.jpg" target="_blank" rel="noopener"><img src="assets/feat/nr4-info.jpg" width="3024" height="1496" alt="Bảng điều hành NetRace OS" data-i18n-alt="nr.detail.duringAlt" decoding="async" loading="lazy"></a>
-                  <div><h4><span data-i18n="nr.detail.during">Trong giải</span></h4><p data-story-copy="during"></p></div>
+                  <div><h4><span data-i18n="nr.detail.during">Trong giải</span></h4><p data-story-copy="during"></p><p class="nr-landing-step"><span data-i18n="nr.structure.flow.during">Mở danh sách vận động viên → đối soát race kit → check-in</span></p><p class="nr-landing-caption"><span data-i18n="nr.structure.caption.during">NetRace OS tập trung danh sách và thao tác vận hành cho ban tổ chức.</span></p></div>
             </article>
             <article class="nr-landing-card">
                   <a class="nr-landing-frame" href="assets/feat/nr2-photos.jpg" target="_blank" rel="noopener"><img src="assets/feat/nr2-photos.jpg" width="3024" height="1890" alt="Kho ảnh NetRace Photo" data-i18n-alt="nr.detail.afterAlt" decoding="async" loading="lazy"></a>
-                  <div><h4><span data-i18n="nr.detail.after">Sau giải</span></h4><p data-story-copy="after"></p></div>
+                  <div><h4><span data-i18n="nr.detail.after">Sau giải</span></h4><p data-story-copy="after"></p><p class="nr-landing-step"><span data-i18n="nr.structure.flow.after">Tải ảnh giải → ghép theo BIB hoặc khuôn mặt → runner tìm ảnh</span></p><p class="nr-landing-caption"><span data-i18n="nr.structure.caption.after">Kho ảnh cung cấp hai cách tìm để nhận diện ảnh ở nhiều góc chụp.</span></p></div>
             </article>
             <article class="nr-landing-card">
                   <a class="nr-landing-frame" href="assets/feat/nr5-passport-light-1.jpg" target="_blank" rel="noopener"><img src="assets/feat/nr5-passport-light-1.jpg" width="1800" height="1314" alt="Prototype ứng dụng NetRace Passport" data-i18n-alt="nr.detail.passportAlt" decoding="async" loading="lazy"></a>
-                  <div><h4><span data-i18n="nr.detail.passport">Qua nhiều giải</span></h4><p data-story-copy="passport"></p></div>
+                  <div><h4><span data-i18n="nr.detail.passport">Qua nhiều giải</span></h4><p data-story-copy="passport"></p><p class="nr-landing-step"><span data-i18n="nr.structure.flow.passport">Xem giải → mua vé → mở lại hồ sơ NetRace ID</span></p><p class="nr-landing-caption"><span data-i18n="nr.structure.caption.passport">Prototype minh họa cách runner mang theo hồ sơ qua nhiều giải.</span></p></div>
             </article>
                 </div>
               </section>
 
-              <section class="nr-landing-section">
+              <section class="nr-landing-section" data-story-section="decisions" tabindex="-1">
                 <h3><span data-i18n="nr.detail.decisions">Quyết định sản phẩm và lộ trình</span></h3>
                 <div class="nr-landing-grid">
                   <article class="nr-landing-panel">
                     <h4><span data-i18n="nr.detail.reuse">Tái sử dụng lõi NetFoto</span></h4>
                     <ol class="nr-landing-flow"><li>NetFoto</li><li>BIB + Face</li><li>NetRace Photo</li></ol>
                     <p data-story-copy="decision"></p>
+                    <p class="nr-landing-step"><span data-i18n="nr.structure.trade">Đánh đổi: giữ lõi nhận diện khuôn mặt sẵn có để tập trung sprint vào đọc BIB, tốc độ xử lý và liên kết ảnh.</span></p>
                   </article>
                   <article class="nr-landing-card">
               <a class="nr-landing-frame" href="assets/feat/nr-roadmap.jpg" target="_blank" rel="noopener"><img src="assets/feat/nr-roadmap.jpg" width="1600" height="1131" alt="Lộ trình NetRace Q4/2026" data-i18n-alt="nr.detail.roadmapAlt" decoding="async" loading="lazy"></a>
@@ -414,16 +446,23 @@
                 </div>
               </section>
 
-              <section class="nr-landing-section">
+              <section class="nr-landing-section" data-story-section="results" tabindex="-1">
                 <h3><span data-i18n="nr.detail.results">Kết quả và bài học</span></h3>
                 <div class="nr-landing-grid">
                   <article class="nr-landing-panel"><h4>Vân Sơn Hidden Charm</h4><p data-story-copy="pilotResult"></p></article>
                   <article class="nr-landing-panel"><h4>NetRace Photo</h4><p data-story-copy="photoResult"></p></article>
                 </div>
-                <div class="nr-landing-note"><h4><span data-i18n="nr.detail.lesson">Bài học và bước tiếp theo</span></h4><p data-story-copy="lesson"></p></div>
+                <div class="nr-landing-note"><h4><span data-i18n="nr.detail.lesson">Bài học và bước tiếp theo</span></h4><p data-story-copy="lesson"></p><p class="nr-landing-caption"><span data-i18n="nr.structure.measurement">~300 là phạm vi thử nghiệm bán vé. Chỉ số ảnh thuộc NetRace Photo, với 95,6% và mốc 24 giờ được báo cáo riêng cho Amber Run As One 2026.</span></p></div>
               </section>
 
-              <h3 class="nr-landing-gallery-title"><span data-i18n="nr.detail.gallery">Thư viện màn hình sản phẩm</span></h3>
+              <section class="nr-landing-section nr-landing-note">
+                <h3><span data-i18n="nr.structure.closeTitle">Từ một giải thật đến nền tảng toàn trình</span></h3>
+                <p><span data-i18n="nr.structure.close">Vân Sơn là điểm bắt đầu để đưa MVP vào vận hành cùng GreatRace. Tái sử dụng lõi NetFoto giúp đội ngũ tập trung sprint vào bài toán ảnh giải chạy. Các bước tiếp theo được ưu tiên theo lịch giải và dữ liệu vận hành.</span></p>
+                <a href="index.html#lien-he" target="_blank" rel="noopener"><span data-i18n="nr.structure.contact">Liên hệ để trao đổi thêm</span></a>
+              </section>
+
+              <h3 class="nr-landing-gallery-title" data-story-section="screens" tabindex="-1"><span data-i18n="nr.detail.gallery">Thư viện màn hình sản phẩm</span></h3>
+              </div>
             </div>
           </template>
           <div class="feat">
@@ -990,7 +1029,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/details.js?v=3"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script src="assets/project-views.js"></script>
 </body>
 </html>

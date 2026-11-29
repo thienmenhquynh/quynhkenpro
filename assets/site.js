@@ -277,6 +277,8 @@
         if (!button) return;
         var section = vStory.querySelector('[data-story-section="' + button.dataset.storyJump + '"]');
         if (!section) return;
+        var index = button.closest('[data-story-index]');
+        if (index && matchMedia('(max-width: 900px)').matches) index.open = false;
         section.focus({ preventScroll: true });
         section.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'start' });
       });
@@ -302,6 +304,8 @@
           element.textContent = copy[element.dataset.storyCopy];
         });
         I18N.translate(content);
+        var index = content.querySelector('[data-story-index]');
+        if (index) index.open = matchMedia('(min-width: 901px)').matches;
         vStory.appendChild(content);
         return true;
       }
