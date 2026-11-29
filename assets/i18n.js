@@ -694,9 +694,12 @@ window.I18N = (function () {
 
   Object.assign(EN, {
     'views.label': 'Project views',
-    'filters.domainAll': 'Domain',
-    'filters.platformAll': 'Platform',
-    'filters.sortDefault': 'Sort',
+    'filters.sheetTitle': 'Filters',
+    'filters.reset': 'Reset',
+    'filters.done': 'Done',
+    'filters.domainAll': 'All domains',
+    'filters.platformAll': 'All platforms',
+    'filters.sortDefault': 'Default order',
     'views.current': 'Current view',
     'views.lark': 'Lark list'
   });

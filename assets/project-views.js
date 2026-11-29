@@ -19,6 +19,12 @@
   var domainSelect = document.getElementById('f-domain');
   var platformSelect = document.getElementById('f-plat');
   var sortSelect = document.getElementById('f-sort');
+  var filterTrigger = document.getElementById('project-filter-trigger');
+  var filterSheet = document.getElementById('project-filter-sheet');
+  var filterCount = document.getElementById('project-filter-count');
+  var filterReset = document.getElementById('project-filter-reset');
+  var filters = [domainSelect, platformSelect, sortSelect];
+  var filterDefaults = ['all', 'all', 'default'];
   var view = 'current';
   var collapsed = new Set();
   var stickyFrame = 0;
@@ -322,7 +328,44 @@
       if (next != null) { event.preventDefault(); select(buttons[next].dataset.view, true); }
     });
   });
-  [domainSelect, platformSelect, sortSelect].forEach(function (control) { control.addEventListener('change', render); });
+  filters.forEach(function (control) { control.addEventListener('change', render); });
+  if (filterTrigger && filterSheet) {
+    function syncFilterCount() {
+      var count = filters.filter(function (control, index) { return control.value !== filterDefaults[index]; }).length;
+      filterCount.hidden = count === 0;
+      filterCount.textContent = count;
+      filterReset.disabled = count === 0;
+    }
+    filters.forEach(function (control) { control.addEventListener('change', syncFilterCount); });
+    filterTrigger.addEventListener('click', function () {
+      filterSheet.showModal();
+      filterTrigger.setAttribute('aria-expanded', 'true');
+    });
+    filterSheet.querySelectorAll('[data-filter-close]').forEach(function (button) {
+      button.addEventListener('click', function () { filterSheet.close(); });
+    });
+    filterSheet.addEventListener('close', function () {
+      filterTrigger.setAttribute('aria-expanded', 'false');
+      filterTrigger.focus({ preventScroll: true });
+    });
+    var pressedBackdrop = false;
+    filterSheet.addEventListener('pointerdown', function (event) { pressedBackdrop = event.target === filterSheet; });
+    filterSheet.addEventListener('click', function (event) {
+      if (pressedBackdrop && event.target === filterSheet) filterSheet.close();
+      pressedBackdrop = false;
+    });
+    filterReset.addEventListener('click', function () {
+      var changed = filters.filter(function (control, index) {
+        var reset = control.value !== filterDefaults[index];
+        control.value = filterDefaults[index];
+        return reset;
+      });
+      changed.forEach(function (control) { control.dispatchEvent(new Event('change', { bubbles: true })); });
+      if (filterReset.disabled) filters[0].focus();
+    });
+    syncFilterCount();
+    filterTrigger.hidden = false;
+  }
   document.addEventListener('langchange', render);
   window.addEventListener('resize', fitLarkTable);
   window.addEventListener('resize', scheduleStickyHeaders);

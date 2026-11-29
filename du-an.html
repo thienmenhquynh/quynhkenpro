@@ -117,13 +117,13 @@
 </script>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/project-views.css">
+<link rel="stylesheet" href="/assets/project-views.css?v=2">
 <link rel="stylesheet" href="/assets/design-system.css?v=2">
 <link rel="stylesheet" href="/assets/hero.css?v=2">
 <link rel="stylesheet" href="/assets/components.css?v=8">
 <link rel="stylesheet" href="/assets/liquid-glass.css?v=3">
 <script src="/assets/design-system.js?v=2"></script>
-<script src="/assets/i18n.js?v=8"></script>
+<script src="/assets/i18n.js?v=9"></script>
 <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -305,15 +305,6 @@
         <button type="button" id="view-tab-lark" role="tab" aria-controls="project-lark" aria-selected="false" tabindex="-1" data-view="lark"><svg aria-hidden="true"><use href="#i-menu"/></svg><span data-i18n="views.lark">List Lark</span></button>
         <button type="button" id="view-tab-gantt" role="tab" aria-controls="project-gantt" aria-selected="false" tabindex="-1" data-view="gantt"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Gantt</span></button>
       </div>
-      <div class="works-tools">
-          <div class="fbar">
-            <div class="fbar-left">
-              <label class="fsel"><span id="f-domain-label" class="fsel-lab" data-i18n="wk.byDomain">Lĩnh vực</span><select id="f-domain" aria-labelledby="f-domain-label"><option value="all" data-i18n="filters.domainAll">Lĩnh vực</option><option value="media" data-i18n="fo.d.media">Báo chí – Truyền thông · 4</option><option value="event" data-i18n="fo.d.event">Sự kiện · 3</option><option value="kol" data-i18n="fo.d.kol">MCN / KOL · 3</option><option value="re" data-i18n="fo.d.re">Bất động sản · 8</option></select></label>
-              <label class="fsel"><span id="f-plat-label" class="fsel-lab" data-i18n="wk.byPlat">Nền tảng</span><select id="f-plat" aria-labelledby="f-plat-label"><option value="all" data-i18n="filters.platformAll">Nền tảng</option><option value="web" data-i18n="fo.p.web">Web · 22</option><option value="app" data-i18n="fo.p.app">App · 6</option></select></label>
-            </div>
-            <label class="fsel fsel-sort"><span id="f-sort-label" class="fsel-lab" data-i18n="wk.sortBy">Sắp xếp</span><select id="f-sort" aria-labelledby="f-sort-label"><option value="default" data-i18n="filters.sortDefault">Sắp xếp</option><option value="az" data-i18n="fo.sort.az">Tên A → Z</option><option value="za" data-i18n="fo.sort.za">Tên Z → A</option><option value="result" data-i18n="fo.sort.result">Có kết quả trước</option></select></label>
-          </div>
-        </div>
       </div>
       <p class="works-empty" data-i18n="wk.empty" hidden>Chưa có dự án nào khớp bộ lọc này.</p>
 
@@ -894,6 +885,28 @@
     </div>
   </section>
 
+  <button class="btn btn-secondary project-filter-trigger" id="project-filter-trigger" type="button" aria-haspopup="dialog" aria-controls="project-filter-sheet" aria-expanded="false" hidden>
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"/></svg>
+    <span data-i18n="filters.sheetTitle">Bộ lọc</span><span id="project-filter-count" class="project-filter-count" hidden></span>
+  </button>
+  <dialog id="project-filter-sheet" class="project-filter-sheet" aria-labelledby="project-filter-title">
+    <div class="project-filter-panel">
+      <header class="project-filter-head">
+        <h2 id="project-filter-title" class="headline" data-i18n="filters.sheetTitle">Bộ lọc</h2>
+        <button class="btn btn-icon" type="button" data-filter-close data-i18n-aria="wk.close" aria-label="Đóng" autofocus><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="project-filter-fields">
+      <label class="fsel"><span id="f-domain-label" class="fsel-lab" data-i18n="wk.byDomain">Lĩnh vực</span><select id="f-domain" aria-labelledby="f-domain-label"><option value="all" data-i18n="filters.domainAll">Tất cả lĩnh vực</option><option value="media" data-i18n="fo.d.media">Báo chí – Truyền thông · 4</option><option value="event" data-i18n="fo.d.event">Sự kiện · 3</option><option value="kol" data-i18n="fo.d.kol">MCN / KOL · 3</option><option value="re" data-i18n="fo.d.re">Bất động sản · 8</option></select></label>
+      <label class="fsel"><span id="f-plat-label" class="fsel-lab" data-i18n="wk.byPlat">Nền tảng</span><select id="f-plat" aria-labelledby="f-plat-label"><option value="all" data-i18n="filters.platformAll">Tất cả nền tảng</option><option value="web" data-i18n="fo.p.web">Web · 22</option><option value="app" data-i18n="fo.p.app">App · 6</option></select></label>
+      <label class="fsel fsel-sort"><span id="f-sort-label" class="fsel-lab" data-i18n="wk.sortBy">Sắp xếp</span><select id="f-sort" aria-labelledby="f-sort-label"><option value="default" data-i18n="filters.sortDefault">Mặc định</option><option value="az" data-i18n="fo.sort.az">Tên A → Z</option><option value="za" data-i18n="fo.sort.za">Tên Z → A</option><option value="result" data-i18n="fo.sort.result">Có kết quả trước</option></select></label>
+      </div>
+      <div class="project-filter-actions">
+        <button class="btn btn-secondary" type="button" id="project-filter-reset" data-i18n="filters.reset" disabled>Đặt lại</button>
+        <button class="btn btn-primary" type="button" data-filter-close data-i18n="filters.done">Xong</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Trình xem dự án (kiểu Behance) -->
   <dialog class="viewer" id="viewer" data-project-page data-theme="dark" aria-labelledby="vw-title" data-theme-follow>
     <div class="vw-bar">
@@ -1032,6 +1045,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="/assets/details.js?v=3"></script>
 <script src="/assets/site.js?v=7"></script>
-<script src="/assets/project-views.js"></script>
+<script src="/assets/project-views.js?v=2"></script>
 </body>
 </html>
