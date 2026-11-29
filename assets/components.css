@@ -258,7 +258,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   margin:12px 0 0;
   list-style:none;
 }
-.nr-landing-metrics li { display:grid; gap:4px; padding:clamp(12px,2vw,20px); }
+.nr-landing-metrics li { display:grid; align-content:start; gap:4px; padding:clamp(12px,2vw,20px); }
 .nr-landing-metrics b { color:var(--primary); font:700 clamp(20px,3vw,34px)/1.15 var(--font-heading); }
 .nr-landing-metrics span { color:var(--muted-foreground); font-size:13px; line-height:1.35; }
 .nr-landing-section { margin-top:clamp(32px,5vw,64px); padding:0; scroll-margin-top:16px; }
@@ -301,6 +301,8 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 @media (max-width:560px) {
   .nr-landing-grid { grid-template-columns:minmax(0,1fr); }
   .nr-landing-metrics { gap:6px; }
+  .nr-landing-metrics li { padding-inline:clamp(6px,2.4vw,12px); }
+  .nr-landing-metrics b { font-size:clamp(16px,5vw,22px); }
   .nr-landing-metrics span { font-size:12px; }
 }
 

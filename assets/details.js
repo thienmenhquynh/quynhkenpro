@@ -7,11 +7,11 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "~300",
-          "VĐV trong phạm vi pilot Vân Sơn"
+          "VĐV pilot Vân Sơn"
         ],
         [
           "30.000+",
-          "ảnh qua 3 giải · NetRace Photo"
+          "Ảnh qua 3 giải"
         ]
       ],
       "a": "Ban tổ chức giải chạy, vận động viên và nhiếp ảnh gia.",
@@ -45,11 +45,11 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "~300",
-          "runners in the Vân Sơn pilot scope"
+          "Vân Sơn pilot runners"
         ],
         [
           "30,000+",
-          "photos across 3 races · NetRace Photo"
+          "Photos across 3 races"
         ]
       ],
       "a": "Race organisers, runners and photographers.",
