@@ -342,7 +342,7 @@
           intro: detail.d, problem: detail.problem, lesson: detail.lesson,
           pilotNumber: detail.s[0][0], pilotLabel: detail.s[0][1],
           photoNumber: detail.s[1][0], photoLabel: detail.s[1][1],
-          pilotResult: detail.cases[0].text, photoResult: detail.cases[1].text
+          greatRaceResult: detail.cases[0].text
         });
         ['before', 'during', 'after', 'passport'].forEach(function (phase, index) {
           var text = detail.f[index];

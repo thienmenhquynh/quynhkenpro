@@ -20,7 +20,7 @@ window.PRODUCT_DETAILS = {
         "role": "Tôi phụ trách PM kiêm Product Design: xác định phạm vi MVP, thiết kế luồng và quyết định thứ tự triển khai các phân hệ trước khi thống nhất với các bên liên quan và đối tác vận hành GreatRace. Team có sự đồng hành của Đỗ Hải Dũng, PO kiêm cố vấn sản phẩm, đồng nghiệp cũ của tôi tại WePay (VCCorp).",
         "pilot": "Tôi chọn Vân Sơn Hidden Charm ở Phú Thọ làm pilot đầu tiên. Đây là giải chạy đầu tiên tổ chức tại địa phương, với phạm vi thử luồng bán vé cho khoảng 300 vận động viên. Giải nhỏ và có GreatRace cùng vận hành giúp team đưa MVP vào một sự kiện thật trước khi mở rộng.",
         "decision": "NetFoto đã có lõi nhận diện khuôn mặt để tìm ảnh sự kiện. Tôi chọn dùng lại lõi đó cho NetRace Photo và dành sprint để bổ sung đọc số BIB, tăng tốc xử lý và phân loại, rồi liên kết các ảnh qua tín hiệu BIB hoặc khuôn mặt. Ảnh rõ BIB có thể hỗ trợ tìm ảnh bị che số, trong khi ảnh rõ mặt giúp bổ sung các góc chụp khác. Team hoàn thiện phần NetRace Photo trong một sprint, khoảng 1–2 tuần.",
-        "roadmap": "Roadmap Q4/2026 bám lịch GreatRace: Vân Sơn cho bản đầu tiên, Phoenix Festival là mốc bản thứ hai và Yên Tử Heritage là mốc bản hoàn chỉnh theo kế hoạch. Sàn vé chia ba giai đoạn: giá vé theo đợt và thanh toán QR, tiếp đến mua nhóm, combo và coupon, rồi quản lý vé cá nhân và thanh toán thẻ."
+        "roadmap": "Roadmap NetRace Q4/2026 gồm bốn luồng: NetRace Photo, NetRace ID và AI CRM, Email/Zalo và sàn vé online. Tháng 10 tập trung vào nhận diện BIB/khuôn mặt, hồ sơ runner và VietQR. Tháng 11 mở rộng NetRace OS, AI chăm sóc, email tự động và mua vé nhóm. Tháng 12 lên kế hoạch báo cáo AI, Zalo, quản lý vé, thanh toán thẻ và đóng gói cho mùa giải 2027."
       },
       "f": [
         "Trước giải: Sàn vé mở bán theo cự ly, đợt giá và thanh toán VietQR. NetRace OS giúp ban tổ chức cấu hình giải, quản lý đơn và danh sách vận động viên.",
@@ -30,15 +30,11 @@ window.PRODUCT_DETAILS = {
       ],
       "cases": [
         {
-          "name": "Vân Sơn Hidden Charm",
-          "text": "Vân Sơn: MVP được đưa vào giải thật đầu tiên với phạm vi thử bán vé cho khoảng 300 vận động viên."
-        },
-        {
-          "name": "NetRace Photo",
-          "text": "NetRace Photo: 30.000+ ảnh qua 3 giải, với 10.000+ người chạy. Riêng Amber Run As One 2026, 95,6% ảnh gắn đúng người chạy và ảnh được trả trong 24 giờ."
+          "name": "GreatRace",
+          "text": "Hồ sơ NetSpace xác định NetRace hỗ trợ bán vé, quản lý vận động viên và tìm ảnh cho chuỗi ba giải GreatRace tại Phú Thọ và Quảng Ninh. Tổng đơn thanh toán và số runner có vé hợp lệ chưa có số tổng hợp được xác nhận."
         }
       ],
-      "lesson": "Bài học của tôi là mỗi giải thật nên kiểm chứng một câu hỏi sản phẩm cụ thể. Khi mở rộng, tôi sẽ thống nhất trước với đối tác ba chỉ số: tỷ lệ đơn thanh toán thành công, thời gian xử lý thủ công và chi phí phục vụ một giải. Các chỉ số này giúp quyết định nên đầu tư tiếp vào luồng nào và kiểm chứng mô hình thu phí."
+      "lesson": "Một đơn có thể chứa nhiều vé. Khi tổng hợp cả chuỗi, cần đếm riêng đơn đã thanh toán, vé còn hiệu lực và runner duy nhất qua các giải. Dùng cùng kỳ báo cáo và đối soát hoàn tiền trước khi so sánh tỷ lệ thanh toán, doanh thu vé, check-in và tỷ lệ quay lại."
     },
     "en": {
       "d": "NetRace connects organisers, runners and photographers before, during and after a race. Data collected at ticket purchase carries through race operations, photo delivery and the runner’s profile across events.",
@@ -58,7 +54,7 @@ window.PRODUCT_DETAILS = {
         "role": "I led product management and product design. I scoped the MVP, designed the workflows and set the order of delivery before aligning with stakeholders and GreatRace, our operations partner. The team worked with Đỗ Hải Dũng, a product owner and adviser and my former colleague at WePay (VCCorp).",
         "pilot": "I chose Vân Sơn Hidden Charm in Phú Thọ as the first pilot. It was the first race held in the locality, with a ticketing pilot scoped for about 300 runners. The small field and GreatRace’s involvement gave the team a way to try the MVP at a live event before expanding.",
         "decision": "NetFoto already had a face-matching core for event photos. I chose to reuse it for NetRace Photo and spend the sprint on BIB recognition, faster processing and sorting, and linking images by BIB or face. A readable BIB can help tie in photos where the number is obscured, and a clear face can help match photos from other angles. The team completed the NetRace Photo work in one sprint of around one to two weeks.",
-        "roadmap": "The Q4 2026 roadmap followed GreatRace’s event calendar: Vân Sơn for the first version, Phoenix Festival as the second-version milestone and Yên Tử Heritage as the planned complete version. Ticketing was split into three stages: pricing waves and QR payments, then group purchases, bundles and coupons, followed by personal ticket management and card payments."
+        "roadmap": "The NetRace Q4 2026 roadmap covers four workstreams: NetRace Photo, NetRace ID and AI CRM, Email/Zalo and online ticketing. October focuses on BIB/face matching, runner profiles and VietQR. November expands NetRace OS, AI follow-up, automated email and group ticketing. December plans AI reporting, Zalo messaging, ticket management, card payments and packaging for the 2027 season."
       },
       "f": [
         "Before the race: Online ticketing supports distances, pricing waves and VietQR payments. NetRace OS lets organisers configure the event and manage orders and participant lists.",
@@ -68,15 +64,11 @@ window.PRODUCT_DETAILS = {
       ],
       "cases": [
         {
-          "name": "Vân Sơn Hidden Charm",
-          "text": "Vân Sơn: the MVP reached its first live event, with ticketing scoped for about 300 runners."
-        },
-        {
-          "name": "NetRace Photo",
-          "text": "NetRace Photo: 30,000+ photos across three races with 10,000+ runners. At Amber Run As One 2026, 95.6% of photos were matched to the right runner and photos were delivered within 24 hours."
+          "name": "GreatRace",
+          "text": "The NetSpace profile identifies three GreatRace events across Phú Thọ and Quảng Ninh in scope for ticketing, participant management and photo search. Aggregate paid orders and unique runners with valid tickets have yet to be confirmed."
         }
       ],
-      "lesson": "My takeaway is to give each live race a concrete product question to test. Before expanding, I would agree three metrics with the partner: successful payment rate, manual handling time and cost to serve a race. These metrics would guide further investment and help validate a charging model."
+      "lesson": "One order can contain multiple tickets. For the full series, count paid orders, valid tickets and unique runners across races separately. Use the same reporting period and reconcile refunds before comparing payment success, net ticket revenue, check-in and repeat participation."
     }
   },
   "pc-kol": {
