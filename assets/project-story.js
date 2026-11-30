@@ -1,0 +1,257 @@
+/* Shared detail layout for projects without an editorial story template. */
+(function () {
+  'use strict';
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function external(href, label, className) {
+    var link = element('a', className, label);
+    link.href = href; link.target = '_blank'; link.rel = 'noopener';
+    return link;
+  }
+
+  function imagePreview(source, note) {
+    var link = element('a', 'nr-landing-frame');
+    var img = element('img');
+    link.href = source.url;
+    link.dataset.storyPreview = note;
+    img.alt = source.alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (source.width && source.height) {
+      img.width = source.width;
+      img.height = source.height;
+    }
+    img.src = source.url;
+    link.appendChild(img);
+    return link;
+  }
+
+  function readImage(img, name) {
+    return img && {
+      url: img.getAttribute('src'), alt: img.alt || name,
+      width: Number(img.getAttribute('width')), height: Number(img.getAttribute('height'))
+    };
+  }
+
+  function featuresOf(card, detail, images) {
+    var tabs = card.querySelectorAll('.feat-item');
+    if (tabs.length) return Array.from(tabs, function (tab, i) {
+      var title = tab.querySelector('.fi-title').textContent.trim();
+      return {
+        title: title,
+        text: tab.querySelector('.fi-desc').textContent.trim(),
+        note: 'feature-' + i,
+        image: readImage(document.getElementById(tab.getAttribute('aria-controls')), title)
+      };
+    });
+
+    return (detail.f || []).map(function (text, i) {
+      var split = text.indexOf(': ');
+      var imageIndex = detail.fi && detail.fi[i];
+      var title = split > 0 ? text.slice(0, split) : '';
+      return {
+        title: title,
+        text: split > 0 ? text.slice(split + 2) : text,
+        note: 'image-' + (imageIndex + 1),
+        image: images[imageIndex] && Object.assign({}, images[imageIndex], { alt: title })
+      };
+    });
+  }
+
+  function build(card, detail, resolveImage) {
+    detail = detail || {};
+    var en = I18N.lang === 'en';
+    function t(vi, english) { return en ? english : vi; }
+
+    var title = card.querySelector('.pc-name, .work-title').textContent.trim();
+    var summary = card.querySelector('.pc-lead, .work-sub').textContent.trim();
+    var work = card.querySelector('a.work-link');
+    var featured = !work;
+    var ratios = work ? (work.dataset.imageRatios || '').split('|') : [];
+    var media = work ? (work.dataset.images || '').split(',').filter(Boolean).map(function (file, i) {
+      var size = (ratios[i] || '').split('/');
+      return { url: resolveImage(file), alt: title, width: Number(size[0]), height: Number(size[1]) };
+    }) : [];
+    var features = featuresOf(card, detail, media);
+    var locked = card.classList.contains('is-locked');
+    var hasGallery = featured ? features.some(function (item) { return item.image; }) : media.length > 0;
+    var cover = media[0] && /\/assets\/products\//.test(media[0].url) ? media[0] :
+      readImage(card.querySelector('.work-media img'), title);
+    if (!locked && card.dataset.detailCover) cover = { url: card.dataset.detailCover, alt: title, width: 2500, height: 1589 };
+    var demoLink = card.querySelector('.pc-live');
+    var demo = demoLink ? demoLink.href : (work ? work.dataset.demo : card.dataset.demo);
+    var results = detail.s || [];
+    var visibleStat = card.querySelector('.fi-stat, .work-stat');
+    var statParts = visibleStat && /^([\d.,]+\+?)\s+(.+)$/.exec(visibleStat.textContent.trim());
+    if (!results.length && statParts) {
+      results = [[statParts[1], /^users?$/i.test(statParts[2]) ? t('Người dùng', 'Users') : statParts[2]]];
+    }
+    var cases = detail.cases || [];
+
+    var story = element('div', 'nr-landing');
+    var nav = element('nav', 'nr-story-tabs');
+    nav.setAttribute('aria-label', t('Mục lục dự án', 'Project contents'));
+    var index = element('ul', 'nr-landing-index');
+    nav.appendChild(index);
+    story.appendChild(nav);
+    var notes = element('div');
+    notes.hidden = true;
+
+    function tab(key, label) {
+      var button = element('button', '', label);
+      button.type = 'button';
+      button.dataset.storyJump = key;
+      if (key === 'overview') button.setAttribute('aria-current', 'location');
+      var item = element('li');
+      item.appendChild(button);
+      index.appendChild(item);
+    }
+
+    function section(key, label) {
+      var content = element('section', 'nr-landing-section');
+      content.dataset.storySection = key;
+      content.tabIndex = -1;
+      content.appendChild(element('h3', '', label));
+      story.appendChild(content);
+      tab(key, label);
+      return content;
+    }
+
+    function note(key, texts) {
+      var body = element('div');
+      body.dataset.previewNote = key;
+      texts.filter(Boolean).forEach(function (text) { body.appendChild(element('p', '', text)); });
+      notes.appendChild(body);
+    }
+
+    tab('overview', t('Tổng quan', 'Overview'));
+    var hero = element('header', 'nr-landing-hero nf-landing-hero');
+    hero.dataset.storySection = 'overview';
+    hero.tabIndex = -1;
+    var intro = element('div');
+    var tags = Array.from(card.querySelectorAll('.work-tags .badge, .pc-meta .badge')).slice(0, 3);
+    if (tags.length) intro.appendChild(element('p', 'nr-landing-role', tags.map(function (tag) {
+      return tag.textContent.trim();
+    }).join(' · ')));
+    intro.appendChild(element('h3', '', title));
+    intro.appendChild(element('p', '', detail.d || summary));
+    if (locked) intro.appendChild(element('p', 'nr-landing-caption', t('Đang cập nhật ảnh', 'Screens are being updated')));
+    if (demo && /^https:\/\//.test(demo)) {
+      var actions = element('div', 'btn-row');
+      actions.appendChild(external(demo, /behance\.net/.test(demo) ? t('Xem trên Behance', 'View on Behance') : t('Mở bản demo', 'Open the demo'), 'btn btn-primary'));
+      intro.appendChild(actions);
+    }
+    hero.appendChild(intro);
+    if (cover && !locked) {
+      var figure = element('figure', 'nr-landing-cover');
+      var preview = imagePreview(cover, 'overview');
+      preview.firstElementChild.addEventListener('error', function () {
+        // Keep the published project readable if a remote cover cannot load.
+        figure.remove();
+        hero.classList.add('project-story-text-only');
+      }, { once: true });
+      figure.appendChild(preview);
+      hero.appendChild(figure);
+      note('overview', [detail.d || summary, detail.a, detail.problem]);
+    } else {
+      hero.classList.add('project-story-text-only');
+    }
+    story.appendChild(hero);
+
+    if (detail.r || detail.a || detail.problem) {
+      var context = section('context', t('Bối cảnh và vai trò', 'Context and role'));
+      var contextGrid = element('div', 'nr-landing-grid project-story-grid');
+      [
+        [t('Vai trò của tôi', 'My role'), detail.r],
+        [t('Đối tượng', 'Who it is for'), detail.a],
+        [t('Bài toán', 'Problem'), detail.problem]
+      ].forEach(function (row) {
+        if (!row[1]) return;
+        var panel = element('article', 'nr-landing-panel');
+        panel.appendChild(element('h4', '', row[0]));
+        panel.appendChild(element('p', '', row[1]));
+        contextGrid.appendChild(panel);
+      });
+      context.appendChild(contextGrid);
+    }
+
+    if (features.length) {
+      var product = section('journey', t('Tính năng', 'Features'));
+      var featureGrid = element('div', 'nr-landing-grid project-story-grid');
+      features.forEach(function (feature) {
+        var card = element('article', feature.image ? 'nr-landing-card' : 'nr-landing-panel');
+        var body = feature.image ? element('div') : card;
+        if (feature.title) body.appendChild(element('h4', '', feature.title));
+        if (feature.image) {
+          var preview = imagePreview(feature.image, feature.note);
+          preview.firstElementChild.addEventListener('error', function () {
+            preview.remove();
+            body.appendChild(element('p', '', feature.text));
+          }, { once: true });
+          card.appendChild(preview);
+          card.appendChild(body);
+          note(feature.note, [feature.text]);
+        } else {
+          body.appendChild(element('p', '', feature.text));
+        }
+        featureGrid.appendChild(card);
+      });
+      product.appendChild(featureGrid);
+      if (featured && detail.f && detail.f.length) {
+        var profile = element('ul', 'project-story-profile');
+        detail.f.forEach(function (text) { profile.appendChild(element('li', '', text)); });
+        product.appendChild(profile);
+      }
+    }
+
+    if (results.length || cases.length) {
+      var outcome = section('results', t('Kết quả', 'Results'));
+      if (results.length) {
+        var list = element('dl', 'nr-result-visual project-story-results');
+        results.forEach(function (metric) {
+          var card = element('div');
+          card.appendChild(element('dt', '', metric[1]));
+          card.appendChild(element('dd', 'nr-result-figure', metric[0]));
+          list.appendChild(card);
+        });
+        outcome.appendChild(list);
+      }
+      if (cases.length) {
+        var caseGrid = element('div', 'nr-landing-grid project-story-grid');
+        cases.forEach(function (entry) {
+          var card = element('article', 'nr-landing-panel');
+          card.appendChild(element('h4', '', entry.name));
+          card.appendChild(element('p', '', entry.text));
+          if (/^https:\/\//.test(entry.url || '')) {
+            card.appendChild(external(entry.url, t('Xem dự án', 'View project'), 'nr-visual-preview'));
+          }
+          caseGrid.appendChild(card);
+        });
+        outcome.appendChild(caseGrid);
+      }
+    }
+
+    if (detail.source && /^https:\/\//.test(detail.source)) {
+      var source = element('p', 'project-story-source');
+      source.appendChild(external(detail.source, t('Nguồn hồ sơ sản phẩm', 'Product profile source')));
+      story.appendChild(source);
+    }
+    if (hasGallery) {
+      var screens = element('h3', 'nr-landing-gallery-title', t('Thư viện màn hình', 'Product screens'));
+      screens.dataset.storySection = 'screens';
+      screens.tabIndex = -1;
+      story.appendChild(screens);
+      tab('screens', t('Thư viện màn hình', 'Product screens'));
+    }
+    story.appendChild(notes);
+    return story;
+  }
+
+  window.QKProjectStory = { build: build };
+})();

@@ -324,8 +324,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   --story-content-width:1200px;
   padding-block-start:0;
   overflow-x:hidden;
-  scrollbar-width:thin;
-  scrollbar-color:color-mix(in srgb,var(--muted-foreground) 65%,var(--card)) transparent;
+  scrollbar-width:none;
 }
 .vw-story-nav {
   position:sticky;
@@ -348,6 +347,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   background:var(--card);
 }
 .nr-story-tabs,.nr-landing-index button { border-radius:9999px; }
+.nr-story-tabs::-webkit-scrollbar { display:none; }
 .nr-landing-facts { display:grid; gap:8px; margin:16px 0; }
 .nr-landing-facts > div {
   display:grid;
@@ -626,3 +626,25 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
 @media (max-width:900px) {
   .nr-result-visual.nf-result-visual { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+.nf-landing-hero.project-story-text-only {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"intro";
+}
+.nr-landing .project-story-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.project-story-profile {
+  margin:16px 0 0;
+  padding:16px 16px 16px 36px;
+  border-radius:var(--radius-lg);
+  background:var(--card);
+  color:var(--muted-foreground);
+}
+.project-story-profile li + li { margin-top:6px; }
+.nr-result-visual.project-story-results { grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); }
+.project-story-results > div:last-child { grid-column:auto; }
+.project-story-results + .project-story-grid { margin-top:12px; }
+.nr-landing .project-story-source { margin-top:18px; }
+.project-story-source a,
+.project-story-media-fallback { color:var(--primary); }
+.project-story-media-fallback { padding:16px; }
+.vw-story:not([hidden]) ~ .vw-gallery .vw-col:empty { display:none; }

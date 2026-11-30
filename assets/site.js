@@ -235,6 +235,9 @@
 
     if (viewer && typeof viewer.showModal === 'function') {
       var CDN = 'https://mir-s3-cdn-cf.behance.net/project_modules/';
+      function resolveWorkImage(file) {
+        return /^(https?:|\/?assets\/)/.test(file) ? file : CDN + file;
+      }
       var vIdx = 0, lastFocus = null, vMode = 'works', fIdx = 0;
       var pcards = $$('.pcard');
       var vEl = { code: $('#vw-code'), title: $('#vw-title'), sub: $('#vw-sub'), col: $('#vw-col'), scroll: $('#vw-scroll'), count: $('#vw-count') };
@@ -288,6 +291,7 @@
       var vInfo = $('#vw-info'), vInfoD = $('#vw-info-d'), vStats = $('#vw-stats'), vInfoR = $('#vw-info-r'), vProfile = $('#vw-profile'), vKey = null;
       var vStory = $('#vw-story');
       var vStoryNav = $('#vw-story-nav');
+      var vStoryCard = null;
       var storyFrame = 0;
       function updateStoryTab() {
         storyFrame = 0;
@@ -334,16 +338,23 @@
         vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight, behavior: 'instant' });
       });
 
-      function setStory(key, detail) {
+      function setStory(key, detail, card) {
         if (!vStory) return false;
         var template = detail && document.getElementById(key + '-story');
-        vStory.hidden = !template;
+        var content = template ? editorialStory(template, key, detail) :
+          projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
+        vStory.hidden = !content;
         vStory.replaceChildren();
         if (vStoryNav) {
-          vStoryNav.hidden = !template;
+          vStoryNav.hidden = !content;
           vStoryNav.replaceChildren();
         }
-        if (!template) return false;
+        if (!content) return false;
+        if (vStoryNav) vStoryNav.appendChild($('.nr-story-tabs', content));
+        vStory.appendChild(content);
+        return true;
+      }
+      function editorialStory(template, key, detail) {
         var content = template.content.cloneNode(true);
         var copy = Object.assign({ intro: detail.d, audience: detail.a, problem: detail.problem }, detail.story);
         if (key === 'pc-race') {
@@ -366,9 +377,7 @@
           $('.nr-landing', content).appendChild(body);
         });
         I18N.translate(content);
-        if (vStoryNav) vStoryNav.appendChild($('.nr-story-tabs', content));
-        vStory.appendChild(content);
-        return true;
+        return content;
       }
       function scrollToImage(n) {
         var imgs = [].slice.call(vEl.col.querySelectorAll('img')), target = imgs[n];
@@ -398,11 +407,12 @@
         row.addEventListener('click', go);
         row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       }
-      function setInfo(key) {
+      function setInfo(key, card) {
         vKey = key;
+        vStoryCard = card;
         if (!vInfo) return;
         var all = window.PRODUCT_DETAILS || {}, it = all[key] && all[key][I18N.lang === 'en' ? 'en' : 'vi'];
-        var hasStory = setStory(key, it);
+        var hasStory = setStory(key, it, card);
         vInfo.hidden = !it || hasStory;
         if (vInfo.hidden) return;
         vInfoD.textContent = it.d;
@@ -470,7 +480,7 @@
         vStats.hidden = !it.s.length;
         vInfoR.textContent = it.r || ''; vInfoR.hidden = !it.r;
       }
-      document.addEventListener('langchange', function () { if (viewer.open && vKey) setInfo(vKey); });
+      document.addEventListener('langchange', function () { if (viewer.open && vKey) setInfo(vKey, vStoryCard); });
       function fillFeat(i) {
         var card = pcards[i];
         var storyUrl = vStory && !vStory.hidden && card.getAttribute('data-demo');
@@ -483,7 +493,8 @@
         vMode = 'feat'; fIdx = i;
         if (!fromRoute) setProjectRoute(pcards[i]);
         if (window.nsTrack) nsTrack('Project Viewed', { code: pcards[i].getAttribute('aria-labelledby'), title: pcards[i].querySelector('.pc-name').textContent, source: 'featured' });
-        setInfo(pcards[i].getAttribute('aria-labelledby'));
+        setInfo(pcards[i].getAttribute('aria-labelledby'), pcards[i]);
+        var hasStory = vStory && !vStory.hidden;
         var live = pcards[i].querySelector('.pc-live');
         setDemo(live ? live.getAttribute('href') : pcards[i].getAttribute('data-demo'));
         vEl.col.classList.add('is-feat');
@@ -506,7 +517,7 @@
           var fig = document.createElement('figure'); fig.className = 'vw-fig';
           var img = new Image(); img.src = src.getAttribute('src'); img.alt = src.alt; img.decoding = 'async';
           img.tabIndex = 0; img.setAttribute('role', 'button');
-          if (notes[t.id]) img.dataset.previewNote = notes[t.id];
+          if (hasStory) img.dataset.previewNote = notes[t.id] || 'feature-' + k;
           if (src.hasAttribute('width') && src.hasAttribute('height')) {
             img.width = src.width;
             img.height = src.height;
@@ -523,7 +534,7 @@
             var f2 = document.createElement('figure'); f2.className = 'vw-fig';
             var im2 = new Image(); im2.src = bits[0]; im2.alt = label; im2.decoding = 'async'; im2.loading = 'lazy';
             im2.tabIndex = 0; im2.setAttribute('role', 'button');
-            if (notes[t.id]) im2.dataset.previewNote = /\/nr-detect\.jpg$/.test(bits[0]) ? 'decision' : notes[t.id];
+            if (hasStory) im2.dataset.previewNote = /\/nr-detect\.jpg$/.test(bits[0]) ? 'decision' : notes[t.id] || 'feature-' + k;
             if (ratios[j]) {
               var size = ratios[j].split('/');
               im2.width = Number(size[0]);
@@ -564,7 +575,7 @@
         var card = a.closest('.work');
         if (!fromRoute) setProjectRoute(card);
         if (window.nsTrack) nsTrack('Project Viewed', { code: a.getAttribute('data-code'), title: a.querySelector('.work-title').textContent, source: 'list' });
-        setInfo(a.getAttribute('data-code'));
+        setInfo(a.getAttribute('data-code'), card);
         setDemo(a.hasAttribute('data-demo') ? a.getAttribute('data-demo') : a.getAttribute('href'));
         var hasStory = vStory && !vStory.hidden;
         vEl.col.classList.toggle('is-feat', Boolean(hasStory));
@@ -572,7 +583,7 @@
         fill(a);
         var title = a.querySelector('.work-title').textContent;
         vEl.col.innerHTML = '';
-        if (projectPage && card.classList.contains('is-locked')) {
+        if (projectPage && !hasStory && card.classList.contains('is-locked')) {
           var pending = document.createElement('p');
           pending.className = 'vw-project-pending';
           pending.textContent = $('.work-lock span', card).textContent.trim();
@@ -591,7 +602,7 @@
         (a.getAttribute('data-images') || '').split(',').filter(Boolean).forEach(function (f, i) {
           var n = i + 1;
           var img = new Image();
-          img.src = /^(https?:|\/?assets\/)/.test(f) ? f : CDN + f;
+          img.src = resolveWorkImage(f);
           img.tabIndex = 0; img.setAttribute('role', 'button');
           img.alt = title + ' — ' + (I18N.lang === 'en' ? 'image ' : 'ảnh ') + n;
           img.decoding = 'async';
@@ -600,6 +611,13 @@
             var figure = document.createElement('figure'), caption = document.createElement('figcaption');
             figure.className = 'vw-fig';
             img.dataset.previewNote = 'image-' + n;
+            img.addEventListener('error', function () {
+              var fallback = document.createElement('a');
+              fallback.className = 'project-story-media-fallback';
+              fallback.href = img.src; fallback.target = '_blank'; fallback.rel = 'noopener';
+              fallback.textContent = I18N.lang === 'en' ? 'Open original image ↗' : 'Mở ảnh gốc ↗';
+              img.replaceWith(fallback);
+            }, { once: true });
             if (ratios[i]) {
               var size = ratios[i].split('/');
               img.width = Number(size[0]); img.height = Number(size[1]);
