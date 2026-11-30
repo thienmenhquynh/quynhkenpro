@@ -120,10 +120,10 @@
 <link rel="stylesheet" href="/assets/project-views.css?v=2">
 <link rel="stylesheet" href="/assets/design-system.css?v=2">
 <link rel="stylesheet" href="/assets/hero.css?v=2">
-<link rel="stylesheet" href="/assets/components.css?v=16">
+<link rel="stylesheet" href="/assets/components.css?v=17">
 <link rel="stylesheet" href="/assets/liquid-glass.css?v=3">
 <script src="/assets/design-system.js?v=2"></script>
-<script src="/assets/i18n.js?v=14"></script>
+<script src="/assets/i18n.js?v=15"></script>
 <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -774,7 +774,7 @@
                 <ul class="nr-landing-index">
                   <li><button type="button" data-story-jump="overview" aria-current="location"><span data-i18n="nf.detail.tab.overview">Tổng quan</span></button></li>
                   <li><button type="button" data-story-jump="journey"><span data-i18n="nf.detail.tab.journey">Luồng sử dụng</span></button></li>
-                  <li><button type="button" data-story-jump="results"><span data-i18n="nf.detail.tab.results">Thông số</span></button></li>
+                  <li><button type="button" data-story-jump="results"><span data-i18n="nf.detail.tab.results">Kết quả</span></button></li>
                   <li><button type="button" data-story-jump="screens"><span data-i18n="nf.detail.tab.screens">Thư viện màn hình</span></button></li>
                 </ul>
               </nav>
@@ -828,14 +828,12 @@
               </section>
 
               <section class="nr-landing-section" data-story-section="results" tabindex="-1">
-                <h3><span data-i18n="nf.detail.specs">NetFoto qua 5 con số</span></h3>
-                <p id="nf-spec-heading" class="nr-result-sample"><span data-i18n="nf.detail.scope">Tính năng và giới hạn gói miễn phí</span></p>
-                <dl class="nr-result-visual" aria-labelledby="nf-spec-heading">
-                  <div><dt><span data-i18n="nf.detail.selfie">Selfie để tìm ảnh</span></dt><dd class="nr-result-figure">1</dd></div>
-                  <div><dt><span data-i18n="nf.detail.featured">Ảnh nổi bật tối đa</span></dt><dd class="nr-result-figure">12</dd></div>
-                  <div><dt><span data-i18n="nf.detail.resolution">Cạnh dài khi tải</span></dt><dd class="nr-result-figure"><span data-i18n="nf.detail.resolution.value">2.048 px</span></dd></div>
-                  <div><dt><span data-i18n="nf.detail.free">Ảnh trong gói miễn phí</span></dt><dd class="nr-result-figure"><span data-i18n="nf.detail.free.value">1.000</span></dd></div>
-                  <div><dt><span data-i18n="nf.detail.duration">Lưu trữ gói miễn phí</span></dt><dd class="nr-result-figure"><span data-i18n="nf.detail.duration.value">10 ngày</span></dd></div>
+                <h3 id="nf-results-heading" data-i18n="nf.detail.results">Kết quả NetFoto</h3>
+                <dl class="nr-result-visual nf-result-visual" aria-labelledby="nf-results-heading">
+                  <div><dt data-i18n="nf.detail.events">Sự kiện</dt><dd class="nr-result-figure">54</dd></div>
+                  <div><dt data-i18n="nf.detail.organisers">Tài khoản tổ chức</dt><dd class="nr-result-figure">75</dd></div>
+                  <div><dt data-i18n="nf.detail.eventPhotos">Ảnh sự kiện</dt><dd class="nr-result-figure" data-i18n="nf.detail.eventPhotos.value">20.000+</dd></div>
+                  <div><dt data-i18n="nf.detail.paidAccounts">Tài khoản mua gói</dt><dd class="nr-result-figure" data-i18n="nf.detail.paidAccounts.value">13,2%</dd></div>
                 </dl>
               </section>
 
