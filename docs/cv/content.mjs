@@ -67,11 +67,12 @@ export const vi = {
     race: {
       title: 'NetRace', link: ['netrace.vn', 'https://netrace.vn/giai-chay'],
       body: 'PM kiêm Product Design. Chọn phạm vi pilot bán vé tại Vân Sơn và dùng lại lõi nhận diện khuôn mặt của NetFoto để bổ sung tìm ảnh theo BIB.',
-      result: 'Pilot khoảng 300 VĐV. NetRace Photo hoàn thiện trong 1 sprint và xử lý 30.000+ ảnh qua 3 giải.',
+      result: 'Thử luồng bán vé trong phạm vi ~300 VĐV. NetRace Photo hoàn thiện trong 1 sprint và xử lý 30.000+ ảnh qua 3 giải.',
     },
     photo: {
       title: 'NetFoto', detail: 'Ảnh sự kiện',
       body: 'Ban tổ chức và nhiếp ảnh gia quản lý album, tải ảnh theo lô và cấp quyền truy cập. Khách tìm ảnh của mình bằng selfie với AI nhận diện khuôn mặt.',
+      result: '54 sự kiện · 75 tài khoản tổ chức · 20.000+ ảnh · 13,2% tài khoản mua gói.',
     },
     kol: {
       title: 'Kol.gov.vn', link: ['kol.gov.vn', 'https://kol.gov.vn/'],
@@ -88,7 +89,7 @@ export const vi = {
     },
     realty: {
       title: 'Thiên Việt & Nhadat247', detail: 'Bất động sản',
-      body: 'Định hướng sàn giao dịch Thiên Việt và cổng Nhadat247. Kết nối người mua, người bán, môi giới và đội vận hành. NetRoom hỗ trợ dựng phương án nội thất khi tư vấn.',
+      body: 'Giữ Thiên Việt ở phạm vi beta với Thiên Khôi, bàn giao vận hành cho đội BA và duy trì bảo trì kỹ thuật.',
       result: 'Nhadat247 đạt 3.000+ tài khoản mới trong 30 ngày.',
     },
   },
@@ -132,7 +133,7 @@ export const en = {
   ],
   leadership: [
     'Lead a 28–30 person technology division across product ownership, UI/UX, frontend, backend and testing. Work with SEO, media, communications, marketing and MCN teams.',
-    'Reprioritise the portfolio as markets change. Pause projects that no longer fit, refocus on value and revenue, and keep live products stable.',
+    'Reduce CMS maintenance capacity, keep the property marketplace at beta scope, and prioritise MCN, social and marketing tools, NetFoto, NetEvent and the NetRace pilot.',
     'Coach 4 POs in Agile/Scrum. Set quarterly OKRs and feature success metrics, track them after release and run A/B tests.',
     'Lead UAT and sign off releases. Train the team to use AI and use working prototypes to agree requirements with developers before each sprint.',
   ],
@@ -164,16 +165,17 @@ export const en = {
   products: {
     race: {
       title: 'NetRace', link: ['netrace.vn', 'https://netrace.vn/giai-chay'],
-      body: 'Shaped a platform for organisers, photographers and runners. AI reads BIB numbers to find race photos. NetRace ID stores photos, results and tickets across races. The platform also includes Race OS, ticketing and Email/Zalo notifications.',
+      body: 'PM and Product Designer. Scoped the Vân Sơn ticketing pilot and reused NetFoto’s face-matching core to add BIB-based photo search.',
       result: 'NetRace Photo was built in one sprint and processed 30,000+ photos across three races.',
     },
     photo: {
       title: 'NetFoto', detail: 'Event photography',
       body: 'Organisers and photographers manage albums, upload in batches and control access. Guests find their photos with a selfie using AI face matching.',
+      result: '54 events · 75 organiser accounts · 20,000+ photos · 13.2% of accounts purchased a plan.',
     },
     kol: {
       title: 'Kol.gov.vn', link: ['kol.gov.vn', 'https://kol.gov.vn/'],
-      body: 'Launched a data portal for KOLs, MCNs and influencers with official news, rankings, influence scores, profile verification and violation reporting.',
+      body: 'Fast-tracked the KOL and MCN data portal to meet the partnership deadline between NetSpace leadership and the regulator.',
       result: '15,000+ users after launch.',
     },
     cms: {
@@ -186,7 +188,7 @@ export const en = {
     },
     realty: {
       title: 'Thien Viet & Nhadat247', detail: 'Real estate',
-      body: 'Set direction for the Thien Viet marketplace and Nhadat247 portal, connecting buyers, sellers, agents and operations. NetRoom supports interior design during consultations.',
+      body: 'Kept the Thien Viet marketplace at beta scope with Thien Khoi, handed operations to its business analysis team and retained engineering maintenance.',
       result: 'Nhadat247 reached 3,000+ new accounts in 30 days.',
     },
   },

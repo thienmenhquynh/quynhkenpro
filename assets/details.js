@@ -75,10 +75,10 @@ window.PRODUCT_DETAILS = {
     "vi": {
       "d": "Dự án công nghệ Kol.gov.vn: Cổng thông tin điện tử và cơ sở dữ liệu về nhà sáng tạo nội dung số và quảng cáo trực tuyến Việt Nam. NetSpace là đối tác công nghệ, phối hợp quản lý, vận hành hệ thống và phát triển hệ sinh thái sáng tạo nội dung số.",
       "s": [],
-      "r": "PM: định nghĩa bảng xếp hạng và chỉ số, thiết kế luồng xác thực và xử lý phản ánh.",
+      "r": "PM: ưu tiên triển khai nhanh để kịp mốc hợp tác với Cục Thông tin điện tử và Chuyển đổi số. Tôi định nghĩa bảng xếp hạng, chỉ số, luồng xác thực và xử lý phản ánh.",
       "a": "",
       "f": [
-        "Chủ trì xây dựng: Cục Phát thanh, truyền hình và Thông tin điện tử, Bộ Văn hóa, Thể thao và Du lịch.",
+        "Chủ trì xây dựng theo hồ sơ dự án: Cục Phát thanh, truyền hình và Thông tin điện tử, Bộ Văn hóa, Thể thao và Du lịch.",
         "Quản lý, vận hành: Trung tâm Đo kiểm Phát thanh truyền hình và Thông tin điện tử.",
         "Mục tiêu: Thúc đẩy môi trường số minh bạch, an toàn và phát triển bền vững tại Việt Nam.",
         "Tầm nhìn: Trở thành nền tảng thông tin và cơ sở dữ liệu quốc gia uy tín về nhà sáng tạo nội dung số; cầu nối tin cậy giữa cơ quan quản lý nhà nước, doanh nghiệp và cộng đồng nhà sáng tạo."
@@ -88,10 +88,10 @@ window.PRODUCT_DETAILS = {
     "en": {
       "d": "Vietnamese information portal and database for digital creators and online advertising. NetSpace is the technology partner supporting system operation and ecosystem development.",
       "s": [],
-      "r": "PM: defined rankings and metrics, designed the verification and report-handling flows.",
+      "r": "PM: fast-tracked the launch to meet the partnership deadline with the Department of Electronic Information and Digital Transformation. I defined rankings and metrics and designed verification and reporting flows.",
       "a": "",
       "f": [
-        "Development lead: Authority of Broadcasting and Electronic Information, Ministry of Culture, Sports and Tourism.",
+        "Development lead as listed in the project profile: Authority of Broadcasting and Electronic Information, Ministry of Culture, Sports and Tourism.",
         "Operation: Broadcasting and Electronic Information Measurement Centre.",
         "Purpose: Support a transparent, safe and sustainable digital environment in Vietnam.",
         "Vision: A trusted national database connecting regulators, businesses and the creator community."
@@ -187,7 +187,7 @@ window.PRODUCT_DETAILS = {
     "vi": {
       "d": "NetEvent là bộ giải pháp gồm các công cụ giúp doanh nghiệp xây dựng quy trình tự động để triển khai truyền thông cho sự kiện và quản lý người tham dự trên môi trường số, theo chân khách hàng trước – trong – sau sự kiện.",
       "s": [],
-      "r": "PM: định hình luồng ban tổ chức, thiết kế bằng Vibe Design.",
+      "r": "PM: định hình luồng cho ban tổ chức và ưu tiên NetEvent cùng NetFoto trong năm 2026 để đội Media và Truyền thông có giải pháp chào bán.",
       "a": "Mọi loại hình sự kiện: hội nghị, hội thảo, tri ân khách hàng, đào tạo, workshop, sự kiện nội bộ, ngày hội giao lưu và ra mắt sản phẩm.",
       "f": [
         "Quản lý & phân tích tập trung: Chiến dịch, kho vé đa hạng (thường, VIP…), đơn hàng, thanh toán trên một dashboard; dữ liệu hành vi khách tiếp cận tới các sự kiện tiếp theo.",
@@ -201,7 +201,7 @@ window.PRODUCT_DETAILS = {
     "en": {
       "d": "Tools for automating event communications and attendee management across the entire event lifecycle.",
       "s": [],
-      "r": "PM: shaped the organiser flow, designed with Vibe Design.",
+      "r": "PM: shaped the organiser flow and prioritised NetEvent alongside NetFoto in 2026 so the media and communications teams could offer event solutions to clients.",
       "a": "Conferences, seminars, customer events, training, workshops, internal events and product launches.",
       "f": [
         "Central management and analytics: Manage campaigns, ticket tiers, orders and payments on one dashboard.",
@@ -284,47 +284,21 @@ window.PRODUCT_DETAILS = {
   "NS-07": {
     "vi": {
       "d": "Sàn giao dịch bất động sản trực tuyến: chuyên viên nguồn hàng nhận ký gửi, khảo sát và đăng tin; chuyên viên dẫn khách xếp lịch xem nhà, báo cáo và lập phiếu YCCCDV; Admin tổng duyệt tin, theo dõi giao dịch, dòng tiền và chi trả hoa hồng toàn sàn.",
-      "s": [
-        [
-          "5",
-          "phase giao dịch toàn trình, từ đăng tin đến bàn giao"
-        ],
-        [
-          "4",
-          "cổng liên thông: VNeID, đất đai, thuế, ngân hàng"
-        ],
-        [
-          "3",
-          "vai trò: Admin tổng, nguồn hàng, dẫn khách"
-        ],
-        [
-          "30/11/2026",
-          "mốc chốt demo trình cơ quan nhà nước"
-        ]
-      ],
-      "r": "Bản demo xin đề án. PM: định hình luồng giao dịch và phân quyền theo vai trò, dựng prototype bằng Vibe Design."
+      "s": [],
+      "r": "PM: định hình luồng giao dịch và phân quyền. Giữ sàn ở phạm vi beta với Thiên Khôi, tạm hoãn tính năng mới. Đội BA Thiên Khôi phụ trách vận hành, đội kỹ thuật bảo trì.",
+      "f": [
+        "Luồng demo: 5 giai đoạn từ đăng tin đến bàn giao, với 3 vai trò chính gồm quản trị, nguồn hàng và dẫn khách.",
+        "Phạm vi thiết kế demo: đề xuất liên thông VNeID, dữ liệu đất đai, thuế và ngân hàng."
+      ]
     },
     "en": {
       "d": "An online real estate marketplace: listing agents take consignments, survey and publish listings; showing agents schedule viewings, file reports and service requests; the central admin approves listings and tracks deals, cash flow and commission payouts across the platform.",
-      "s": [
-        [
-          "5",
-          "end-to-end deal phases, from listing to handover"
-        ],
-        [
-          "4",
-          "national gateways: VNeID, land registry, tax, banking"
-        ],
-        [
-          "3",
-          "roles: central admin, listing agent, showing agent"
-        ],
-        [
-          "30/11/2026",
-          "demo deadline for the government proposal"
-        ]
-      ],
-      "r": "Proposal demo. PM: shaped the deal flow and role-based access, built the prototype with Vibe Design."
+      "s": [],
+      "r": "PM: shaped the transaction flow and permissions. Kept the marketplace at beta scope with Thiên Khôi and deferred new features. Thiên Khôi’s business analysis team owns operations, and engineering handles maintenance.",
+      "f": [
+        "Demo workflow: five phases from listing to handover and three main roles: admin, listing agent and showing agent.",
+        "Demo design scope: proposed integrations with VNeID, the land registry, tax systems and banking."
+      ]
     }
   },
   "NS-08": {
@@ -363,28 +337,28 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "10.000+",
-          "user"
+          "chủ shop kích hoạt website"
         ],
         [
           "3 tháng",
-          "đạt KPI sau release"
+          "đạt KPI sau phát hành"
         ]
       ],
-      "r": "Product Design Lead kiêm PO."
+      "r": "Product Design Lead kiêm PO. Dẫn dắt thiết kế Storefront và Page Builder KMS2, đồng sở hữu backlog với Product Executive."
     },
     "en": {
       "d": "KiotViet Page Builder: a no-code tool for shop owners to build their own store website.",
       "s": [
         [
           "10,000+",
-          "users"
+          "shop owners activated a website"
         ],
         [
           "3 months",
           "to hit KPI after release"
         ]
       ],
-      "r": "Product Design Lead and PO."
+      "r": "Product Design Lead and PO. Led Storefront and Page Builder KMS2 design and co-owned the backlog with the Product Executive."
     }
   },
   "CS-03": {
