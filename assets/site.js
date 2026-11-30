@@ -331,7 +331,7 @@
         if (!section) return;
         var offset = section.getBoundingClientRect().top - vEl.scroll.getBoundingClientRect().top;
         section.focus({ preventScroll: true });
-        vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight - 8, behavior: 'instant' });
+        vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight, behavior: 'instant' });
       });
 
       function setStory(key, detail) {

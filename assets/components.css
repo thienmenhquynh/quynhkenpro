@@ -333,10 +333,12 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   top:0;
   max-width:var(--story-content-width);
   margin-inline:auto;
-  padding-block-end:6px;
+  padding-block-end:16px;
   background:var(--background);
 }
 .nr-story-tabs {
+  width:fit-content;
+  max-width:100%;
   padding:2px 4px;
   overflow-x:auto;
   overflow-y:hidden;
