@@ -641,9 +641,11 @@
       function step(d) {
         var list = seq();
         if (!list.length) return;
+        var focusTitle = projectPage && document.activeElement.closest('.vw-project-end');
         var cur = seqPos(vMode === 'feat' ? { p: pcards[fIdx] } : { w: workLinks[vIdx] });
         var nx = list[(cur + d + list.length) % list.length];
         if (nx.p) openFeat(pcards.indexOf(nx.p), 0); else openWork(nx.w);
+        if (focusTitle) vEl.title.focus({ preventScroll: true });
       }
       /* Bấm ảnh trong trang xem trước để xem toàn màn hình; ← → chuyển ảnh, Esc đóng */
       var lb = document.createElement('div'), lbImg = new Image(), lbCap = document.createElement('h3'), lbList = [], lbIdx = 0, lbTrigger;

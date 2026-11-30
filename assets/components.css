@@ -315,17 +315,38 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-hero > .nr-landing-metrics { grid-area:metrics; }
 .nr-landing-cover { grid-area:cover; margin:0; }
 .nr-landing-cover figcaption { margin-top:8px; color:var(--muted-foreground); font-size:13px; }
+.viewer[data-project-page] { inset:0; height:100dvh; }
+.viewer[data-project-page][open] {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+}
 .viewer[data-project-page] .vw-bar { gap:8px; padding:6px var(--gutter); }
 .viewer[data-project-page]:has(.vw-story-nav:not([hidden])) .vw-bar { border-block-end:0; }
 .viewer[data-project-page] .vw-avatar { width:32px; height:32px; }
 .viewer[data-project-page] .vw-code { font-size:12px; line-height:16px; }
 .viewer[data-project-page] .vw-titles h2 { line-height:22px; }
-.viewer[data-project-page] .vw-scroll:has(> .vw-story-nav:not([hidden])) {
+.viewer[data-project-page] .vw-scroll {
   --story-content-width:1200px;
+  padding-block-end:max(var(--space-5), env(safe-area-inset-bottom));
+}
+.viewer[data-project-page] .vw-scroll:has(> .vw-story-nav:not([hidden])) {
   padding-block-start:0;
   overflow-x:hidden;
   scrollbar-width:none;
 }
+.vw-project-end {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  max-width:var(--story-content-width);
+  margin:24px auto 0;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  background:var(--card);
+}
+.vw-project-end .code { color:var(--muted-foreground); white-space:nowrap; }
+.vw-project-end .btn-primary { margin-inline-start:auto; }
 .vw-story-nav {
   position:sticky;
   z-index:6;
