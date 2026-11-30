@@ -668,6 +668,7 @@ window.I18N = (function () {
     'wk.end': 'End of project',
     'wk.locked': 'Screens coming soon',
     'wk.nextProj': 'Next project',
+    'wk.backTop': 'Back to top',
     'wk.nav': 'Project navigation',
     'wk.prev': 'Previous project',
     'wk.next': 'Next project',

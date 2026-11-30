@@ -291,10 +291,11 @@
       var vInfo = $('#vw-info'), vInfoD = $('#vw-info-d'), vStats = $('#vw-stats'), vInfoR = $('#vw-info-r'), vProfile = $('#vw-profile'), vKey = null;
       var vStory = $('#vw-story');
       var vStoryNav = $('#vw-story-nav');
+      var vTop = $('.vw-back-top', viewer);
+      var vEnd = $('.vw-project-end', viewer);
       var vStoryCard = null;
       var storyFrame = 0;
       function updateStoryTab() {
-        storyFrame = 0;
         var tabs = vStoryNav && $('.nr-story-tabs', vStoryNav);
         if (!tabs || vStory.hidden) return;
         var edge = vStoryNav.getBoundingClientRect().bottom + 10;
@@ -319,9 +320,30 @@
           }
         });
       }
-      if (vStory) vEl.scroll.addEventListener('scroll', function () {
-        if (!vStory.hidden && !storyFrame) storyFrame = requestAnimationFrame(updateStoryTab);
-      }, { passive: true });
+      function updateViewerScroll() {
+        storyFrame = 0;
+        if (!viewer.open) return;
+        updateStoryTab();
+        if (!vTop) return;
+        var scroll = vEl.scroll;
+        var maxScroll = scroll.scrollHeight - scroll.clientHeight;
+        vTop.hidden = scroll.scrollTop <= Math.min(240, maxScroll / 2);
+        if (!vTop.hidden) {
+          var lift = Math.max(0, scroll.getBoundingClientRect().bottom - vEnd.getBoundingClientRect().top);
+          vTop.style.setProperty('--vw-top-lift', lift + 'px');
+        }
+      }
+      function scheduleViewerScroll() {
+        if (!storyFrame) storyFrame = requestAnimationFrame(updateViewerScroll);
+      }
+      if (vStory) vEl.scroll.addEventListener('scroll', scheduleViewerScroll, { passive: true });
+      if (vTop) {
+        window.addEventListener('resize', scheduleViewerScroll);
+        vTop.addEventListener('click', function () {
+          vEl.title.focus({ preventScroll: true });
+          vEl.scroll.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' });
+        });
+      }
       if (vStory) vEl.scroll.addEventListener('click', function (event) {
         var preview = event.target.closest('[data-story-preview]');
         if (preview && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -489,6 +511,16 @@
         vEl.sub.textContent = card.querySelector('.pc-lead').textContent;
         setCount(seqPos({ p: card }));
       }
+      function showViewer() {
+        if (!viewer.open) {
+          lastFocus = document.activeElement;
+          viewer.showModal();
+          document.body.classList.add('vw-lock');
+        }
+        if (projectPage) vEl.title.focus({ preventScroll: true });
+        vEl.scroll.scrollTo({ top: 0, behavior: 'instant' });
+        scheduleViewerScroll();
+      }
       function openFeat(i, start, fromRoute) {
         vMode = 'feat'; fIdx = i;
         if (!fromRoute) setProjectRoute(pcards[i]);
@@ -545,8 +577,7 @@
             f2.appendChild(im2); f2.appendChild(c2); vEl.col.appendChild(f2);
           });
         });
-        vEl.scroll.scrollTop = 0;
-        if (!viewer.open) { lastFocus = document.activeElement; viewer.showModal(); document.body.classList.add('vw-lock'); }
+        showViewer();
         if (target && start) {
           if (vStory && !vStory.hidden) scrollToImage([].indexOf.call(vEl.col.querySelectorAll('img'), target.querySelector('img')));
           else setTimeout(function () { vEl.scroll.scrollTop = target.offsetTop - 24; }, 60);
@@ -634,18 +665,15 @@
           (rowEl || vEl.col).appendChild(img);
           if (rowEl && n >= rowEnd) rowEl = null;
         });
-        vEl.scroll.scrollTop = 0;
-        if (!viewer.open) { lastFocus = document.activeElement; viewer.showModal(); document.body.classList.add('vw-lock'); }
+        showViewer();
         if (window.gsap && !reduce.matches) gsap.fromTo(vEl.col, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
       }
       function step(d) {
         var list = seq();
         if (!list.length) return;
-        var focusTitle = projectPage && document.activeElement.closest('.vw-project-end');
         var cur = seqPos(vMode === 'feat' ? { p: pcards[fIdx] } : { w: workLinks[vIdx] });
         var nx = list[(cur + d + list.length) % list.length];
         if (nx.p) openFeat(pcards.indexOf(nx.p), 0); else openWork(nx.w);
-        if (focusTitle) vEl.title.focus({ preventScroll: true });
       }
       /* Bấm ảnh trong trang xem trước để xem toàn màn hình; ← → chuyển ảnh, Esc đóng */
       var lb = document.createElement('div'), lbImg = new Image(), lbCap = document.createElement('h3'), lbList = [], lbIdx = 0, lbTrigger;

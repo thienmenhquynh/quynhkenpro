@@ -347,6 +347,16 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .vw-project-end .code { color:var(--muted-foreground); white-space:nowrap; }
 .vw-project-end .btn-primary { margin-inline-start:auto; }
+.viewer .vw-back-top {
+  position:absolute;
+  z-index:7;
+  inset-inline-end:max(var(--gutter), env(safe-area-inset-right));
+  inset-block-end:calc(max(16px, env(safe-area-inset-bottom)) + var(--vw-top-lift, 0px));
+  border-radius:9999px;
+  background:var(--card);
+  box-shadow:var(--elevation-raised);
+}
+.viewer .vw-back-top[hidden],.viewer.lb-open .vw-back-top { display:none; }
 .vw-story-nav {
   position:sticky;
   z-index:6;
