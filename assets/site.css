@@ -1190,6 +1190,7 @@ p, li, small { text-wrap:pretty; }
 .cs-list li { position:relative; padding-left:20px; font-size:17px; line-height:26px; }
 .cs-list li::before { content:""; position:absolute; left:2px; top:10px; width:7px; height:7px; border-radius:50%; background:var(--accent-cyan); }
 .cs-result p { font-size:18px; line-height:28px; }
+.cs-result a { color:var(--cyan-ink); text-decoration:underline; text-underline-offset:.2em; }
 .cs-body .story-ask { margin-top:8px; padding-top:20px; font-size:15px; line-height:22px; }
 .cs-end { padding:96px 0; }
 .cs-end .btn-row { margin-top:24px; }

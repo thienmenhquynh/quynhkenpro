@@ -69,7 +69,8 @@ function content(locale, profile) {
   const productCards = profile.type === 'design' ? cards(products) : entries(products);
   const leadership = section(labels.leadership, '<ul class="notes">' +
     (profile.leadership || locale.leadership).map(note => '<li>' + esc(note) + '</li>').join('') + '</ul>');
-  const previous = section(labels.previous, entries(locale.history));
+  const product = profile.type === 'product';
+  const previous = section(labels.previous, entries(product ? locale.history.slice(1) : locale.history));
   const current = entry({
     title: profile.type === 'design' ? 'NetSpace · Product Manager · Product Design' : 'NetSpace · Product Manager',
     date: locale.present,
@@ -81,8 +82,10 @@ function content(locale, profile) {
     <div class="metrics">${profile.stats.map(([number, label]) =>
       `<div class="metric"><strong>${esc(number)}</strong>${esc(label)}</div>`).join('')}</div>
   </header>`;
-  const currentSection = section(labels.experience, current);
-  const portfolio = section(labels.portfolio, productCards);
+  const currentSection = section(labels.experience, current + (product ? entry(locale.history[0]) : ''));
+  const portfolio = section(labels.portfolio, product
+    ? entries(['race', 'photo', 'kol', 'realty'].map(key => locale.products[key]))
+    : productCards);
   const design = profile.type === 'design';
   const pageOne = intro + currentSection + (design ? previous + leadership : portfolio);
   const pageTwo = design

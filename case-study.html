@@ -73,13 +73,13 @@
 }
 </script>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="stylesheet" href="assets/design-system.css?v=2">
 <link rel="stylesheet" href="assets/hero.css?v=2">
 <link rel="stylesheet" href="assets/components.css?v=4">
 <link rel="stylesheet" href="assets/liquid-glass.css?v=3">
 <script src="assets/design-system.js?v=2"></script>
-<script src="assets/i18n.js?v=11"></script>
+<script src="assets/i18n.js?v=17"></script>
 <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -229,7 +229,7 @@
         <li aria-current="page">Case study</li>
       </ol>
       <h1 id="cs-title" class="display" data-i18n="cs.title">Bài toán, cách làm, <span class="grad-text">kết quả.</span></h1>
-      <p class="lead" data-i18n="cs.lead">Bốn câu chuyện tôi hay kể khi phỏng vấn. Mỗi câu có bối cảnh, những việc tôi trực tiếp làm và con số đo được bằng người dùng thật.</p>
+      <p class="lead" data-i18n="cs.lead">Bốn case phỏng vấn về bài toán, quyết định tôi trực tiếp phụ trách và những gì ghi nhận sau khi triển khai.</p>
       <ol class="cs-toc"><li><a href="#netrace"><span class="cs-toc-no">01</span><span class="cs-toc-t"><b>NetRace</b><small data-i18n="st.t1">Vận hành giải chạy từ mở bán đến sau vạch đích</small></span></a></li><li><a href="#kol"><span class="cs-toc-no">02</span><span class="cs-toc-t"><b>Kol.gov.vn</b><small data-i18n="st.t2">Cổng dữ liệu KOL/MCN từ con số 0</small></span></a></li><li><a href="#danh-muc"><span class="cs-toc-no">03</span><span class="cs-toc-t"><b><span data-i18n="cs.prod3">Danh mục sản phẩm</span></b><small data-i18n="st.t3">Dám dừng để dồn lực đúng chỗ</small></span></a></li><li><a href="#page-builder"><span class="cs-toc-no">04</span><span class="cs-toc-t"><b>Page Builder KMS2</b><small data-i18n="st.t4">Để chủ shop tự dựng website, không cần code</small></span></a></li></ol>
     </div>
   </section>
@@ -299,7 +299,7 @@
         </section>
         <div class="cs-block"><h3 class="cs-label" data-i18n="nr.photoLabel">Quyết định sản phẩm</h3><p data-i18n="nr.photo">NetFoto đã có lõi nhận diện khuôn mặt để tìm ảnh sự kiện. Tôi chọn dùng lại lõi đó cho NetRace Photo và dành sprint để bổ sung đọc số BIB, tăng tốc xử lý và phân loại, rồi liên kết các ảnh qua tín hiệu BIB hoặc khuôn mặt. Ảnh rõ BIB có thể hỗ trợ tìm ảnh bị che số, trong khi ảnh rõ mặt giúp bổ sung các góc chụp khác. Team hoàn thiện phần NetRace Photo trong một sprint, khoảng 1–2 tuần.</p></div>
         <div class="cs-block"><h3 class="cs-label" data-i18n="nr.roadmapLabel">Lộ trình</h3><div><p data-i18n="nr.roadmap">Roadmap NetRace Q4/2026 gồm bốn luồng: NetRace Photo, NetRace ID và AI CRM, Email/Zalo và sàn vé online. Tháng 10 tập trung vào nhận diện BIB/khuôn mặt, hồ sơ runner và VietQR. Tháng 11 mở rộng NetRace OS, AI chăm sóc, email tự động và mua vé nhóm. Tháng 12 lên kế hoạch báo cáo AI, Zalo, quản lý vé, thanh toán thẻ và đóng gói cho mùa giải 2027.</p><figure class="cs-shot"><a href="assets/feat/nr-roadmap.jpg"><img src="assets/feat/nr-roadmap.jpg" width="1600" height="1131" alt="Lộ trình Quý 4/2026 của NetRace" data-i18n-alt="pf.race1a" loading="lazy"></a></figure></div></div>
-        <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="nr.resultLabel">Kết quả</h3><p><span data-i18n="nr.aggregate.caseResult">Hồ sơ NetSpace xác định NetRace hỗ trợ bán vé, quản lý vận động viên và tìm ảnh cho chuỗi ba giải GreatRace tại Phú Thọ và Quảng Ninh. Tổng đơn thanh toán và số runner có vé hợp lệ chưa có số tổng hợp được xác nhận.</span></p></div>
+        <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="nr.resultLabel">Kết quả</h3><p><span data-i18n="nr.aggregate.caseResult">NetRace thử luồng bán vé tại Vân Sơn với phạm vi khoảng 300 VĐV. Nhóm hoàn thiện NetRace Photo trong một sprint và xử lý 30.000+ ảnh qua 3 giải.</span> <a href="/du-an/netrace" data-i18n="nr.aggregate.caseDetail">Xem số liệu bán vé minh họa trong chi tiết dự án</a>.</p></div>
         <div class="cs-block"><h3 class="cs-label" data-i18n="nr.lessonLabel">Bài học</h3><p data-i18n="nr.lesson">Một đơn có thể chứa nhiều vé. Khi tổng hợp cả chuỗi, cần đếm riêng đơn đã thanh toán, vé còn hiệu lực và runner duy nhất qua các giải. Dùng cùng kỳ báo cáo và đối soát hoàn tiền trước khi so sánh tỷ lệ thanh toán, doanh thu vé, check-in và tỷ lệ quay lại.</p></div>
       </article>
     </div>
@@ -317,8 +317,8 @@
       <article class="cs-body">
         <p class="eyebrow"><span class="sec-no">02</span><span>Case study</span></p>
         <h2 id="cs-t2" class="display display-md" data-i18n="st.t2">Cổng dữ liệu KOL/MCN từ con số 0</h2>
-        <div class="cs-block"><h3 class="cs-label" data-i18n="st.prob">Bài toán</h3><p data-i18n="st.p2">Thị trường KOL/MCN thiếu một nguồn thông tin chính thức, có xác thực và kênh tiếp nhận phản ánh vi phạm.</p></div>
-        <div class="cs-block"><h3 class="cs-label" data-i18n="st.act">Tôi làm</h3><ul class="cs-list"><li data-i18n="cs.a21">Định nghĩa bảng xếp hạng KOL, MCN theo tuần, tháng và chỉ số ảnh hưởng xã hội.</li><li data-i18n="cs.a22">Thiết kế hồ sơ và luồng xác thực KOL/MCN, cùng kênh tiếp nhận và xử lý phản ánh vi phạm.</li><li data-i18n="cs.a23">Nối KolSafety: quét video và kênh trên TikTok, YouTube, Facebook, chấm Điểm An toàn 0–100.</li><li data-i18n="cs.a24">Cổng thông tin công khai với bản tin và tài liệu chính thức.</li></ul></div>
+        <div class="cs-block"><h3 class="cs-label" data-i18n="st.prob">Bài toán</h3><p data-i18n="st.p2">Thị trường KOL/MCN cần nguồn thông tin chính thức, cơ chế xác thực và kênh tiếp nhận phản ánh. Cổng cần go-live kịp thời điểm Ban lãnh đạo NetSpace triển khai hợp tác với Cục Thông tin điện tử và Chuyển đổi số.</p></div>
+        <div class="cs-block"><h3 class="cs-label" data-i18n="st.act">Tôi làm</h3><ul class="cs-list"><li data-i18n="cs.a21">Định nghĩa bảng xếp hạng KOL, MCN theo tuần, tháng và chỉ số ảnh hưởng xã hội.</li><li data-i18n="cs.a22">Thiết kế hồ sơ và luồng xác thực KOL/MCN, cùng kênh tiếp nhận và xử lý phản ánh vi phạm.</li><li data-i18n="cs.a23">Nối KolSafety: quét video và kênh trên TikTok, YouTube, Facebook, chấm Điểm An toàn 0–100.</li><li data-i18n="cs.a24">Dành một giai đoạn triển khai nhanh cho cổng để kịp mốc hợp tác, với bản tin và tài liệu chính thức được công khai khi ra mắt.</li></ul></div>
         <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="st.res">Kết quả</h3><p data-i18n="st.r2">Đạt <b>15.000+ user</b> sau khi ra mắt.</p></div>
         <p class="story-ask"><svg class="ico-sm" aria-hidden="true"><use href="#i-mic"/></svg><span><b data-i18n="st.askL">Hỏi tôi về:</b> <span data-i18n="st.q2">cách chọn chỉ số xếp hạng sao cho công bằng và khó bị thao túng.</span></span></p>
       </article>
@@ -328,7 +328,7 @@
   <section id="danh-muc" class="cs-case band-light band-dots" data-theme="dark" aria-labelledby="cs-t3" data-theme-follow>
     <div class="wrap cs-grid">
       <aside class="cs-meta cap c-lime">
-        <div class="story-top"><span class="badge">NetSpace · 2025</span><span class="cs-no">03 / 04</span></div>
+        <div class="story-top"><span class="badge">NetSpace · 2025–2026</span><span class="cs-no">03 / 04</span></div>
         <p class="story-prod"><span data-i18n="cs.prod3">Danh mục sản phẩm</span></p>
         <p class="story-num"><b>25</b><span data-i18n="st.u3">sản phẩm được ưu tiên lại</span></p>
         <ul class="cs-areas"><li class="area-chip a-media"><b>8</b><span data-i18n="ns.aMedia">Truyền thông</span></li><li class="area-chip a-ai"><b>5</b><span data-i18n="ns.aAi">AI dùng chung</span></li><li class="area-chip a-kol"><b>5</b><span data-i18n="ns.aKol">KOL / MCN</span></li><li class="area-chip a-re"><b>7</b><span data-i18n="ns.aRe">Bất động sản</span></li></ul>
@@ -337,9 +337,9 @@
       <article class="cs-body">
         <p class="eyebrow"><span class="sec-no">03</span><span>Case study</span></p>
         <h2 id="cs-t3" class="display display-md" data-i18n="st.t3">Dám dừng để dồn lực đúng chỗ</h2>
-        <div class="cs-block"><h3 class="cs-label" data-i18n="st.prob">Bài toán</h3><p data-i18n="st.p3">Thị trường báo chí suy giảm trong khi Khối Công nghệ 28–30 người phải gánh 25 sản phẩm chạy song song.</p></div>
-        <div class="cs-block"><h3 class="cs-label" data-i18n="st.act">Tôi làm</h3><ul class="cs-list"><li data-i18n="cs.a31">Rà lại 25 sản phẩm theo tác động kinh doanh và năng lực delivery của Khối Công nghệ 28–30 người.</li><li data-i18n="cs.a32">Đề xuất tạm dừng các dự án báo chí không còn phù hợp khi thị trường suy giảm.</li><li data-i18n="cs.a33">Chuyển nguồn lực sang sản phẩm tạo giá trị và doanh thu, vẫn giữ vận hành ổn định sản phẩm đang chạy.</li><li data-i18n="cs.a34">Đặt OKR theo quý và success metric cho từng tính năng để đo lại sau release.</li></ul></div>
-        <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="st.res">Kết quả</h3><p data-i18n="st.r3">Danh mục gọn hơn; đội tập trung vào các sản phẩm tạo giá trị và doanh thu.</p></div>
+        <div class="cs-block"><h3 class="cs-label" data-i18n="st.prob">Bài toán</h3><p data-i18n="st.p3">Lưu lượng truy cập báo chí và các sản phẩm CMS giảm khi độc giả chuyển sang mạng xã hội. Dịch vụ làm website bằng vibe coding tăng cạnh tranh về giá, trong khi thị trường BĐS chững lại. Tôi rà soát 25 sản phẩm với Khối Công nghệ 28–30 người gồm PO, UI/UX, Frontend, Backend và Tester để xác định phần duy trì và phần cần đầu tư.</p></div>
+        <div class="cs-block"><h3 class="cs-label" data-i18n="st.act">Tôi làm</h3><ul class="cs-list"><li data-i18n="cs.a31"><b>Nội dung và CMS.</b> Giảm nguồn lực bảo trì và vận hành, chuyển thời gian của đội sang các công cụ cho MCN, Social và Marketing.</li><li data-i18n="cs.a32"><b>Sàn BĐS.</b> Giữ Thiên Việt ở phạm vi đủ chạy beta với Thiên Khôi. Tạm hoãn tính năng mới, bàn giao vận hành cho đội BA Thiên Khôi và giữ đội kỹ thuật phụ trách bảo trì.</li><li data-i18n="cs.a33"><b>Sự kiện năm 2026.</b> Ưu tiên NetFoto và NetEvent để đội Media và Truyền thông có giải pháp chào bán, đồng thời dành nguồn lực thử nghiệm NetRace cho giải chạy.</li><li data-i18n="cs.a34"><b>Kol.gov.vn.</b> Dành một giai đoạn triển khai nhanh để cổng kịp go-live theo mốc hợp tác giữa Ban lãnh đạo NetSpace và Cục Thông tin điện tử và Chuyển đổi số.</li></ul></div>
+        <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="st.res">Kết quả</h3><p data-i18n="st.r3">Nguồn lực phát triển được ưu tiên cho công cụ MCN, Social, Marketing và nhóm sản phẩm sự kiện. Thiên Việt có đầu mối vận hành beta và đầu mối bảo trì kỹ thuật.</p></div>
         <p class="story-ask"><svg class="ico-sm" aria-hidden="true"><use href="#i-mic"/></svg><span><b data-i18n="st.askL">Hỏi tôi về:</b> <span data-i18n="st.q3">cách tôi thuyết phục stakeholder dừng một dự án.</span></span></p>
       </article>
     </div>
@@ -350,7 +350,7 @@
       <aside class="cs-meta cap c-mint">
         <div class="story-top"><span class="badge">KiotViet · 2022–2025</span><span class="cs-no">04 / 04</span></div>
         <p class="story-prod">Page Builder KMS2</p>
-        <p class="story-num"><b data-i18n="st.n4">10.000+</b><span data-i18n="st.u4">user, đạt KPI sau 3 tháng</span></p>
+        <p class="story-num"><b data-i18n="st.n4">10.000+</b><span data-i18n="st.u4">chủ shop kích hoạt website, đạt KPI sau 3 tháng</span></p>
         <figure class="cs-shot"><img src="https://mir-s3-cdn-cf.behance.net/projects/808_webp/738b6a203448047.66989bc5b89fd.jpg" width="808" height="632" alt="Website bán hàng KiotViet dựng bằng Page Builder" data-i18n-alt="cs.alt4" loading="lazy"></figure>
         <a class="btn btn-secondary cs-link" href="https://www.behance.net/gallery/203448047/KiotViet-Web-Cung-cp-Website-ban-hang-KiotViet" target="_blank" rel="noopener"><span data-i18n="cs.l4">Xem case study trên Behance</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </aside>
@@ -359,7 +359,7 @@
         <h2 id="cs-t4" class="display display-md" data-i18n="st.t4">Để chủ shop tự dựng website, không cần code</h2>
         <div class="cs-block"><h3 class="cs-label" data-i18n="st.prob">Bài toán</h3><p data-i18n="st.p4">Nhà bán lẻ trên KiotViet cần website bán hàng nhưng không có đội kỹ thuật.</p></div>
         <div class="cs-block"><h3 class="cs-label" data-i18n="st.act">Tôi làm</h3><ul class="cs-list"><li data-i18n="cs.a41">Dẫn team thiết kế Page Builder KMS2 và Storefront: công cụ no-code để chủ shop tự dựng website bán hàng.</li><li data-i18n="cs.a42">Định hướng UI/UX và Design System dùng chung cho các mẫu website.</li><li data-i18n="cs.a43">Đồng sở hữu backlog cùng Product Executive: phạm vi, ưu tiên tính năng, user story, acceptance criteria.</li></ul></div>
-        <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="st.res">Kết quả</h3><p data-i18n="st.r4"><b>10.000+ user</b>, đạt KPI ngay sau <b>3 tháng</b> release.</p></div>
+        <div class="cs-block cs-result"><h3 class="cs-label" data-i18n="st.res">Kết quả</h3><p data-i18n="st.r4"><b>10.000+ chủ shop</b> đã kích hoạt website. Đạt KPI sau <b>3 tháng</b> phát hành.</p></div>
         <p class="story-ask"><svg class="ico-sm" aria-hidden="true"><use href="#i-mic"/></svg><span><b data-i18n="st.askL">Hỏi tôi về:</b> <span data-i18n="st.q4">cách đơn giản hoá công cụ no-code cho người không rành công nghệ.</span></span></p>
       </article>
     </div>
