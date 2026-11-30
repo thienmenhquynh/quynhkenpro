@@ -293,11 +293,17 @@
         storyFrame = 0;
         var tabs = vStoryNav && $('.nr-story-tabs', vStoryNav);
         if (!tabs || vStory.hidden) return;
-        var edge = tabs.getBoundingClientRect().bottom + 26;
+        var edge = vStoryNav.getBoundingClientRect().bottom + 10;
+        var sections = $$('[data-story-section]', vStory);
         var active = 'overview';
-        $$('[data-story-section]', vStory).forEach(function (section) {
+        sections.forEach(function (section) {
           if (section.getBoundingClientRect().top <= edge) active = section.dataset.storySection;
         });
+        var scroll = vEl.scroll;
+        if (sections.length && scroll.scrollHeight > scroll.clientHeight + 2 &&
+            scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop <= 2) {
+          active = sections[sections.length - 1].dataset.storySection;
+        }
         $$('[data-story-jump]', tabs).forEach(function (button) {
           if (button.dataset.storyJump !== active) {
             button.removeAttribute('aria-current');
@@ -323,8 +329,9 @@
         if (!button) return;
         var section = vStory.querySelector('[data-story-section="' + button.dataset.storyJump + '"]');
         if (!section) return;
+        var offset = section.getBoundingClientRect().top - vEl.scroll.getBoundingClientRect().top;
         section.focus({ preventScroll: true });
-        section.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'start' });
+        vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight - 8, behavior: 'instant' });
       });
 
       function setStory(key, detail) {
