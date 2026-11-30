@@ -337,8 +337,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   background:var(--background);
 }
 .nr-story-tabs {
-  width:fit-content;
-  max-width:100%;
+  width:100%;
   padding:2px 4px;
   overflow-x:auto;
   overflow-y:hidden;
@@ -346,6 +345,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   overscroll-behavior-inline:contain;
   scrollbar-width:thin;
   scrollbar-color:color-mix(in srgb,var(--muted-foreground) 65%,var(--card)) transparent;
+  border-radius:var(--radius-xl);
   background:var(--card);
 }
 .nr-landing-facts { display:grid; gap:8px; margin:16px 0; }
