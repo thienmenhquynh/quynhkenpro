@@ -345,9 +345,9 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   overscroll-behavior-inline:contain;
   scrollbar-width:thin;
   scrollbar-color:color-mix(in srgb,var(--muted-foreground) 65%,var(--card)) transparent;
-  border-radius:var(--radius-xl);
   background:var(--card);
 }
+.nr-story-tabs,.nr-landing-index button { border-radius:9999px; }
 .nr-landing-facts { display:grid; gap:8px; margin:16px 0; }
 .nr-landing-facts > div {
   display:grid;
@@ -363,7 +363,6 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   min-height:var(--touch-target);
   padding:4px 9px;
   border:0;
-  border-radius:var(--radius-md);
   background:transparent;
   color:var(--muted-foreground);
   font:600 13px/1.3 var(--font-body);
