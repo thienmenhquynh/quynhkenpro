@@ -551,8 +551,12 @@ window.PRODUCT_DETAILS = {
   },
   "NS-15": {
     "vi": {
-      "d": "TKG Proptech — dữ liệu xác thực, kết nối tối ưu — là giải pháp cốt lõi mang tính chủ lực trong Hệ sinh thái Công nghệ đa nền tảng của Thiên Khôi Group, nâng cao năng lực kết nối và hỗ trợ những nhà Môi giới.",
+      "d": "TKG Proptech được phát triển theo đặt hàng của Thiên Khôi Group để quản lý nguồn hàng bất động sản và giúp môi giới tìm được thông tin phù hợp với nhu cầu khách hàng.",
       "s": [
+        [
+          "40.000+",
+          "Tài khoản môi giới đăng ký · Đầu năm 2026"
+        ],
         [
           "120.000",
           "Thông tin BĐS xác thực"
@@ -560,14 +564,11 @@ window.PRODUCT_DETAILS = {
         [
           "30",
           "Tiêu chí phân loại"
-        ],
-        [
-          "40.000+",
-          "Nhà Tư vấn, Môi giới sử dụng"
         ]
       ],
-      "r": "",
-      "a": "",
+      "r": "Với vai trò PM, tôi làm việc thường xuyên với 2 PO để lên kế hoạch theo tuần và theo sprint. Tôi hỗ trợ các PO tìm phương án và kết nối các nhóm để xử lý vướng mắc, giữ tiến độ đã cam kết với ban lãnh đạo.",
+      "a": "Đội ngũ môi giới và các đơn vị kinh doanh trong hệ thống Thiên Khôi Group, gồm 21 trụ sở và chi nhánh trên toàn quốc cùng 448 đại lý kinh doanh đất nền.",
+      "problem": "Có thời điểm backlog vượt 400 hạng mục, từ yêu cầu của các bên liên quan đến góp ý của môi giới. Nhóm PM và PO phải liên tục phân loại, đánh giá và thống nhất thứ tự triển khai với các bên để phân bổ nguồn lực hợp lý, giảm nguy cơ phát sinh lỗi và yêu cầu thay đổi trong quá trình triển khai.",
       "f": [
         "Kết nối và tự động đăng tin: Ứng dụng công nghệ AI tiên tiến, hỗ trợ tìm kiếm thông tin và tự động phân phối thông tin trên nhiều nền tảng quảng cáo BĐS.",
         "Phân loại thông minh: Dữ liệu được hệ thống hóa theo 30 tiêu chí, giúp lọc, đối chiếu và tìm BĐS phù hợp với nhu cầu khách hàng."
@@ -575,8 +576,12 @@ window.PRODUCT_DETAILS = {
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     },
     "en": {
-      "d": "The core solution in Thien Khoi Group’s multi-platform technology ecosystem, connecting verified property data with brokers.",
+      "d": "Thien Khoi Group commissioned TKG Proptech to manage property inventory and help brokers find listings that match their clients’ needs.",
       "s": [
+        [
+          "40,000+",
+          "Registered broker accounts · Early 2026"
+        ],
         [
           "120,000",
           "Verified property records"
@@ -584,14 +589,11 @@ window.PRODUCT_DETAILS = {
         [
           "30",
           "Classification criteria"
-        ],
-        [
-          "40,000+",
-          "Consultants and brokers using the platform"
         ]
       ],
-      "r": "",
-      "a": "Property consultants and brokers in the Thien Khoi ecosystem.",
+      "r": "As PM, I worked closely with two POs to plan weekly timelines and sprints. I helped them work through solutions and coordinated across teams to resolve blockers and meet commitments to leadership.",
+      "a": "Brokers and business units in Thien Khoi Group’s network, which spans 21 offices and branches nationwide and 448 agencies selling land plots.",
+      "problem": "At times, the backlog exceeded 400 items from stakeholders and brokers. The PM and POs continually triaged requests, assessed trade-offs and aligned stakeholders on the order of delivery to allocate resources and reduce the risk of defects and late change requests.",
       "f": [
         "Connectivity and automatic posting: Use AI to find property information and distribute listings across property advertising platforms.",
         "Intelligent classification: Organise data using 30 criteria to find properties matching client needs."
