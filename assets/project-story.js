@@ -15,6 +15,16 @@
     return link;
   }
 
+  function linkLabel(url, type) {
+    var link = new URL(url);
+    var en = I18N.lang === 'en';
+    if (/(^|\.)behance\.net$/.test(link.hostname)) return en ? 'View on Behance' : 'Xem trên Behance';
+    if (type === 'prototype' || (/(^|\.)figma\.com$/.test(link.hostname) && link.pathname.startsWith('/proto/'))) {
+      return en ? 'Open prototype' : 'Mở Prototype';
+    }
+    return en ? 'Open website' : 'Mở Website';
+  }
+
   function imagePreview(source, note) {
     var link = element('a', 'nr-landing-frame');
     var img = element('img');
@@ -151,7 +161,7 @@
     if (locked) intro.appendChild(element('p', 'nr-landing-caption', t('Đang cập nhật ảnh', 'Screens are being updated')));
     if (demo && /^https:\/\//.test(demo)) {
       var actions = element('div', 'btn-row');
-      actions.appendChild(external(demo, /behance\.net/.test(demo) ? t('Xem trên Behance', 'View on Behance') : t('Mở bản demo', 'Open the demo'), 'btn btn-primary'));
+      actions.appendChild(external(demo, linkLabel(demo, (work || card).dataset.demoType), 'btn btn-primary'));
       intro.appendChild(actions);
     }
     hero.appendChild(intro);
@@ -243,37 +253,37 @@
       roadmap.appendChild(roadmapPanel);
     }
 
-    if (results.length || cases.length) {
+    if (results.length) {
       var outcome = section('results', t('Kết quả', 'Results'));
-      if (results.length) {
-        var list = element('dl', 'nr-result-visual');
-        if (examples) {
-          var label = element('p', 'nr-result-sample', t('Số liệu minh họa', 'Illustrative figures'));
-          label.id = 'project-result-sample';
-          list.setAttribute('aria-labelledby', label.id);
-          outcome.appendChild(label);
+      var list = element('dl', 'nr-result-visual');
+      if (examples) {
+        var label = element('p', 'nr-result-sample', t('Số liệu minh họa', 'Illustrative figures'));
+        label.id = 'project-result-sample';
+        list.setAttribute('aria-labelledby', label.id);
+        outcome.appendChild(label);
+      }
+      results.forEach(function (metric) {
+        var card = element('div');
+        card.appendChild(element('dt', '', metric[1]));
+        card.appendChild(element('dd', 'nr-result-figure', metric[0]));
+        list.appendChild(card);
+      });
+      outcome.appendChild(list);
+    }
+
+    if (cases.length) {
+      var practice = section('examples', t('Ứng dụng thực tế', 'In practice'));
+      var caseGrid = element('div', 'nr-landing-grid project-story-grid');
+      cases.forEach(function (entry) {
+        var card = element('article', 'nr-landing-panel');
+        card.appendChild(element('h4', '', entry.name));
+        card.appendChild(element('p', '', entry.text));
+        if (/^https:\/\//.test(entry.url || '')) {
+          card.appendChild(external(entry.url, t('Xem dự án', 'View project'), 'nr-visual-preview'));
         }
-        results.forEach(function (metric) {
-          var card = element('div');
-          card.appendChild(element('dt', '', metric[1]));
-          card.appendChild(element('dd', 'nr-result-figure', metric[0]));
-          list.appendChild(card);
-        });
-        outcome.appendChild(list);
-      }
-      if (cases.length) {
-        var caseGrid = element('div', 'nr-landing-grid project-story-grid');
-        cases.forEach(function (entry) {
-          var card = element('article', 'nr-landing-panel');
-          card.appendChild(element('h4', '', entry.name));
-          card.appendChild(element('p', '', entry.text));
-          if (/^https:\/\//.test(entry.url || '')) {
-            card.appendChild(external(entry.url, t('Xem dự án', 'View project'), 'nr-visual-preview'));
-          }
-          caseGrid.appendChild(card);
-        });
-        outcome.appendChild(caseGrid);
-      }
+        caseGrid.appendChild(card);
+      });
+      practice.appendChild(caseGrid);
     }
 
     if (hasGallery) {

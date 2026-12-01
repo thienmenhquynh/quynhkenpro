@@ -299,6 +299,18 @@
       var vEnd = $('.vw-project-end', viewer);
       var vStoryCard = null;
       var storyFrame = 0;
+      var storyJump = null;
+      function fitResults() {
+        if (!viewer.open || !vResults) return;
+        var navHeight = vStoryNav.offsetHeight;
+        vEl.scroll.style.setProperty('--story-nav-height', navHeight + 'px');
+        vResults.classList.toggle('is-sticky', !vResults.hidden &&
+          vResults.offsetHeight + navHeight + 8 <= vEl.scroll.clientHeight);
+      }
+      if (vResults && typeof ResizeObserver === 'function') {
+        var resultsObserver = new ResizeObserver(fitResults);
+        [vEl.scroll, vStoryNav, vResults].forEach(function (node) { resultsObserver.observe(node); });
+      }
       function placeResults() {
         var results = resultsSlot && (vResults.firstElementChild || resultsSlot.nextElementSibling);
         if (!results) return;
@@ -310,11 +322,12 @@
           resultsSlot.after(results);
           vResults.hidden = true;
         }
+        fitResults();
         scheduleViewerScroll();
       }
       if (resultsDesktop) resultsDesktop.addEventListener('change', placeResults);
 
-      function updateStoryTab(selected) {
+      function updateStoryTab() {
         var tabs = vStoryNav && $('.nr-story-tabs', vStoryNav);
         if (!tabs || vStory.hidden) return;
         var edge = vStoryNav.getBoundingClientRect().bottom + 10;
@@ -328,7 +341,10 @@
             scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop <= 2) {
           active = sections[sections.length - 1].dataset.storySection;
         }
-        if (selected) active = selected;
+        if (storyJump) {
+          if (Math.abs(scroll.scrollTop - storyJump.top) <= 2) active = storyJump.key;
+          else storyJump = null;
+        }
         $$('[data-story-jump]', tabs).forEach(function (button) {
           if (button.dataset.storyJump !== active) {
             button.removeAttribute('aria-current');
@@ -358,7 +374,10 @@
       }
       if (vStory) vEl.scroll.addEventListener('scroll', scheduleViewerScroll, { passive: true });
       if (vTop) {
-        window.addEventListener('resize', scheduleViewerScroll);
+        window.addEventListener('resize', function () {
+          fitResults();
+          scheduleViewerScroll();
+        });
         vTop.addEventListener('click', function () {
           vEl.title.focus({ preventScroll: true });
           vEl.scroll.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' });
@@ -373,21 +392,22 @@
         }
         var button = event.target.closest('[data-story-jump]');
         if (!button) return;
-        if (button.dataset.storyJump === 'results' && vResults && !vResults.hidden) {
-          vResults.firstElementChild.focus({ preventScroll: true });
-          updateStoryTab('results');
-          return;
-        }
-        var section = vStory.querySelector('[data-story-section="' + button.dataset.storyJump + '"]');
+        var key = button.dataset.storyJump;
+        var sideResult = key === 'results' && vResults && !vResults.hidden && vResults.firstElementChild;
+        var section = sideResult || vStory.querySelector('[data-story-section="' + key + '"]');
         if (!section) return;
-        var offset = section.getBoundingClientRect().top - vEl.scroll.getBoundingClientRect().top;
         section.focus({ preventScroll: true });
-        vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight, behavior: 'instant' });
-        updateStoryTab(button.dataset.storyJump);
+        if (!sideResult || !vResults.classList.contains('is-sticky')) {
+          var offset = section.getBoundingClientRect().top - vEl.scroll.getBoundingClientRect().top;
+          vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight, behavior: 'instant' });
+        }
+        storyJump = { key: key, top: vEl.scroll.scrollTop };
+        updateStoryTab();
       });
 
       function setStory(key, detail, card) {
         if (!vStory) return false;
+        storyJump = null;
         var template = detail && document.getElementById(key + '-story');
         var content = template ? editorialStory(template, key, detail) :
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
@@ -562,6 +582,7 @@
         }
         if (projectPage) vEl.title.focus({ preventScroll: true });
         vEl.scroll.scrollTo({ top: 0, behavior: 'instant' });
+        fitResults();
         scheduleViewerScroll();
       }
       function openFeat(i, start, fromRoute) {
@@ -726,7 +747,7 @@
       lb.className = 'vw-lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
       lb.innerHTML = '<button class="btn btn-icon vw-lb-close" type="button" aria-label="Đóng"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>' +
         '<button class="btn btn-icon vw-lb-nav" type="button" data-lb="-1" aria-label="Ảnh trước"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>' +
-        '<div class="vw-lb-main"><div class="vw-lb-stage"></div><aside class="vw-lb-info"><div class="vw-lb-notes"></div></aside></div>' +
+        '<div class="vw-lb-main"><div class="vw-lb-stage"></div><aside class="vw-lb-info" tabindex="0" aria-labelledby="vw-preview-title"><div class="vw-lb-notes"></div></aside></div>' +
         '<button class="btn btn-icon vw-lb-nav" type="button" data-lb="1" aria-label="Ảnh sau"><svg class="ico" aria-hidden="true"><use href="#i-chev-r"/></svg></button>';
       lbCap.className = 'vw-lb-cap';
       lbCap.id = 'vw-preview-title';
@@ -754,7 +775,6 @@
           lbNotes.appendChild(description);
         }
         $('.vw-lb-info', lb).scrollTop = 0;
-        lb.querySelector('.vw-lb-stage').scrollTop = 0;
       }
       function lbOpen(trigger) {
         lbTrigger = trigger;

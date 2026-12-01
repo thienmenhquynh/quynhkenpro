@@ -307,27 +307,33 @@ window.PRODUCT_DETAILS = {
   },
   "NS-06": {
     "vi": {
-      "d": "KOLSafety là nền tảng kiểm duyệt nội dung video tiếng Việt ứng dụng AI, giúp nhà sáng tạo nội dung, KOL/KOC và MCN phát hiện rủi ro trước khi xuất bản — dựa trên Bộ Quy tắc ứng xử trên môi trường số (QĐ 423/QĐ-BVHTTDL).",
+      "d": "KOLSafety dùng AI để kiểm duyệt video tiếng Việt trước khi xuất bản theo Bộ Quy tắc ứng xử trên môi trường số (QĐ 423/QĐ-BVHTTDL). Phân hệ Brand Safety giúp nhãn hàng và agency nghiệm thu video KOL/KOC theo tiêu chí từng chiến dịch.",
       "s": [],
       "r": "PM: xây quy trình quét → cảnh báo → xử lý, bộ quy tắc và ngưỡng vi phạm, admin portal.",
       "a": "KOL, KOC, MCN, agency và nhãn hàng cần kiểm duyệt, nghiệm thu số lượng lớn video nhanh chóng, kịp thời phát hiện vi phạm và chỉnh sửa trước khi xuất bản, tránh rủi ro gỡ video và bị xử phạt.",
       "f": [
         "Kiểm duyệt video hàng loạt: Tải nhiều video cùng lúc, AI chấm Điểm An toàn 0–100, chỉ rõ nội dung và mốc thời gian vi phạm.",
         "Rà soát toàn bộ kênh: Quét định kỳ kênh TikTok, YouTube, Facebook; phân loại từng video theo 3 mức An toàn, Vùng xám, Vi phạm.",
-        "Đăng video hàng loạt: Đăng video đã kiểm duyệt lên TikTok, YouTube, Facebook chỉ với một thao tác, hỗ trợ lên lịch tự động."
+        "Đăng video hàng loạt: Đăng video đã kiểm duyệt lên TikTok, YouTube, Facebook chỉ với một thao tác, hỗ trợ lên lịch tự động.",
+        "Brand Safety · Tiêu chí chiến dịch: Thiết lập yêu cầu về hashtag, mô tả, thời lượng, tên nhãn hàng, chữ trên màn hình và logo.",
+        "Nghiệm thu video KOL/KOC: Đối chiếu video với 6 nhóm tiêu chí và lưu hình ảnh tại đoạn vi phạm để nhãn hàng dễ duyệt và yêu cầu chỉnh sửa."
       ],
+      "fi": [null, null, null, 11],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     },
     "en": {
-      "d": "AI moderation for Vietnamese videos, helping creators, KOLs, KOCs and MCNs identify risks before publishing against the online code of conduct in Decision 423/QD-BVHTTDL.",
+      "d": "KOLSafety uses AI to review Vietnamese videos before publishing against the online code of conduct in Decision 423/QD-BVHTTDL. Its Brand Safety module helps brands and agencies review KOL/KOC videos against campaign criteria.",
       "s": [],
       "r": "PM: built the scan → alert → action flow, rule sets and thresholds, and the admin portal.",
       "a": "Creators, MCNs, agencies and brands reviewing large volumes of video before publishing.",
       "f": [
         "Batch video moderation: Score videos from 0–100 and identify issues with timestamps.",
         "Whole-channel review: Scan TikTok, YouTube and Facebook channels and classify videos as Safe, Grey area or Violation.",
-        "Batch publishing: Publish reviewed videos across TikTok, YouTube and Facebook, including scheduling."
+        "Batch publishing: Publish reviewed videos across TikTok, YouTube and Facebook, including scheduling.",
+        "Brand Safety · Campaign criteria: Set requirements for hashtags, descriptions, video duration, brand names, on-screen text and logos.",
+        "KOL/KOC video acceptance: Check videos against six sets of criteria and capture evidence of issues so brands can review and request changes."
       ],
+      "fi": [null, null, null, 11],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     }
   },
@@ -540,32 +546,6 @@ window.PRODUCT_DETAILS = {
         "Plans and validity: Free 1,000 photos for 10 days; upgrade for more photos and longer storage."
       ],
       "fi": [12, 13, 6, 7, 8, 9, 1, 4, 14],
-      "source": "https://netspace-profile.vercel.app/giai-phap.html"
-    }
-  },
-  "NS-14": {
-    "vi": {
-      "d": "Brand Safety là nền tảng kiểm duyệt nội dung video tiếng Việt ứng dụng AI, giúp các nhãn hàng/agency phát hiện rủi ro trước khi xuất bản và nghiệm thu video KOL/KOC theo tiêu chí chiến dịch.",
-      "s": [],
-      "r": "",
-      "a": "Nhãn hàng và agency cần nghiệm thu số lượng lớn video KOL/KOC nhanh chóng, kịp thời phát hiện vi phạm và chỉnh sửa trước khi xuất bản, tránh rủi ro gỡ video và bị xử phạt.",
-      "f": [
-        "Quản lý theo chiến dịch quảng cáo: Khởi tạo chiến dịch và tiêu chí nghiệm thu như hashtag, nội dung mô tả, thời lượng, nhóm tên nhãn hàng, chữ trên màn hình, logo.",
-        "Nghiệm thu video KOL/KOC: Đối chiếu video với 6 loại tiêu chí của nhãn hàng, chụp rõ vi phạm trong video.",
-        "Xuất bản đa nền tảng: Đăng video đạt lên TikTok, YouTube, Facebook chỉ với một thao tác, hỗ trợ lên lịch tự động."
-      ],
-      "source": "https://netspace-profile.vercel.app/giai-phap.html"
-    },
-    "en": {
-      "d": "AI moderation of Vietnamese videos for brands and agencies to identify risks before publication and review KOL/KOC deliverables against campaign criteria.",
-      "s": [],
-      "r": "",
-      "a": "Brands and agencies reviewing large volumes of KOL/KOC videos before publishing.",
-      "f": [
-        "Campaign-based review: Define hashtags, descriptions, duration, brand names, on-screen text and logo requirements.",
-        "KOL/KOC video acceptance: Check six campaign criteria and capture evidence of violations.",
-        "Multi-platform publishing: Publish or schedule approved videos on TikTok, YouTube and Facebook."
-      ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     }
   },
@@ -809,8 +789,7 @@ window.PROJECT_RESULT_EXAMPLES = {
   "netsocial": [[320, "Nội dung đã chuyển đổi", "Content items repurposed"], [18, "Nhóm nội dung sử dụng", "Content teams using NetSocial"]],
   "netbiz": [[42, "Website đã xuất bản", "Websites published"], [26, "Doanh nghiệp sử dụng", "Businesses using NetBiz"]],
   "netevent": [[24, "Sự kiện đã triển khai", "Events run"], [3200, "Lượt đăng ký", "Registrations"]],
-  "kolsafety": [[840, "Video đã kiểm duyệt", "Videos reviewed"], [72, "Kênh được theo dõi", "Channels monitored"]],
-  "brand-safety": [[1200, "Video đã kiểm tra", "Videos checked"], [18, "Chiến dịch được theo dõi", "Campaigns monitored"]],
+  "kolsafety": [[840, "Video đã kiểm duyệt", "Videos reviewed"], [72, "Kênh được theo dõi", "Channels monitored"], [18, "Chiến dịch được theo dõi", "Campaigns monitored"]],
   "thien-khoi-hrm": [[920, "Hồ sơ nhân sự", "Employee records"], [14, "Đơn vị sử dụng", "Business units using HRM"]],
   "thien-khoi-id": [[680, "Tài khoản đã kích hoạt", "Activated accounts"], [32, "Nhóm trao đổi", "Discussion groups"]],
   "netagent": [[160, "Môi giới dùng thử", "Brokers in the pilot"], [4200, "Lượt tra cứu bằng AI", "AI queries"]],
@@ -818,7 +797,5 @@ window.PROJECT_RESULT_EXAMPLES = {
   "bannha888": [[460, "Tin đăng đã duyệt", "Approved listings"], [180, "Lượt liên hệ về tin đăng", "Listing enquiries"]],
   "netroom": [[120, "Phương án không gian đã tạo", "Room concepts created"], [46, "Môi giới sử dụng", "Brokers using NetRoom"]],
   "mxh-goc-nhin-moi": [[1400, "Độc giả hoạt động", "Active readers"], [7800, "Lượt xem nội dung", "Content views"]],
-  "thien-viet": [[280, "Hồ sơ ký gửi tiếp nhận", "Property submissions received"], [36, "Chuyên viên sử dụng", "Agents using the platform"]],
-  "crawler-big-data": [[24, "Nguồn dữ liệu kết nối", "Connected data sources"], [5200, "Bản ghi thu thập mỗi ngày", "Records collected daily"]],
-  "matrix-chat-call": [[180, "Tài khoản hoạt động", "Active accounts"], [960, "Lượt gọi", "Calls made"]]
+  "thien-viet": [[280, "Hồ sơ ký gửi tiếp nhận", "Property submissions received"], [36, "Chuyên viên sử dụng", "Agents using the platform"]]
 };

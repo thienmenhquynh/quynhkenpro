@@ -18,6 +18,10 @@
     { "source": "/du-an/:slug", "destination": "/du-an" }
   ],
   "redirects": [
+    { "source": "/:locale(en|vn)/du-an/brand-safety", "destination": "/:locale/du-an/kolsafety", "permanent": true },
+    { "source": "/du-an/brand-safety", "destination": "/du-an/kolsafety", "permanent": true },
+    { "source": "/:locale(en|vn)/du-an/:retired(crawler-big-data|matrix-chat-call)", "destination": "/:locale/du-an", "permanent": true },
+    { "source": "/du-an/:retired(crawler-big-data|matrix-chat-call)", "destination": "/du-an", "permanent": true },
     { "source": "/pm-po", "destination": "/", "permanent": false },
     { "source": "/pm", "destination": "/", "permanent": false }
   ]
