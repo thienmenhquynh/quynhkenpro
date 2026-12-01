@@ -38,8 +38,7 @@
   /* ---------- Ngôn ngữ VN / EN ---------- */
   $$('.lang [data-lang]').forEach(function (b) {
     b.addEventListener('click', function () {
-      if (b.getAttribute('aria-pressed') === 'true') return;
-      I18N.set(b.getAttribute('data-lang'));
+      I18N.switchLanguage(b.getAttribute('data-lang'));
     });
   });
 
@@ -247,14 +246,15 @@
         projectRoutes.set(card.dataset.projectSlug, card);
       });
       function routeSlug() {
-        var match = /^\/du-an\/([a-z0-9-]+)\/?$/.exec(location.pathname);
+        var match = /^\/du-an\/([a-z0-9-]+)$/.exec(I18N.pagePath(location.pathname));
         return match && match[1];
       }
       function setProjectRoute(card) {
         if (!projectPage || !card || routeSlug() === card.dataset.projectSlug) return;
-        var path = '/du-an/' + card.dataset.projectSlug + location.search;
+        var path = I18N.pageUrl('/du-an/' + card.dataset.projectSlug + location.search);
         if (viewer.open) history.replaceState(history.state, '', path);
         else history.pushState({ qkProject: true }, '', path);
+        I18N.syncPageLinks();
       }
       function visibleWorks() { return workLinks.filter(function (a) { return !a.closest('.work').hidden; }); }
       function fill(a) {
@@ -752,7 +752,10 @@
         lbClose(); document.body.classList.remove('vw-lock');
         if (projectPage && routeSlug()) {
           if (history.state && history.state.qkProject) history.back();
-          else history.replaceState(null, '', '/du-an' + location.search);
+          else {
+            history.replaceState(null, '', I18N.pageUrl('/du-an' + location.search));
+            I18N.syncPageLinks();
+          }
         }
         if (lastFocus) lastFocus.focus({ preventScroll: true });
       });
@@ -772,7 +775,7 @@
       if (projectPage) {
         var share = $('.vw-share', viewer), shareStatus = $('#vw-share-status');
         share.addEventListener('click', function () {
-          var link = location.origin + location.pathname + location.search;
+          var link = location.origin + I18N.pageUrl(location.pathname + location.search);
           function showLink() { window.prompt(I18N.lang === 'en' ? 'Project link' : 'Link dự án', link); }
           if (!navigator.clipboard) { showLink(); return; }
           navigator.clipboard.writeText(link).then(function () {
@@ -782,6 +785,7 @@
           }, showLink);
         });
         function openRoute() {
+          I18N.syncPageLinks();
           var card = projectRoutes.get(routeSlug());
           if (!card) {
             if (viewer.open) viewer.close();

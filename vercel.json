@@ -12,6 +12,9 @@
     }
   ],
   "rewrites": [
+    { "source": "/:locale(en|vn)", "destination": "/" },
+    { "source": "/:locale(en|vn)/:page(du-an|case-study|designer|ai-product)", "destination": "/:page" },
+    { "source": "/:locale(en|vn)/du-an/:slug", "destination": "/du-an" },
     { "source": "/du-an/:slug", "destination": "/du-an" }
   ],
   "redirects": [

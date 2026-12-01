@@ -579,7 +579,7 @@ window.I18N = (function () {
     'ai.role': 'AI Product Builder · Product Manager',
     'ai.lead': '10+ years in digital products, 4 years owning products. I build every NetSpace product with <span class="hl">Vibe Design</span>: turning ideas into <b>working builds</b> with AI (Claude Code, Lovable, v0), then measuring them with <b>real users</b>.',
     'ai.cv': 'Download CV (PDF)',
-    'ai.cvHref': 'assets/Hoang-Xuan-Quynh-CV-AI-Product-EN.pdf', 'ai.cvFile': 'Hoang-Xuan-Quynh-CV-AI-Product-EN.pdf',
+    'ai.cvHref': '/assets/Hoang-Xuan-Quynh-CV-AI-Product-EN.pdf', 'ai.cvFile': 'Hoang-Xuan-Quynh-CV-AI-Product-EN.pdf',
     'ai.ctaBuilds': 'See what I built',
     'ai.s1': 'Kol.gov.vn visitors in week one', 'ai.s2': 'NetRace photos, 3 races', 'ai.s3': 'Products owned',
     'ai.caption': 'Photo of Hoang Xuan Quynh, AI Product Builder.',
@@ -758,7 +758,24 @@ window.I18N = (function () {
   var store = new WeakMap(); // giữ bản VN gốc của từng phần tử
   var lang = 'vi';
 
+  var localePrefix = /^\/(en|vn)(?=\/|$)/;
+  var pagePattern = /^\/(?:$|case-study$|designer$|ai-product$|du-an(?:\/[a-z0-9-]+)?$)/;
+
+  function pagePath(pathname) {
+    return pathname.replace(localePrefix, '').replace(/\/$/, '').replace(/\/index(?:\.html)?$/, '').replace(/\.html$/, '') || '/';
+  }
+
+  function pageUrl(path, language) {
+    var url = new URL(path, location.origin);
+    var page = pagePath(url.pathname);
+    if (url.origin !== location.origin || !pagePattern.test(page)) return null;
+    url.searchParams.delete('lang');
+    return (language === 'en' ? '/en' : '/vn') + (page === '/' ? '' : page) + url.search + url.hash;
+  }
+
   function readPref() {
+    var prefix = localePrefix.exec(location.pathname);
+    if (prefix) return prefix[1] === 'en' ? 'en' : 'vi';
     var q = /[?&]lang=(en|vi)\b/.exec(location.search);
     if (q) return q[1];
     try { return localStorage.getItem('qk-lang') === 'vi' ? 'vi' : 'en'; } catch (e) { return 'en'; } // mặc định tiếng Anh
@@ -781,12 +798,28 @@ window.I18N = (function () {
     root.querySelectorAll('[data-i18n-content]').forEach(function (el) { swap(el, el.getAttribute('data-i18n-content'), 'content'); });
     root.querySelectorAll('[data-i18n-href]').forEach(function (el) { swap(el, el.getAttribute('data-i18n-href'), 'href'); });
     root.querySelectorAll('[data-i18n-download]').forEach(function (el) { swap(el, el.getAttribute('data-i18n-download'), 'download'); });
+    root.querySelectorAll('a[href]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || /^[#?]/.test(href)) return;
+      var localized = pageUrl(href, lang);
+      if (localized && localized !== href) link.setAttribute('href', localized);
+    });
+  }
+
+  function syncPageLinks() {
+    var page = pagePath(location.pathname);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = location.origin + (localePrefix.test(location.pathname) ? pageUrl(page, lang) : page);
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (link) {
+      link.href = location.origin + (link.hreflang === 'x-default' ? page : pageUrl(page, link.hreflang));
+    });
   }
 
   function apply(l) {
     lang = l === 'en' ? 'en' : 'vi';
     document.documentElement.lang = lang;
     translate(document);
+    syncPageLinks();
     document.querySelectorAll('.lang [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
@@ -794,6 +827,14 @@ window.I18N = (function () {
   return {
     init: function () { apply(readPref()); }, // luôn chạy để lưu bản VN gốc trước khi animation đổi chữ
     set: function (l) { savePref(l); apply(l); },
+    switchLanguage: function (l) {
+      var destination = pageUrl(location.href, l);
+      savePref(l);
+      if (destination && destination !== location.pathname + location.search + location.hash) location.assign(destination);
+    },
+    pagePath: pagePath,
+    pageUrl: function (path) { return pageUrl(path, lang); },
+    syncPageLinks: syncPageLinks,
     translate: translate,
     get lang() { return lang; },
     t: function (key) { return lang === 'en' ? EN[key] : VI_UI[key]; },
