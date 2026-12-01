@@ -181,6 +181,18 @@
       context.appendChild(contextGrid);
     }
 
+    var evidence = card.querySelector('template[data-project-evidence]');
+    if (evidence) {
+      var photos = section('event-photos', t('Hình ảnh thực tế', 'Conference photos'));
+      photos.classList.add('kol-event-photos');
+      var gallery = evidence.content.cloneNode(true);
+      I18N.translate(gallery);
+      gallery.querySelectorAll('[data-story-preview]').forEach(function (link) {
+        note(link.dataset.storyPreview, [link.closest('figure').querySelector('figcaption').textContent.trim()]);
+      });
+      photos.appendChild(gallery);
+    }
+
     if (features.length) {
       var product = section('journey', t('Tính năng', 'Features'));
       var featureGrid = element('div', 'nr-landing-grid project-story-grid');
