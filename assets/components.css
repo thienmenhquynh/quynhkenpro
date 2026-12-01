@@ -162,6 +162,7 @@ section .cs-meta.cap { padding:24px; }
 .pcard[data-theme] .br-url { border-color:transparent; box-shadow:none; }
 .pcard .br-mock { background:var(--card); }
 .work-media { border-color:var(--border); box-shadow:var(--elevation-card); transition:box-shadow .2s ease,border-color .2s ease; }
+.work-media.is-contain > img { object-fit:contain; }
 .work-link:hover .work-media,.work-link:focus-visible .work-media { box-shadow:var(--elevation-media); border-color:var(--edge-raised); }
 .work-link:hover .work-media img,.work-link:focus-visible .work-media img { transform:scale(1.015); }
 .work-tags .badge { box-shadow:none; }
