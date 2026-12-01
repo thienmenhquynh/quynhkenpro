@@ -570,6 +570,7 @@ window.PRODUCT_DETAILS = {
       "a": "Đội ngũ môi giới và các đơn vị kinh doanh trong hệ thống Thiên Khôi Group, gồm 21 trụ sở và chi nhánh trên toàn quốc cùng 448 đại lý kinh doanh đất nền.",
       "problem": "Có thời điểm backlog vượt 400 hạng mục, từ yêu cầu của các bên liên quan đến góp ý của môi giới. Nhóm PM và PO phải liên tục phân loại, đánh giá và thống nhất thứ tự triển khai với các bên để phân bổ nguồn lực hợp lý, giảm nguy cơ phát sinh lỗi và yêu cầu thay đổi trong quá trình triển khai.",
       "f": [
+        "Nhập và duyệt nguồn hàng: Đây là luồng phức tạp nhất, áp dụng cho đất nền, dự án thứ cấp và bất động sản cho thuê. Người dùng nhập 36 trường dữ liệu qua khoảng 8 bước. Hồ sơ được kiểm tra và đánh dấu “Chuẩn” hoặc “Chưa chuẩn” trước bước duyệt. Chỉ hồ sơ đã duyệt mới lên danh sách nguồn hàng. Nhóm liên tục so sánh và tinh chỉnh các phương án UI/UX cho luồng này.",
         "Kết nối và tự động đăng tin: Ứng dụng công nghệ AI tiên tiến, hỗ trợ tìm kiếm thông tin và tự động phân phối thông tin trên nhiều nền tảng quảng cáo BĐS.",
         "Phân loại thông minh: Dữ liệu được hệ thống hóa theo 30 tiêu chí, giúp lọc, đối chiếu và tìm BĐS phù hợp với nhu cầu khách hàng."
       ],
@@ -595,6 +596,7 @@ window.PRODUCT_DETAILS = {
       "a": "Brokers and business units in Thien Khoi Group’s network, which spans 21 offices and branches nationwide and 448 agencies selling land plots.",
       "problem": "At times, the backlog exceeded 400 items from stakeholders and brokers. The PM and POs continually triaged requests, assessed trade-offs and aligned stakeholders on the order of delivery to allocate resources and reduce the risk of defects and late change requests.",
       "f": [
+        "Property intake and approval: The most complex workflow covers land plots, secondary-market properties and rentals. Users complete 36 fields across about eight steps. Each submission is marked as meeting or not meeting data standards before review. Only approved submissions appear in the inventory. The team iterated on multiple UI/UX options for the workflow.",
         "Connectivity and automatic posting: Use AI to find property information and distribute listings across property advertising platforms.",
         "Intelligent classification: Organise data using 30 criteria to find properties matching client needs."
       ],
