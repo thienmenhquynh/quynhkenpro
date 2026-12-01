@@ -368,14 +368,13 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .nr-story-tabs {
   width:100%;
-  padding:2px 4px;
+  padding:3px;
   overflow-x:auto;
   overflow-y:hidden;
-  scroll-padding-inline:4px;
+  scroll-padding-inline:3px;
   overscroll-behavior-inline:contain;
-  scrollbar-width:thin;
-  scrollbar-color:color-mix(in srgb,var(--muted-foreground) 65%,var(--card)) transparent;
-  background:var(--card);
+  scrollbar-width:none;
+  background:var(--secondary);
 }
 .nr-story-tabs,.nr-landing-index button { border-radius:9999px; }
 .nr-story-tabs::-webkit-scrollbar { display:none; }
@@ -391,17 +390,28 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-facts dd { margin:0; font-weight:600; }
 .nr-landing-index { list-style:none; display:flex; gap:2px; width:max-content; padding:0; margin:0; }
 .nr-landing-index button {
-  min-height:var(--touch-target);
-  padding:4px 9px;
+  min-height:var(--control-height-xs);
+  padding:3px 12px;
   border:0;
   background:transparent;
   color:var(--muted-foreground);
-  font:600 13px/1.3 var(--font-body);
+  font:600 12px/1.3 var(--font-body);
   white-space:nowrap;
   cursor:pointer;
 }
-.nr-landing-index button:is(:hover,[aria-current="location"]) { background:var(--accent); color:var(--accent-foreground); }
+.nr-landing-index button:hover { color:var(--foreground); }
+.nr-landing-index button[aria-current="location"] {
+  background:var(--card);
+  color:var(--primary);
+  box-shadow:var(--shadow-xs);
+}
+[data-theme="dark"] .nr-landing-index button[aria-current="location"] {
+  background:color-mix(in srgb,var(--card) 87%,var(--foreground));
+}
 .nr-landing-index button:focus-visible { outline:2px solid var(--ring); outline-offset:-2px; }
+@media (forced-colors:active) {
+  .nr-landing-index button[aria-current="location"] { outline:1px solid Highlight; outline-offset:-2px; }
+}
 .nr-landing :is([data-story-preview], .nr-visual-preview):focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .nr-landing a[data-story-preview] { cursor:zoom-in; }
 .nr-visual-preview {
