@@ -291,11 +291,29 @@
       var vInfo = $('#vw-info'), vInfoD = $('#vw-info-d'), vStats = $('#vw-stats'), vInfoR = $('#vw-info-r'), vProfile = $('#vw-profile'), vKey = null;
       var vStory = $('#vw-story');
       var vStoryNav = $('#vw-story-nav');
+      var vResults = $('#vw-results');
+      var resultsDesktop = vResults && window.matchMedia('(min-width:1024px)');
+      var resultsSlot = null;
       var vTop = $('.vw-back-top', viewer);
       var vEnd = $('.vw-project-end', viewer);
       var vStoryCard = null;
       var storyFrame = 0;
-      function updateStoryTab() {
+      function placeResults() {
+        var results = resultsSlot && (vResults.firstElementChild || resultsSlot.nextElementSibling);
+        if (!results) return;
+        if (resultsDesktop.matches) {
+          vResults.appendChild(results);
+          vResults.setAttribute('aria-label', $('h3', results).textContent.trim());
+          vResults.hidden = false;
+        } else {
+          resultsSlot.after(results);
+          vResults.hidden = true;
+        }
+        scheduleViewerScroll();
+      }
+      if (resultsDesktop) resultsDesktop.addEventListener('change', placeResults);
+
+      function updateStoryTab(selected) {
         var tabs = vStoryNav && $('.nr-story-tabs', vStoryNav);
         if (!tabs || vStory.hidden) return;
         var edge = vStoryNav.getBoundingClientRect().bottom + 10;
@@ -309,6 +327,7 @@
             scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop <= 2) {
           active = sections[sections.length - 1].dataset.storySection;
         }
+        if (selected) active = selected;
         $$('[data-story-jump]', tabs).forEach(function (button) {
           if (button.dataset.storyJump !== active) {
             button.removeAttribute('aria-current');
@@ -353,6 +372,11 @@
         }
         var button = event.target.closest('[data-story-jump]');
         if (!button) return;
+        if (button.dataset.storyJump === 'results' && vResults && !vResults.hidden) {
+          vResults.firstElementChild.focus({ preventScroll: true });
+          updateStoryTab('results');
+          return;
+        }
         var section = vStory.querySelector('[data-story-section="' + button.dataset.storyJump + '"]');
         if (!section) return;
         var offset = section.getBoundingClientRect().top - vEl.scroll.getBoundingClientRect().top;
@@ -367,6 +391,11 @@
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
         vStory.hidden = !content;
         vStory.replaceChildren();
+        if (vResults) {
+          vResults.hidden = true;
+          vResults.replaceChildren();
+          resultsSlot = null;
+        }
         if (vStoryNav) {
           vStoryNav.hidden = !content;
           vStoryNav.replaceChildren();
@@ -374,6 +403,12 @@
         if (!content) return false;
         if (vStoryNav) vStoryNav.appendChild($('.nr-story-tabs', content));
         vStory.appendChild(content);
+        var results = vResults && $('[data-story-section="results"]', vStory);
+        if (results && $('.nr-result-visual', results)) {
+          resultsSlot = document.createComment('Results return here on narrow screens');
+          results.before(resultsSlot);
+          placeResults();
+        }
         return true;
       }
       function editorialStory(template, key, detail) {

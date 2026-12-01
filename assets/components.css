@@ -333,6 +333,9 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .viewer[data-project-page] .vw-titles h2 { line-height:22px; }
 .viewer[data-project-page] .vw-scroll {
   --story-content-width:1200px;
+  --story-tabs-padding:3px;
+  --story-tabs-gap:16px;
+  --story-nav-height:calc(var(--control-height-xs) + 2 * var(--story-tabs-padding) + var(--story-tabs-gap));
   padding-block-end:max(var(--space-5), env(safe-area-inset-bottom));
 }
 .viewer[data-project-page] .vw-scroll:has(> .vw-story-nav:not([hidden])) {
@@ -369,12 +372,12 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   top:0;
   max-width:var(--story-content-width);
   margin-inline:auto;
-  padding-block-end:16px;
+  padding-block-end:var(--story-tabs-gap);
   background:var(--background);
 }
 .nr-story-tabs {
   width:100%;
-  padding:3px;
+  padding:var(--story-tabs-padding);
   overflow-x:auto;
   overflow-y:hidden;
   scroll-padding-inline:3px;
@@ -717,4 +720,41 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
 @media (max-width:480px) {
   .pcards .pcard[data-theme] .feat-item { gap:8px; padding-inline:8px; }
   .pcards .fi-title { font-size:14px; line-height:20px; overflow-wrap:anywhere; }
+}
+
+@media (min-width:1024px) {
+  .vw-layout:has(> .vw-results:not([hidden])) {
+    grid-template-columns:minmax(0,1fr) clamp(230px,25%,300px);
+    max-width:var(--story-content-width);
+  }
+  .vw-layout:has(> .vw-results:not([hidden])) > :is(.vw-story,.vw-gallery) { grid-column:1; }
+  .vw-results {
+    grid-column:2;
+    grid-row:1 / span 2;
+    position:sticky;
+    top:var(--story-nav-height);
+    min-width:0;
+    max-height:calc(100dvh - var(--story-nav-height) - 116px);
+    overflow:auto;
+    border-radius:var(--radius-xl);
+    scrollbar-width:thin;
+  }
+  .vw-results > section { padding:16px; background:var(--card); }
+  .vw-results > section:focus-visible { outline:2px solid var(--ring); outline-offset:-2px; }
+  .vw-results h3 { margin:0 0 8px; font:600 18px/1.3 var(--font-heading); }
+  .vw-results .nr-result-sample { margin:0 0 8px; }
+  .vw-results .nr-result-visual { grid-template-columns:minmax(0,1fr); gap:0; margin:0; }
+  .vw-results .nr-result-visual > div {
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    padding:10px 0;
+    border:0;
+    border-top:1px solid var(--border);
+    border-radius:0;
+  }
+  .vw-results .nr-result-visual dt { color:var(--muted-foreground); font-size:13px; }
+  .vw-results .nr-result-visual .nr-result-figure { flex:none; font-size:18px; }
+  .vw-results .project-story-grid { grid-template-columns:minmax(0,1fr); }
 }
