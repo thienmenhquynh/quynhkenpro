@@ -955,17 +955,6 @@
   var tabs = [].slice.call(root.querySelectorAll('.feat-item'));
   var url = root.querySelector('.feat-url');
   var mock = root.querySelector('.br-mock');
-  /* Mô tả của tab đang chọn hiện ngay dưới ảnh */
-  var stage = root.querySelector('.feat-stage');
-  var caption = document.createElement('p');
-  caption.className = 'feat-caption';
-  caption.setAttribute('aria-live', 'polite');
-  if (stage) stage.appendChild(caption);
-  function syncCaption() {
-    var d = tabs[idx] && tabs[idx].querySelector('.fi-desc');
-    caption.innerHTML = d ? d.innerHTML : '';
-  }
-  document.addEventListener('langchange', syncCaption);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var STATIC = /[?&]static\b/.test(location.search);
   var MS = 7000, idx = 0, timer = null, paused = false;
@@ -985,11 +974,9 @@
     });
     url.textContent = tabs[idx].getAttribute('data-url');
     if (mock) mock.hidden = !tabs[idx].hasAttribute('data-mock');
-    syncCaption();
     if (focus) tabs[idx].focus();
     restart();
   }
-  syncCaption();
   function restart() {
     clearTimeout(timer);
     if (!root.classList.contains('is-auto')) return;
