@@ -547,14 +547,15 @@
         tabs.forEach(function (t, k) {
           var src = document.getElementById(t.getAttribute('aria-controls'));
           var fig = document.createElement('figure'); fig.className = 'vw-fig';
-          var img = new Image(); img.src = src.getAttribute('src'); img.alt = src.alt; img.decoding = 'async';
+          var img = new Image(); img.alt = src.alt; img.decoding = 'async';
           img.tabIndex = 0; img.setAttribute('role', 'button');
           if (hasStory) img.dataset.previewNote = notes[t.id] || 'feature-' + k;
+          if (hasStory) img.loading = 'lazy';
           if (src.hasAttribute('width') && src.hasAttribute('height')) {
             img.width = src.width;
             img.height = src.height;
-            if (vStory && !vStory.hidden) img.loading = 'lazy';
           }
+          img.src = src.getAttribute('src');
           var cap = document.createElement('figcaption');
           cap.innerHTML = '<span class="code">' + ('0' + (k + 1)).slice(-2) + '</span> ' + t.querySelector('.fi-title').textContent;
           fig.appendChild(img); fig.appendChild(cap); vEl.col.appendChild(fig);
@@ -564,14 +565,15 @@
           if (ex) ex.split('|').forEach(function (pair, j) {
             var bits = pair.split('~'), label = (window.I18N && I18N.lang === 'en' && I18N.t && I18N.t(exk[j])) || bits[1];
             var f2 = document.createElement('figure'); f2.className = 'vw-fig';
-            var im2 = new Image(); im2.src = bits[0]; im2.alt = label; im2.decoding = 'async'; im2.loading = 'lazy';
+            var im2 = new Image(); im2.alt = label; im2.decoding = 'async'; im2.loading = 'lazy';
             im2.tabIndex = 0; im2.setAttribute('role', 'button');
-            if (hasStory) im2.dataset.previewNote = /\/nr-detect\.jpg$/.test(bits[0]) ? 'decision' : notes[t.id] || 'feature-' + k;
+            if (hasStory) im2.dataset.previewNote = /\/nr-detect\.(?:jpg|webp)$/.test(bits[0]) ? 'decision' : notes[t.id] || 'feature-' + k;
             if (ratios[j]) {
               var size = ratios[j].split('/');
               im2.width = Number(size[0]);
               im2.height = Number(size[1]);
             }
+            im2.src = bits[0];
             var c2 = document.createElement('figcaption');
             c2.innerHTML = '<span class="code">' + ('0' + (k + 1)).slice(-2) + '</span> ' + t.querySelector('.fi-title').textContent + ' · ' + label;
             f2.appendChild(im2); f2.appendChild(c2); vEl.col.appendChild(f2);
@@ -633,11 +635,10 @@
         (a.getAttribute('data-images') || '').split(',').filter(Boolean).forEach(function (f, i) {
           var n = i + 1;
           var img = new Image();
-          img.src = resolveWorkImage(f);
           img.tabIndex = 0; img.setAttribute('role', 'button');
           img.alt = title + ' — ' + (I18N.lang === 'en' ? 'image ' : 'ảnh ') + n;
           img.decoding = 'async';
-          if (i > 1) img.loading = 'lazy';
+          if (hasStory || i > 1) img.loading = 'lazy';
           if (hasStory) {
             var figure = document.createElement('figure'), caption = document.createElement('figcaption');
             figure.className = 'vw-fig';
@@ -654,6 +655,7 @@
               img.width = Number(size[0]); img.height = Number(size[1]);
             }
             caption.textContent = img.alt;
+            img.src = resolveWorkImage(f);
             figure.appendChild(img); figure.appendChild(caption);
             vEl.col.appendChild(figure);
             return;
@@ -662,6 +664,7 @@
             var r = rows.filter(function (x) { return x[0] === n; })[0];
             if (r && r[1] > r[0]) { rowEl = document.createElement('div'); rowEl.className = 'vw-row'; rowEl.style.setProperty('--cols', r[1] - r[0] + 1); rowEnd = r[1]; vEl.col.appendChild(rowEl); }
           }
+          img.src = resolveWorkImage(f);
           (rowEl || vEl.col).appendChild(img);
           if (rowEl && n >= rowEnd) rowEl = null;
         });
@@ -797,146 +800,138 @@
      Motion — GSAP
      - Chỉ transform + autoAlpha; ease power2/3.out, không bounce/elastic.
      - Mỗi khối chạy một lần khi cuộn tới; prefers-reduced-motion: không chạy gì.
-     - CDN lỗi → không có window.gsap → trang vẫn hiện đủ, cảnh 3D đứng yên.
+     - Nếu GSAP không tải được, nội dung vẫn hiển thị.
      ============================================================ */
-  if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ ease: 'power3.out', duration: 0.6 });
-  // Chỉ để chụp kiểm thử headless (?motion-test): bỏ lag smoothing để thời gian ảo chạy đủ
-  if (/[?&]motion-test\b/.test(location.search)) gsap.ticker.lagSmoothing(0);
-
-  // Đếm số: "15.000+" / "15,000+" → đếm từ 0, giữ hậu tố. Bỏ qua dạng khoảng "28–30".
-  function countUp(el, vars) {
-    var text = el.textContent.trim();
-    var m = text.match(/^([\d.,]+)(.*)$/);
-    if (!m || /^[–-]/.test(m[2])) return null;
-    var target = parseInt(m[1].replace(/[.,]/g, ''), 10);
-    var suffix = m[2];
-    var obj = { v: 0 };
-    return gsap.to(obj, Object.assign({
-      v: target, duration: 1.2, ease: 'power2.out',
-      onUpdate: function () {
-        var fmt = new Intl.NumberFormat(I18N.lang === 'en' ? 'en-US' : 'vi-VN');
-        el.textContent = fmt.format(Math.round(obj.v)) + suffix;
-      },
-      onComplete: function () { var f = I18N.final(el); if (f != null) el.innerHTML = f; else el.textContent = text; }
-    }, vars));
+  function loadMotionScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = false;
+      script.fetchPriority = 'low';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
   }
-  function exists(s) { return document.querySelector(s) !== null; }
+  function startMotion() {
+    if (reduce.matches || STATIC) return;
+    Promise.all([
+      loadMotionScript('/assets/vendor/gsap-3.12.5.min.js'),
+      loadMotionScript('/assets/vendor/scroll-trigger-3.12.5.min.js')
+    ]).then(initMotion, function () { /* The page works without motion. */ });
+  }
+  window.addEventListener('load', startMotion, { once: true });
 
-  var mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', function () {
-    if (STATIC) return;
+  function initMotion() {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ ease: 'power3.out', duration: 0.6 });
+    // Chỉ để chụp kiểm thử headless (?motion-test): bỏ lag smoothing để thời gian ảo chạy đủ
+    if (/[?&]motion-test\b/.test(location.search)) gsap.ticker.lagSmoothing(0);
 
-    /* ---- Hero (trang chủ) ---- */
-    if (exists('.hero')) {
-      var hero = gsap.timeline({ defaults: { autoAlpha: 0, y: 24 } });
-      hero
-        .from('.hero .hello', { y: 8, duration: 0.4 })
-        .from('.hero h1', { y: 32, duration: 0.8 }, '<0.1')
-        .from('.hero-role', { x: -16, y: 0, duration: 0.5 }, '<0.35')
-        .from('.hero .lead-strong', {}, '<0.25')
-        .from('.hero .btn-row .btn', { y: 16, stagger: 0.08 }, '<0.2')
-        .from('.split', { y: 12, stagger: 0.06, duration: 0.5 }, '<0.1')
-        .from('.runner-card', { y: 20, duration: 0.7 }, 0.3)
-        .from('.plate', { y: 16, duration: 0.5 }, 0.85);
-      $$('.split .num').forEach(function (el) {
-        var t = countUp(el, { paused: true });
-        if (t) hero.add(t.play(), 0.6);
+    // Đếm số: "15.000+" / "15,000+" → đếm từ 0, giữ hậu tố. Bỏ qua dạng khoảng "28–30".
+    function countUp(el, vars) {
+      var text = el.textContent.trim();
+      var m = text.match(/^([\d.,]+)(.*)$/);
+      if (!m || /^[–-]/.test(m[2])) return null;
+      var target = parseInt(m[1].replace(/[.,]/g, ''), 10);
+      var suffix = m[2];
+      var obj = { v: 0 };
+      return gsap.to(obj, Object.assign({
+        v: target, duration: 1.2, ease: 'power2.out',
+        onUpdate: function () {
+          var fmt = new Intl.NumberFormat(I18N.lang === 'en' ? 'en-US' : 'vi-VN');
+          el.textContent = fmt.format(Math.round(obj.v)) + suffix;
+        },
+        onComplete: function () { var f = I18N.final(el); if (f != null) el.innerHTML = f; else el.textContent = text; }
+      }, vars));
+    }
+    function exists(s) { return document.querySelector(s) !== null; }
+    function belowViewport(el) { return el && el.getBoundingClientRect().top >= window.innerHeight; }
+
+    var mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', function () {
+      if (STATIC) return;
+
+      /* ---- Lộ trình: từng chặng "chạy" lần lượt ---- */
+      if (belowViewport($('.course'))) {
+        gsap.set('.cp-bar', { scaleX: 0, transformOrigin: 'left center' });
+        gsap.set('.cp > :not(.cp-bar)', { autoAlpha: 0, y: 8 });
+        ScrollTrigger.create({
+          trigger: '.course', start: 'top 92%', once: true,
+          onEnter: function () {
+            gsap.timeline({ delay: 0.2 })
+              .to('.cp-bar', { scaleX: 1, duration: 0.45, stagger: 0.14, ease: 'power2.inOut' })
+              .to('.cp > :not(.cp-bar)', { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.03 }, 0.1);
+          }
+        });
+      }
+
+      /* ---- Tiêu đề section ---- */
+      gsap.utils.toArray('.sec-head, .pf-intro').filter(belowViewport).forEach(function (head) {
+        gsap.from(head.children, { autoAlpha: 0, y: 20, stagger: 0.1, scrollTrigger: { trigger: head, start: 'top 85%', once: true } });
       });
-    }
-  });
 
-  mm.add('(prefers-reduced-motion: no-preference)', function () {
-    if (STATIC) return;
+      /* ---- Thẻ: hiện theo lô (set ẩn trước rồi to — tránh nháy ở mép màn hình) ---- */
+      var cards = $$('.codewin, .cap, .area, .skill, .side-card, .job, .seg, .work').filter(belowViewport);
+      if (cards.length) {
+        gsap.set(cards, { autoAlpha: 0, y: 28 });
+        ScrollTrigger.batch(cards, {
+          start: 'top 88%', once: true,
+          onEnter: function (batch) { gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, overwrite: true }); }
+        });
+      }
 
-    /* ---- Lộ trình: từng chặng "chạy" lần lượt ---- */
-    if (exists('.course')) {
-      gsap.set('.cp-bar', { scaleX: 0, transformOrigin: 'left center' });
-      gsap.set('.cp > :not(.cp-bar)', { autoAlpha: 0, y: 8 });
-      ScrollTrigger.create({
-        trigger: '.course', start: 'top 92%', once: true,
-        onEnter: function () {
-          gsap.timeline({ delay: 0.2 })
-            .to('.cp-bar', { scaleX: 1, duration: 0.45, stagger: 0.14, ease: 'power2.inOut' })
-            .to('.cp > :not(.cp-bar)', { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.03 }, 0.1);
-        }
+      /* ---- Bảng thành tích ---- */
+      if (belowViewport($('.board-wrap'))) {
+        gsap.set('.board-bar', { scaleX: 0, transformOrigin: 'left center' });
+        gsap.set('.board tbody tr', { autoAlpha: 0, y: 20 });
+        ScrollTrigger.create({
+          trigger: '.board-wrap', start: 'top 85%', once: true,
+          onEnter: function () {
+            var tl = gsap.timeline();
+            tl.to('.board-bar', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' })
+              .to('.board tbody tr', { autoAlpha: 1, y: 0, stagger: 0.09 }, 0.1);
+            $$('.board .big').forEach(function (el, i) {
+              var t = countUp(el, { paused: true });
+              if (t) tl.add(t.play(), 0.2 + i * 0.09);
+            });
+          }
+        });
+      }
+
+      /* ---- % kỹ năng: thanh chạy + số đếm khi cuộn tới ---- */
+      $$('.sk-meter').forEach(function (m) {
+        var bar = m.querySelector('.sk-bar i'), val = m.querySelector('.sk-val');
+        var tl = gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 90%', once: true } });
+        tl.from(bar, { scaleX: 0, duration: 1, ease: 'power2.inOut' });
       });
-    }
 
-    /* ---- Đầu trang Dự án ---- */
-    if (exists('.page-head')) {
-      gsap.timeline({ defaults: { autoAlpha: 0, y: 20 } })
-        .from('.page-head .crumbs, .page-head .eyebrow', { stagger: 0.06, duration: 0.5 })
-        .from('.page-head h1', { y: 28, duration: 0.8 }, '<0.05')
-        .from('.page-head .lead', {}, '<0.2')
-        .from('.page-stats > div', { stagger: 0.08 }, '<0.1');
-    }
+      /* ---- Số pet-tech ---- */
+      var pet = $('.pet-num');
+      if (pet) countUp(pet, { scrollTrigger: { trigger: pet, start: 'top 88%', once: true } });
 
-    /* ---- Tiêu đề section ---- */
-    gsap.utils.toArray('.sec-head, .pf-intro').forEach(function (head) {
-      gsap.from(head.children, { autoAlpha: 0, y: 20, stagger: 0.1, scrollTrigger: { trigger: head, start: 'top 85%', once: true } });
+      /* ---- Sản phẩm trong từng mảng ---- */
+      gsap.utils.toArray('.area').filter(belowViewport).forEach(function (area) {
+        gsap.from(area.querySelectorAll('.prods li'), { autoAlpha: 0, x: -8, duration: 0.4, stagger: 0.04, scrollTrigger: { trigger: area, start: 'top 85%', once: true } });
+      });
+
+      /* ---- Kinh nghiệm: đường tiến độ theo cuộn ---- */
+      if (exists('.timeline')) {
+        gsap.fromTo('.track-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 70%', scrub: 0.4 } });
+      }
+
+      /* ---- Vạch đích ---- */
+      if (belowViewport($('.closing'))) {
+        gsap.timeline({ scrollTrigger: { trigger: '.closing', start: 'top 80%', once: true } })
+          .from('.finish-line', { scaleX: 0, transformOrigin: 'left center', duration: 0.8, ease: 'power2.inOut' })
+          .from('.closing-copy > *', { autoAlpha: 0, y: 24, stagger: 0.08 }, 0.15)
+          .from('.contact-cards a', { autoAlpha: 0, x: 24, stagger: 0.07 }, 0.25);
+      }
+
+      gsap.from('.stripe', { scaleX: 0, transformOrigin: 'left center', duration: 0.8, ease: 'power2.inOut', scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true } });
     });
-
-    /* ---- Thẻ: hiện theo lô (set ẩn trước rồi to — tránh nháy ở mép màn hình) ---- */
-    var cards = '.codewin, .cap, .area, .skill, .side-card, .job, .seg, .work';
-    if ($$(cards).length) {
-      gsap.set(cards, { autoAlpha: 0, y: 28 });
-      ScrollTrigger.batch(cards, {
-        start: 'top 88%', once: true,
-        onEnter: function (batch) { gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.08, overwrite: true }); }
-      });
-    }
-
-    /* ---- Bảng thành tích ---- */
-    if (exists('.board-wrap')) {
-      gsap.set('.board-bar', { scaleX: 0, transformOrigin: 'left center' });
-      gsap.set('.board tbody tr', { autoAlpha: 0, y: 20 });
-      ScrollTrigger.create({
-        trigger: '.board-wrap', start: 'top 85%', once: true,
-        onEnter: function () {
-          var tl = gsap.timeline();
-          tl.to('.board-bar', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' })
-            .to('.board tbody tr', { autoAlpha: 1, y: 0, stagger: 0.09 }, 0.1);
-          $$('.board .big').forEach(function (el, i) {
-            var t = countUp(el, { paused: true });
-            if (t) tl.add(t.play(), 0.2 + i * 0.09);
-          });
-        }
-      });
-    }
-
-    /* ---- % kỹ năng: thanh chạy + số đếm khi cuộn tới ---- */
-    $$('.sk-meter').forEach(function (m) {
-      var bar = m.querySelector('.sk-bar i'), val = m.querySelector('.sk-val');
-      var tl = gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 90%', once: true } });
-      tl.from(bar, { scaleX: 0, duration: 1, ease: 'power2.inOut' });
-    });
-
-    /* ---- Số pet-tech ---- */
-    var pet = $('.pet-num');
-    if (pet) countUp(pet, { scrollTrigger: { trigger: pet, start: 'top 88%', once: true } });
-
-    /* ---- Sản phẩm trong từng mảng ---- */
-    gsap.utils.toArray('.area').forEach(function (area) {
-      gsap.from(area.querySelectorAll('.prods li'), { autoAlpha: 0, x: -8, duration: 0.4, stagger: 0.04, scrollTrigger: { trigger: area, start: 'top 85%', once: true } });
-    });
-
-    /* ---- Kinh nghiệm: đường tiến độ theo cuộn ---- */
-    if (exists('.timeline')) {
-      gsap.fromTo('.track-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 70%', scrub: 0.4 } });
-    }
-
-    /* ---- Vạch đích ---- */
-    if (exists('.closing')) {
-      gsap.timeline({ scrollTrigger: { trigger: '.closing', start: 'top 80%', once: true } })
-        .from('.finish-line', { scaleX: 0, transformOrigin: 'left center', duration: 0.8, ease: 'power2.inOut' })
-        .from('.closing-copy > *', { autoAlpha: 0, y: 24, stagger: 0.08 }, 0.15)
-        .from('.contact-cards a', { autoAlpha: 0, x: 24, stagger: 0.07 }, 0.25);
-    }
-
-    gsap.from('.stripe', { scaleX: 0, transformOrigin: 'left center', duration: 0.8, ease: 'power2.inOut', scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true } });
-  });
+  }
 })();
 
 /* Logo ở header: bấm trên chính trang chủ → làm mới trang, về đầu trang */

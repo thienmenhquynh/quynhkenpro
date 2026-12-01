@@ -81,7 +81,7 @@
     var features = featuresOf(card, detail, media);
     var locked = card.classList.contains('is-locked');
     var hasGallery = featured ? features.some(function (item) { return item.image; }) : media.length > 0;
-    var cover = media[0] && /\/assets\/products\//.test(media[0].url) ? media[0] :
+    var cover = media[0] && /\/assets\/(?:optimized\/)?products\//.test(media[0].url) ? media[0] :
       readImage(card.querySelector('.work-media img'), title);
     if (!locked && card.dataset.detailCover) cover = { url: card.dataset.detailCover, alt: title, width: 2500, height: 1589 };
     var demoLink = card.querySelector('.pc-live');

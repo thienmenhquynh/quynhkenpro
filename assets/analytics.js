@@ -11,6 +11,7 @@
   var s = document.createElement('script');
   s.src = 'https://cdn.amplitude.com/script/' + KEY + '.js';
   s.async = true;
+  s.fetchPriority = 'low';
   s.onload = function () {
     try {
       window.amplitude.init(KEY, {
