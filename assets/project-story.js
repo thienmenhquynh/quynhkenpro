@@ -181,18 +181,6 @@
       context.appendChild(contextGrid);
     }
 
-    var evidence = card.querySelector('template[data-project-evidence]');
-    if (evidence) {
-      var photos = section('event-photos', t('Hình ảnh thực tế', 'Conference photos'));
-      photos.classList.add('kol-event-photos');
-      var gallery = evidence.content.cloneNode(true);
-      I18N.translate(gallery);
-      gallery.querySelectorAll('[data-story-preview]').forEach(function (link) {
-        note(link.dataset.storyPreview, [link.closest('figure').querySelector('figcaption').textContent.trim()]);
-      });
-      photos.appendChild(gallery);
-    }
-
     if (features.length) {
       var product = section('journey', t('Tính năng', 'Features'));
       var featureGrid = element('div', 'nr-landing-grid project-story-grid');
@@ -222,6 +210,32 @@
       }
     }
 
+    if (detail.roadmap && detail.roadmap.length) {
+      var roadmap = section('roadmap', t('Lộ trình', 'Roadmap'));
+      var rail = element('ol', 'nr-roadmap-rail project-story-roadmap');
+      detail.roadmap.forEach(function (milestone) {
+        var step = element('li');
+        step.appendChild(element('b', '', milestone[0]));
+        step.appendChild(element('small', '', milestone[1]));
+        rail.appendChild(step);
+      });
+      var roadmapPanel = element('div', 'nr-landing-panel');
+      roadmapPanel.appendChild(rail);
+      roadmap.appendChild(roadmapPanel);
+    }
+
+    var evidence = card.querySelector('template[data-project-evidence]');
+    if (evidence) {
+      var photos = section('event-photos', t('Hình ảnh thực tế', 'Conference photos'));
+      photos.classList.add('kol-event-photos');
+      var gallery = evidence.content.cloneNode(true);
+      I18N.translate(gallery);
+      gallery.querySelectorAll('[data-story-preview]').forEach(function (link) {
+        note(link.dataset.storyPreview, [link.closest('figure').querySelector('figcaption').textContent.trim()]);
+      });
+      photos.appendChild(gallery);
+    }
+
     if (results.length || cases.length) {
       var outcome = section('results', t('Kết quả', 'Results'));
       if (results.length) {
@@ -249,11 +263,6 @@
       }
     }
 
-    if (detail.source && /^https:\/\//.test(detail.source)) {
-      var source = element('p', 'project-story-source');
-      source.appendChild(external(detail.source, t('Nguồn hồ sơ sản phẩm', 'Product profile source')));
-      story.appendChild(source);
-    }
     if (hasGallery) {
       var screens = element('h3', 'nr-landing-gallery-title', t('Thư viện màn hình', 'Product screens'));
       screens.dataset.storySection = 'screens';

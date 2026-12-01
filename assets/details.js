@@ -95,11 +95,11 @@ window.PRODUCT_DETAILS = {
       "r": "PM: chốt quy tắc xếp hạng, nhóm chỉ số tương tác và phạm vi MVP với Cục. Nhóm dựng prototype trong 3 ngày và ra mắt cổng trong 1 tháng.",
       "a": "Cơ quan quản lý, nhà sáng tạo nội dung, MCN và người cần tra cứu dữ liệu công khai.",
       "problem": "Đảm bảo dữ liệu thu thập từ các kênh trong danh sách đã thống nhất với Cục chạy ổn định và có thể so sánh công bằng theo từng nền tảng hoặc trên tất cả nền tảng.",
-      "f": [
-        "MVP: Bảng xếp hạng KOL đang được chú ý, Top MCN tăng trưởng và luồng đăng ký thông tin KOL/MCN.",
-        "Giai đoạn 1: Duyệt hồ sơ thủ công để kịp mốc ra mắt.",
-        "Giai đoạn 2: VNeID và eKYC nằm trong lộ trình xác thực trên Kolhub.vn.",
-        "Vận hành: Ra mắt ngày 17/06/2026. Sau 3 tháng chạy thử và khi có giấy phép, NetSpace chuyển sang vận hành chính thức."
+      "roadmap": [
+        ["MVP", "Chốt bảng xếp hạng KOL đang được chú ý, Top MCN tăng trưởng và luồng đăng ký KOL/MCN."],
+        ["Giai đoạn 1", "Duyệt hồ sơ thủ công để kịp ngày ra mắt."],
+        ["Ra mắt và vận hành", "Ra mắt ngày 17/06/2026. NetSpace chuyển sang vận hành chính thức sau 3 tháng chạy thử và khi có giấy phép."],
+        ["Giai đoạn 2 · Kế hoạch", "Tích hợp VNeID và eKYC vào luồng xác thực trên Kolhub.vn."]
       ],
       "cases": [
         {
@@ -133,11 +133,11 @@ window.PRODUCT_DETAILS = {
       "r": "PM: agreed the ranking rules, engagement metrics and MVP scope with the regulator. The team prototyped in three days and launched in one month.",
       "a": "Regulators, creators, MCNs and people looking up public data.",
       "problem": "Keep data collection reliable for channels on the list agreed with the regulator and compare engagement consistently both within and across platforms.",
-      "f": [
-        "MVP: Trending KOL rankings, top-growing MCNs and registration for KOLs and MCNs.",
-        "Phase one: Reviewed profiles manually to meet the launch date.",
-        "Phase two: VNeID and eKYC are on the Kolhub.vn verification roadmap.",
-        "Operations: Launched on 17 June 2026. After three months of trial operations and receipt of the licence, NetSpace moved into formal operations."
+      "roadmap": [
+        ["MVP", "Defined trending KOL rankings, top-growing MCNs and registration for KOLs and MCNs."],
+        ["Phase 1", "Reviewed profiles manually to meet the launch date."],
+        ["Launch and operations", "Launched on 17 June 2026. NetSpace moved into formal operations after three months of trials and receipt of the licence."],
+        ["Phase 2 · Planned", "Add VNeID and eKYC to profile verification on Kolhub.vn."]
       ],
       "cases": [
         {

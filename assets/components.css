@@ -317,7 +317,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-hero {
   grid-template-areas:"intro cover" "metrics metrics";
 }
-.nr-landing-hero > div { grid-area:intro; }
+.nr-landing-hero > div { grid-area:intro; align-self:center; }
 .nr-landing-hero > .nr-landing-metrics { grid-area:metrics; }
 .nr-landing-cover { grid-area:cover; margin:0; }
 .nr-landing-cover figcaption { margin-top:8px; color:var(--muted-foreground); font-size:13px; }
@@ -554,6 +554,22 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   border-radius:50%;
   background:var(--primary);
 }
+.nr-roadmap-rail.project-story-roadmap {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-block:4px 0;
+}
+.project-story-roadmap li { padding-inline-end:12px; }
+.project-story-roadmap small { font-size:inherit; line-height:1.5; }
+@container (max-width:640px) {
+  .nr-roadmap-rail.project-story-roadmap { grid-template-columns:minmax(0,1fr); }
+  .project-story-roadmap li {
+    padding:0 0 16px 16px;
+    border-top:0;
+    border-inline-start:2px solid var(--border);
+  }
+  .project-story-roadmap li:last-child { padding-block-end:0; }
+  .project-story-roadmap li::before { top:5px; inset-inline-start:-5px; }
+}
 .nr-roadmap-figure { margin:14px 0 0; }
 .nr-roadmap-figure img { aspect-ratio:auto; }
 .nr-roadmap-figure figcaption { margin-top:8px; color:var(--muted-foreground); font-size:13px; }
@@ -693,8 +709,6 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
 .nr-result-visual.project-story-results { grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); }
 .project-story-results > div:last-child { grid-column:auto; }
 .project-story-results + .project-story-grid { margin-top:12px; }
-.nr-landing .project-story-source { margin-top:18px; }
-.project-story-source a,
 .project-story-media-fallback { color:var(--primary); }
 .project-story-media-fallback { padding:16px; }
 .vw-story:not([hidden]) ~ .vw-gallery .vw-col:empty { display:none; }
