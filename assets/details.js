@@ -393,11 +393,11 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "10.000+",
-          "chủ shop kích hoạt website"
+          "Chủ shop kích hoạt website"
         ],
         [
           "3 tháng",
-          "đạt KPI sau phát hành"
+          "Đạt KPI sau phát hành"
         ]
       ],
       "r": "Product Design Lead kiêm PO. Dẫn dắt thiết kế Storefront và Page Builder KMS2, đồng sở hữu backlog với Product Executive."
@@ -407,11 +407,11 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "10,000+",
-          "shop owners activated a website"
+          "Shop owners activated a website"
         ],
         [
           "3 months",
-          "to hit KPI after release"
+          "To hit KPI after release"
         ]
       ],
       "r": "Product Design Lead and PO. Led Storefront and Page Builder KMS2 design and co-owned the backlog with the Product Executive."
@@ -423,11 +423,11 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "200.000+",
-          "user"
+          "User"
         ],
         [
           "3 tháng",
-          "từ thiết kế đến ra mắt"
+          "Từ thiết kế đến ra mắt"
         ]
       ],
       "r": "Product Designer."
@@ -437,11 +437,11 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "200,000+",
-          "users"
+          "Users"
         ],
         [
           "3 months",
-          "from design to launch"
+          "From design to launch"
         ]
       ],
       "r": "Product Designer."
@@ -555,15 +555,15 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "120.000",
-          "thông tin BĐS xác thực"
+          "Thông tin BĐS xác thực"
         ],
         [
           "30",
-          "tiêu chí phân loại"
+          "Tiêu chí phân loại"
         ],
         [
           "40.000+",
-          "nhà Tư vấn, Môi giới sử dụng"
+          "Nhà Tư vấn, Môi giới sử dụng"
         ]
       ],
       "r": "",
@@ -579,15 +579,15 @@ window.PRODUCT_DETAILS = {
       "s": [
         [
           "120,000",
-          "verified property records"
+          "Verified property records"
         ],
         [
           "30",
-          "classification criteria"
+          "Classification criteria"
         ],
         [
           "40,000+",
-          "consultants and brokers using the platform"
+          "Consultants and brokers using the platform"
         ]
       ],
       "r": "",

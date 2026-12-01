@@ -304,6 +304,21 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   .nr-landing-hero { grid-template-columns:minmax(0,1fr); }
   .vw-story:not([hidden]) ~ .vw-gallery .vw-col { columns:2; }
 }
+.vw-gallery:has(> [data-gallery-layout="case-sites"]) { container-type:inline-size; }
+.vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-sites"] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:12px;
+  columns:auto;
+}
+.vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-sites"] > .vw-fig { margin:0; }
+@container (min-width:540px) {
+  .vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-sites"] {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  [data-gallery-layout="case-sites"] > .vw-fig:first-child { grid-column:1 / -1; }
+}
 @media (max-width:560px) {
   .nr-landing-grid { grid-template-columns:minmax(0,1fr); }
   .nr-landing-metrics { gap:6px; }

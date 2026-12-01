@@ -594,6 +594,7 @@
         var live = pcards[i].querySelector('.pc-live');
         setDemo(live ? live.getAttribute('href') : pcards[i].getAttribute('data-demo'));
         vEl.col.classList.add('is-feat');
+        delete vEl.col.dataset.galleryLayout;
         var card = pcards[i];
         fillFeat(i);
         vEl.col.innerHTML = '';
@@ -676,6 +677,7 @@
         setDemo(a.hasAttribute('data-demo') ? a.getAttribute('data-demo') : a.getAttribute('href'));
         var hasStory = vStory && !vStory.hidden;
         vEl.col.classList.toggle('is-feat', Boolean(hasStory));
+        vEl.col.dataset.galleryLayout = a.dataset.galleryLayout || '';
         vIdx = workLinks.indexOf(a);
         fill(a);
         var title = a.querySelector('.work-title').textContent;
@@ -700,7 +702,7 @@
           var n = i + 1;
           var img = new Image();
           img.tabIndex = 0; img.setAttribute('role', 'button');
-          img.alt = title + ' — ' + (I18N.lang === 'en' ? 'image ' : 'ảnh ') + n;
+          img.alt = title + ' — ' + (I18N.lang === 'en' ? 'Image ' : 'Ảnh ') + n;
           img.decoding = 'async';
           if (hasStory || i > 1) img.loading = 'lazy';
           if (hasStory) {
