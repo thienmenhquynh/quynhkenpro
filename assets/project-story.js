@@ -9,6 +9,27 @@
     return node;
   }
 
+  var sentenceSegmenters = new Map();
+  function checklist(copy) {
+    var list = element('ul', 'project-checklist');
+    list.setAttribute('role', 'list');
+    var locale = I18N.lang === 'en' ? 'en' : 'vi';
+    if (!sentenceSegmenters.has(locale) && typeof Intl.Segmenter === 'function') {
+      sentenceSegmenters.set(locale, new Intl.Segmenter(locale, { granularity: 'sentence' }));
+    }
+    var segmenter = sentenceSegmenters.get(locale);
+    [].concat(copy).filter(Boolean).forEach(function (text) {
+      var points = text.trim().split(/\s*\n+\s*/).filter(Boolean);
+      if (points.length === 1) {
+        points = segmenter
+          ? Array.from(segmenter.segment(points[0]), function (part) { return part.segment; })
+          : points[0].replace(/([.!?])\s+(?=\p{Lu})/gu, '$1\n').split('\n');
+      }
+      points.forEach(function (point) { list.appendChild(element('li', '', point.trim())); });
+    });
+    return list;
+  }
+
   function external(href, label, className) {
     var link = element('a', className, label);
     link.href = href; link.target = '_blank'; link.rel = 'noopener';
@@ -143,7 +164,7 @@
     function note(key, texts) {
       var body = element('div');
       body.dataset.previewNote = key;
-      texts.filter(Boolean).forEach(function (text) { body.appendChild(element('p', '', text)); });
+      body.appendChild(checklist(texts));
       notes.appendChild(body);
     }
 
@@ -157,7 +178,7 @@
       return tag.textContent.trim();
     }).join(' · ')));
     intro.appendChild(element('h3', '', title));
-    intro.appendChild(element('p', '', detail.d || summary));
+    intro.appendChild(checklist(detail.d || summary));
     if (locked) intro.appendChild(element('p', 'nr-landing-caption', t('Đang cập nhật ảnh', 'Screens are being updated')));
     if (demo && /^https:\/\//.test(demo)) {
       var actions = element('div', 'btn-row');
@@ -192,7 +213,7 @@
         if (!row[1]) return;
         var panel = element('article', 'nr-landing-panel');
         panel.appendChild(element('h4', '', row[0]));
-        panel.appendChild(element('p', '', row[1]));
+        panel.appendChild(checklist(row[1]));
         contextGrid.appendChild(panel);
       });
       context.appendChild(contextGrid);
@@ -217,24 +238,22 @@
         var card = element('article', feature.image ? 'nr-landing-card' : 'nr-landing-panel');
         var body = feature.image ? element('div') : card;
         if (feature.title) body.appendChild(element('h4', '', feature.title));
+        if (feature.text) body.appendChild(checklist(feature.text));
         if (feature.image) {
           var preview = imagePreview(feature.image, feature.note);
           preview.firstElementChild.addEventListener('error', function () {
             preview.remove();
-            body.appendChild(element('p', '', feature.text));
           }, { once: true });
           card.appendChild(preview);
           card.appendChild(body);
           note(feature.note, [feature.text]);
-        } else {
-          body.appendChild(element('p', '', feature.text));
         }
         featureGrid.appendChild(card);
       });
       product.appendChild(featureGrid);
       if (featured && detail.f && detail.f.length) {
-        var profile = element('ul', 'project-story-profile');
-        detail.f.forEach(function (text) { profile.appendChild(element('li', '', text)); });
+        var profile = checklist(detail.f);
+        profile.classList.add('project-story-profile');
         product.appendChild(profile);
       }
     }
@@ -245,7 +264,7 @@
       detail.roadmap.forEach(function (milestone) {
         var step = element('li');
         step.appendChild(element('b', '', milestone[0]));
-        step.appendChild(element('small', '', milestone[1]));
+        step.appendChild(checklist(milestone[1]));
         rail.appendChild(step);
       });
       var roadmapPanel = element('div', 'nr-landing-panel');
@@ -277,7 +296,7 @@
       cases.forEach(function (entry) {
         var card = element('article', 'nr-landing-panel');
         card.appendChild(element('h4', '', entry.name));
-        card.appendChild(element('p', '', entry.text));
+        card.appendChild(checklist(entry.text));
         if (/^https:\/\//.test(entry.url || '')) {
           card.appendChild(external(entry.url, t('Xem dự án', 'View project'), 'nr-visual-preview'));
         }
@@ -297,5 +316,5 @@
     return story;
   }
 
-  window.QKProjectStory = { build: build };
+  window.QKProjectStory = { build: build, checklist: checklist };
 })();

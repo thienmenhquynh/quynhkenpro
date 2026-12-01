@@ -462,6 +462,11 @@
           $('.nr-landing', content).appendChild(body);
         });
         I18N.translate(content);
+        if (window.QKProjectStory) {
+          content.querySelectorAll('.nr-landing-hero p:not(.nr-landing-role), [data-preview-note] p').forEach(function (paragraph) {
+            paragraph.replaceWith(window.QKProjectStory.checklist(paragraph.textContent));
+          });
+        }
         return content;
       }
       function scrollToImage(n) {
@@ -772,9 +777,14 @@
           var content = note.cloneNode(true);
           lbNotes.append.apply(lbNotes, Array.from(content.childNodes));
         } else {
-          var description = document.createElement('p');
-          description.textContent = vInfo && !vInfo.hidden ? vInfoD.textContent : vEl.sub.textContent;
-          lbNotes.appendChild(description);
+          var description = vInfo && !vInfo.hidden ? vInfoD.textContent : vEl.sub.textContent;
+          if (projectPage && window.QKProjectStory) {
+            lbNotes.appendChild(window.QKProjectStory.checklist(description));
+          } else {
+            var paragraph = document.createElement('p');
+            paragraph.textContent = description;
+            lbNotes.appendChild(paragraph);
+          }
         }
         $('.vw-lb-info', lb).scrollTop = 0;
       }

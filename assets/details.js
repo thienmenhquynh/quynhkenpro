@@ -94,7 +94,7 @@ window.PRODUCT_DETAILS = {
       ],
       "r": "PM: chốt quy tắc xếp hạng, nhóm chỉ số tương tác và phạm vi MVP với Cục. Nhóm dựng prototype trong 3 ngày và ra mắt cổng trong 1 tháng.",
       "a": "Cơ quan quản lý, nhà sáng tạo nội dung, MCN và người cần tra cứu dữ liệu công khai.",
-      "problem": "Đảm bảo dữ liệu thu thập từ các kênh trong danh sách đã thống nhất với Cục chạy ổn định và có thể so sánh công bằng theo từng nền tảng hoặc trên tất cả nền tảng.",
+      "problem": "Thu thập dữ liệu ổn định từ các kênh trong danh sách đã thống nhất với Cục.\nSo sánh công bằng trong từng nền tảng và giữa các nền tảng.",
       "roadmap": [
         ["MVP", "Chốt bảng xếp hạng KOL đang được chú ý, Top MCN tăng trưởng và luồng đăng ký KOL/MCN."],
         ["Giai đoạn 1", "Duyệt hồ sơ thủ công để kịp ngày ra mắt."],
@@ -235,7 +235,7 @@ window.PRODUCT_DETAILS = {
   },
   "NS-02": {
     "vi": {
-      "d": "NetEvent là bộ giải pháp gồm các công cụ giúp doanh nghiệp xây dựng quy trình tự động để triển khai truyền thông cho sự kiện và quản lý người tham dự trên môi trường số, theo chân khách hàng trước – trong – sau sự kiện.",
+      "d": "Tự động hóa quy trình truyền thông sự kiện cho doanh nghiệp.\nQuản lý và đồng hành cùng người tham dự trước, trong và sau sự kiện.",
       "s": [],
       "r": "PM: định hình luồng cho ban tổ chức và ưu tiên NetEvent cùng NetFoto trong năm 2026 để đội Media và Truyền thông có giải pháp chào bán.",
       "a": "Mọi loại hình sự kiện: hội nghị, hội thảo, tri ân khách hàng, đào tạo, workshop, sự kiện nội bộ, ngày hội giao lưu và ra mắt sản phẩm.",
@@ -310,7 +310,7 @@ window.PRODUCT_DETAILS = {
       "d": "KOLSafety dùng AI để kiểm duyệt video tiếng Việt trước khi xuất bản theo Bộ Quy tắc ứng xử trên môi trường số (QĐ 423/QĐ-BVHTTDL). Phân hệ Brand Safety giúp nhãn hàng và agency nghiệm thu video KOL/KOC theo tiêu chí từng chiến dịch.",
       "s": [],
       "r": "PM: xây quy trình quét → cảnh báo → xử lý, bộ quy tắc và ngưỡng vi phạm, admin portal.",
-      "a": "KOL, KOC, MCN, agency và nhãn hàng cần kiểm duyệt, nghiệm thu số lượng lớn video nhanh chóng, kịp thời phát hiện vi phạm và chỉnh sửa trước khi xuất bản, tránh rủi ro gỡ video và bị xử phạt.",
+      "a": "KOL, KOC, MCN, agency và nhãn hàng cần kiểm duyệt, nghiệm thu video số lượng lớn.\nPhát hiện và sửa vi phạm trước khi đăng để giảm rủi ro gỡ video hoặc bị xử phạt.",
       "f": [
         "Kiểm duyệt video hàng loạt: Tải nhiều video cùng lúc, AI chấm Điểm An toàn 0–100, chỉ rõ nội dung và mốc thời gian vi phạm.",
         "Rà soát toàn bộ kênh: Quét định kỳ kênh TikTok, YouTube, Facebook; phân loại từng video theo 3 mức An toàn, Vùng xám, Vi phạm.",
@@ -339,7 +339,7 @@ window.PRODUCT_DETAILS = {
   },
   "NS-07": {
     "vi": {
-      "d": "Sàn giao dịch bất động sản trực tuyến: chuyên viên nguồn hàng nhận ký gửi, khảo sát và đăng tin; chuyên viên dẫn khách xếp lịch xem nhà, báo cáo và lập phiếu YCCCDV; Admin tổng duyệt tin, theo dõi giao dịch, dòng tiền và chi trả hoa hồng toàn sàn.",
+      "d": "Sàn giao dịch bất động sản trực tuyến.\nChuyên viên nguồn hàng nhận ký gửi, khảo sát và đăng tin.\nChuyên viên dẫn khách xếp lịch xem nhà, báo cáo và lập phiếu YCCCDV.\nAdmin duyệt tin, theo dõi giao dịch, dòng tiền và chi trả hoa hồng.",
       "s": [],
       "r": "PM: định hình luồng giao dịch và phân quyền. Giữ sàn ở phạm vi beta với Thiên Khôi, tạm hoãn tính năng mới. Đội BA Thiên Khôi phụ trách vận hành, đội kỹ thuật bảo trì.",
       "f": [
@@ -348,7 +348,7 @@ window.PRODUCT_DETAILS = {
       ]
     },
     "en": {
-      "d": "An online real estate marketplace: listing agents take consignments, survey and publish listings; showing agents schedule viewings, file reports and service requests; the central admin approves listings and tracks deals, cash flow and commission payouts across the platform.",
+      "d": "An online real estate marketplace.\nListing agents take consignments, survey properties and publish listings.\nShowing agents schedule viewings and file reports and service requests.\nThe central admin approves listings and tracks deals, cash flow and commission payouts.",
       "s": [],
       "r": "PM: shaped the transaction flow and permissions. Kept the marketplace at beta scope with Thiên Khôi and deferred new features. Thiên Khôi’s business analysis team owns operations, and engineering handles maintenance.",
       "f": [
@@ -566,11 +566,11 @@ window.PRODUCT_DETAILS = {
           "Tiêu chí phân loại"
         ]
       ],
-      "r": "Với vai trò PM, tôi làm việc thường xuyên với 2 PO để lên kế hoạch theo tuần và theo sprint. Tôi hỗ trợ các PO tìm phương án và kết nối các nhóm để xử lý vướng mắc, giữ tiến độ đã cam kết với ban lãnh đạo.",
-      "a": "Đội ngũ môi giới và các đơn vị kinh doanh trong hệ thống Thiên Khôi Group, gồm 21 trụ sở và chi nhánh trên toàn quốc cùng 448 đại lý kinh doanh đất nền.",
-      "problem": "Có thời điểm backlog vượt 400 hạng mục, từ yêu cầu của các bên liên quan đến góp ý của môi giới. Nhóm PM và PO phải liên tục phân loại, đánh giá và thống nhất thứ tự triển khai với các bên để phân bổ nguồn lực hợp lý, giảm nguy cơ phát sinh lỗi và yêu cầu thay đổi trong quá trình triển khai.",
+      "r": "Làm PM, cùng 2 PO lập kế hoạch theo tuần và theo sprint.\nHỗ trợ các PO tìm phương án và phối hợp giữa các nhóm để gỡ vướng.\nGiữ tiến độ đã cam kết với ban lãnh đạo.",
+      "a": "Môi giới và các đơn vị kinh doanh của Thiên Khôi Group.\n21 trụ sở và chi nhánh trên toàn quốc.\n448 đại lý kinh doanh đất nền.",
+      "problem": "Backlog có lúc vượt 400 hạng mục từ các bên liên quan và môi giới.\nPM và PO liên tục phân loại, đánh giá và thống nhất thứ tự triển khai.\nMục tiêu là phân bổ nguồn lực hợp lý và giảm nguy cơ phát sinh lỗi, yêu cầu thay đổi.",
       "f": [
-        "Nhập và duyệt nguồn hàng: Đây là luồng phức tạp nhất, áp dụng cho đất nền, dự án thứ cấp và bất động sản cho thuê. Người dùng nhập 36 trường dữ liệu qua khoảng 8 bước. Hồ sơ được kiểm tra và đánh dấu “Chuẩn” hoặc “Chưa chuẩn” trước bước duyệt. Chỉ hồ sơ đã duyệt mới lên danh sách nguồn hàng. Nhóm liên tục so sánh và tinh chỉnh các phương án UI/UX cho luồng này.",
+        "Nhập và duyệt nguồn hàng: Luồng phức tạp nhất, áp dụng cho đất nền, dự án thứ cấp và BĐS cho thuê.\n36 trường dữ liệu qua khoảng 8 bước.\nKiểm tra hồ sơ và đánh dấu “Chuẩn” hoặc “Chưa chuẩn”.\nChỉ hồ sơ đã duyệt mới lên danh sách nguồn hàng.\nLiên tục so sánh và tinh chỉnh các phương án UI/UX.",
         "Kết nối và tự động đăng tin: Ứng dụng công nghệ AI tiên tiến, hỗ trợ tìm kiếm thông tin và tự động phân phối thông tin trên nhiều nền tảng quảng cáo BĐS.",
         "Phân loại thông minh: Dữ liệu được hệ thống hóa theo 30 tiêu chí, giúp lọc, đối chiếu và tìm BĐS phù hợp với nhu cầu khách hàng."
       ],
@@ -592,11 +592,11 @@ window.PRODUCT_DETAILS = {
           "Classification criteria"
         ]
       ],
-      "r": "As PM, I worked closely with two POs to plan weekly timelines and sprints. I helped them work through solutions and coordinated across teams to resolve blockers and meet commitments to leadership.",
-      "a": "Brokers and business units in Thien Khoi Group’s network, which spans 21 offices and branches nationwide and 448 agencies selling land plots.",
-      "problem": "At times, the backlog exceeded 400 items from stakeholders and brokers. The PM and POs continually triaged requests, assessed trade-offs and aligned stakeholders on the order of delivery to allocate resources and reduce the risk of defects and late change requests.",
+      "r": "As PM, planned weekly delivery and sprints with two POs.\nHelped the POs evaluate options and coordinated across teams to resolve blockers.\nKept delivery on track against commitments to leadership.",
+      "a": "Brokers and business units in Thien Khoi Group’s network.\n21 offices and branches nationwide.\n448 agencies selling land plots.",
+      "problem": "The backlog sometimes exceeded 400 requests from stakeholders and brokers.\nThe PM and POs continually triaged requests, assessed trade-offs and agreed on delivery priorities.\nThe aim was to allocate resources effectively and limit defects and late change requests.",
       "f": [
-        "Property intake and approval: The most complex workflow covers land plots, secondary-market properties and rentals. Users complete 36 fields across about eight steps. Each submission is marked as meeting or not meeting data standards before review. Only approved submissions appear in the inventory. The team iterated on multiple UI/UX options for the workflow.",
+        "Property intake and approval: The most complex workflow covers land plots, secondary-market properties and rentals.\n36 fields across about eight steps.\nCheck whether each submission meets data standards.\nOnly approved submissions appear in the inventory.\nCompare and refine multiple UI/UX options for the workflow.",
         "Connectivity and automatic posting: Use AI to find property information and distribute listings across property advertising platforms.",
         "Intelligent classification: Organise data using 30 criteria to find properties matching client needs."
       ],
@@ -605,7 +605,7 @@ window.PRODUCT_DETAILS = {
   },
   "NS-16": {
     "vi": {
-      "d": "Thiên Khôi HRM — công nghệ nâng tầm quản trị — là hệ thống tinh gọn giúp quản lý nhân sự và tối ưu năng lực cho đội ngũ Tư vấn, Môi giới của Thiên Khôi Group.",
+      "d": "Quản lý nhân sự Thiên Khôi Group trên một hệ thống.\nHỗ trợ quản lý năng lực của đội ngũ tư vấn và môi giới.",
       "s": [],
       "r": "",
       "a": "",
@@ -663,7 +663,7 @@ window.PRODUCT_DETAILS = {
   },
   "NS-04": {
     "vi": {
-      "d": "Trợ lý AI (NetAgent) ứng dụng mô hình ngôn ngữ lớn, kết hợp nguồn dữ liệu được kiểm soát để hỗ trợ các nhà Tư vấn và Môi giới tra cứu, khai thác và tiếp cận thông tin nhanh chóng, chính xác trong quá trình vận hành.",
+      "d": "Trợ lý AI kết hợp mô hình ngôn ngữ lớn với nguồn dữ liệu được kiểm soát.\nGiúp tư vấn viên và môi giới tra cứu thông tin nghiệp vụ nhanh và chính xác.",
       "s": [],
       "r": "",
       "a": "",
