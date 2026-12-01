@@ -73,28 +73,78 @@ window.PRODUCT_DETAILS = {
   },
   "pc-kol": {
     "vi": {
-      "d": "Dự án công nghệ Kol.gov.vn: Cổng thông tin điện tử và cơ sở dữ liệu về nhà sáng tạo nội dung số và quảng cáo trực tuyến Việt Nam. NetSpace là đối tác công nghệ, phối hợp quản lý, vận hành hệ thống và phát triển hệ sinh thái sáng tạo nội dung số.",
-      "s": [],
-      "r": "PM: ưu tiên triển khai nhanh để kịp mốc hợp tác với Cục Thông tin điện tử và Chuyển đổi số. Tôi định nghĩa bảng xếp hạng, chỉ số, luồng xác thực và xử lý phản ánh.",
-      "a": "",
+      "d": "Cổng công khai của hệ thống social listening cho KOL, KOC và MCN, với bảng xếp hạng, dữ liệu tương tác và đăng ký hồ sơ.",
+      "s": [
+        [
+          "20.000+",
+          "Người truy cập tuần đầu"
+        ],
+        [
+          "52",
+          "MCN đăng ký whitelist"
+        ],
+        [
+          "1.430",
+          "Hồ sơ KOL/KOC"
+        ],
+        [
+          "5.450",
+          "Kênh"
+        ]
+      ],
+      "r": "PM: chốt quy tắc xếp hạng, nhóm chỉ số tương tác và phạm vi MVP với Cục. Nhóm dựng prototype trong 3 ngày và ra mắt cổng trong 1 tháng.",
+      "a": "Cơ quan quản lý, nhà sáng tạo nội dung, MCN và người cần tra cứu dữ liệu công khai.",
+      "problem": "Đảm bảo dữ liệu thu thập từ các kênh trong danh sách đã thống nhất với Cục chạy ổn định và có thể so sánh công bằng theo từng nền tảng hoặc trên tất cả nền tảng.",
       "f": [
-        "Chủ trì xây dựng theo hồ sơ dự án: Cục Phát thanh, truyền hình và Thông tin điện tử, Bộ Văn hóa, Thể thao và Du lịch.",
-        "Quản lý, vận hành: Trung tâm Đo kiểm Phát thanh truyền hình và Thông tin điện tử.",
-        "Mục tiêu: Thúc đẩy môi trường số minh bạch, an toàn và phát triển bền vững tại Việt Nam.",
-        "Tầm nhìn: Trở thành nền tảng thông tin và cơ sở dữ liệu quốc gia uy tín về nhà sáng tạo nội dung số; cầu nối tin cậy giữa cơ quan quản lý nhà nước, doanh nghiệp và cộng đồng nhà sáng tạo."
+        "MVP: Bảng xếp hạng KOL đang được chú ý, Top MCN tăng trưởng và luồng đăng ký thông tin KOL/MCN.",
+        "Giai đoạn 1: Duyệt hồ sơ thủ công để kịp mốc ra mắt.",
+        "Giai đoạn 2: VNeID và eKYC nằm trong lộ trình xác thực trên Kolhub.vn.",
+        "Vận hành: Ra mắt ngày 17/06/2026. Sau 3 tháng chạy thử và khi có giấy phép, NetSpace chuyển sang vận hành chính thức."
+      ],
+      "cases": [
+        {
+          "name": "Lễ ra mắt Kol.gov.vn",
+          "text": "Znews đưa tin tại thời điểm công bố cổng và giới thiệu các bảng xếp hạng, bộ lọc và luồng đăng ký xác thực.",
+          "url": "https://znews.vn/lan-dau-tien-co-cong-thong-tin-co-so-du-lieu-kol-viet-nam-post1660527.html"
+        }
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     },
     "en": {
-      "d": "Vietnamese information portal and database for digital creators and online advertising. NetSpace is the technology partner supporting system operation and ecosystem development.",
-      "s": [],
-      "r": "PM: fast-tracked the launch to meet the partnership deadline with the Department of Electronic Information and Digital Transformation. I defined rankings and metrics and designed verification and reporting flows.",
-      "a": "",
+      "d": "Public portal for the KOL, KOC and MCN social listening system, with rankings, engagement data and profile registration.",
+      "s": [
+        [
+          "20,000+",
+          "First-week visitors"
+        ],
+        [
+          "52",
+          "MCNs registered for the allowlist"
+        ],
+        [
+          "1,430",
+          "KOL and KOC profiles"
+        ],
+        [
+          "5,450",
+          "Channels"
+        ]
+      ],
+      "r": "PM: agreed the ranking rules, engagement metrics and MVP scope with the regulator. The team prototyped in three days and launched in one month.",
+      "a": "Regulators, creators, MCNs and people looking up public data.",
+      "problem": "Keep data collection reliable for channels on the list agreed with the regulator and compare engagement consistently both within and across platforms.",
       "f": [
-        "Development lead as listed in the project profile: Authority of Broadcasting and Electronic Information, Ministry of Culture, Sports and Tourism.",
-        "Operation: Broadcasting and Electronic Information Measurement Centre.",
-        "Purpose: Support a transparent, safe and sustainable digital environment in Vietnam.",
-        "Vision: A trusted national database connecting regulators, businesses and the creator community."
+        "MVP: Trending KOL rankings, top-growing MCNs and registration for KOLs and MCNs.",
+        "Phase one: Reviewed profiles manually to meet the launch date.",
+        "Phase two: VNeID and eKYC are on the Kolhub.vn verification roadmap.",
+        "Operations: Launched on 17 June 2026. After three months of trial operations and receipt of the licence, NetSpace moved into formal operations."
+      ],
+      "cases": [
+        {
+          "name": "Kol.gov.vn launch",
+          "text": "Znews covered the public launch and described the rankings, filters and verification registration.",
+          "url": "https://znews.vn/lan-dau-tien-co-cong-thong-tin-co-so-du-lieu-kol-viet-nam-post1660527.html"
+        }
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     }

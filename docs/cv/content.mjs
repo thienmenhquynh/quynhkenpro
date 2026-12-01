@@ -76,8 +76,8 @@ export const vi = {
     },
     kol: {
       title: 'Kol.gov.vn', link: ['kol.gov.vn', 'https://kol.gov.vn/'],
-      body: 'Ưu tiên triển khai nhanh để ra mắt cổng dữ liệu KOL/MCN đúng thời điểm Ban lãnh đạo NetSpace triển khai hợp tác với cơ quan quản lý.',
-      result: '15.000+ người dùng sau khi ra mắt.',
+      body: 'Chốt quy tắc xếp hạng và MVP social listening. Nhóm dựng prototype trong 3 ngày, ra mắt cổng trong 1 tháng và duyệt hồ sơ thủ công ở giai đoạn đầu.',
+      result: '20.000+ người truy cập tuần đầu · 52 MCN đăng ký whitelist · 1.430 hồ sơ KOL/KOC · 5.450 kênh.',
     },
     cms: {
       title: 'NetCMS & NetStory', detail: 'Truyền thông',
@@ -175,8 +175,8 @@ export const en = {
     },
     kol: {
       title: 'Kol.gov.vn', link: ['kol.gov.vn', 'https://kol.gov.vn/'],
-      body: 'Fast-tracked the KOL and MCN data portal to meet the partnership deadline between NetSpace leadership and the regulator.',
-      result: '15,000+ users after launch.',
+      body: 'Defined ranking rules and the social listening MVP. The team prototyped in three days, launched in one month and used manual verification in phase one.',
+      result: '20,000+ first-week visitors · 52 MCNs registered for the allowlist · 1,430 KOL/KOC profiles · 5,450 channels.',
     },
     cms: {
       title: 'NetCMS & NetStory', detail: 'Media',
@@ -253,7 +253,7 @@ export const profiles = [
     lang: 'vi', role: 'AI Product Builder · Product Manager', type: 'ai',
     file: 'Hoang-Xuan-Quynh-CV-AI-Product.pdf', path: '/ai-product?lang=vi',
     summary: 'Product Manager với hơn 10 năm làm sản phẩm số và 4 năm sở hữu sản phẩm. Tôi dùng Claude Code, Lovable và v0 để biến ý tưởng thành prototype chạy được rồi kiểm chứng với người dùng thật. Đã đưa AI vào luồng tìm ảnh NetRace, tạo e-magazine trong NetStory và quy trình của Khối Công nghệ 28–30 người.',
-    stats: [['15.000+', 'Người dùng Kol.gov.vn'], ['30.000+', 'Ảnh qua 3 giải NetRace'], ['3.000+', 'Tài khoản Nhadat247 / 30 ngày'], ['25', 'Sản phẩm sở hữu']],
+    stats: [['20.000+', 'Truy cập Kol.gov.vn tuần đầu'], ['30.000+', 'Ảnh qua 3 giải NetRace'], ['3.000+', 'Tài khoản Nhadat247 / 30 ngày'], ['25', 'Sản phẩm sở hữu']],
     current: 'Sở hữu end-to-end danh mục 25 sản phẩm, gồm AI dùng chung (NetAgent, NetStory, Crawler Big Data). Dẫn dắt Khối Công nghệ 28–30 người và chịu trách nhiệm kết quả với người dùng thật.',
     skills: [
       ['AI & Vibe Design', 'Claude Code · Lovable · v0 / Bolt · AI-assisted prototyping · LLM / AI Agent · AI workflow'],
@@ -268,7 +268,7 @@ export const profiles = [
     lang: 'en', role: 'AI Product Builder · Product Manager', type: 'ai',
     file: 'Hoang-Xuan-Quynh-CV-AI-Product-EN.pdf', path: '/ai-product',
     summary: 'Product Manager with 10+ years in digital products and four years owning products. I use Claude Code, Lovable and v0 to build working prototypes, then validate them with real users. I have brought AI into NetRace photo search, NetStory’s e-magazine tools, and the workflow of a 28–30 person technology division.',
-    stats: [['15,000+', 'Kol.gov.vn users'], ['30,000+', 'NetRace photos across 3 races'], ['3,000+', 'Nhadat247 accounts / 30 days'], ['25', 'Products owned']],
+    stats: [['20,000+', 'Kol.gov.vn first-week visitors'], ['30,000+', 'NetRace photos across 3 races'], ['3,000+', 'Nhadat247 accounts / 30 days'], ['25', 'Products owned']],
     current: 'Own a portfolio of 25 products end to end, including shared AI products such as NetAgent, NetStory and Crawler Big Data. Lead a 28–30 person technology division and own outcomes with real users.',
     skills: [
       ['AI & Vibe Design', 'Claude Code · Lovable · v0 / Bolt · AI-assisted prototyping · LLM / AI Agent · AI workflow'],
