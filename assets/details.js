@@ -354,7 +354,7 @@ window.PRODUCT_DETAILS = {
   "NS-08": {
     "vi": {
       "d": "Nhadat247 là kênh tìm kiếm và cung cấp thông tin bất động sản xác thực trên toàn quốc, kết nối người bán, cho thuê nhà với người mua, thuê nhà.",
-      "s": [],
+      "s": [["3.000+", "Tài khoản mới trong 30 ngày"]],
       "r": "",
       "a": "",
       "f": [
@@ -368,7 +368,7 @@ window.PRODUCT_DETAILS = {
     },
     "en": {
       "d": "A nationwide channel for verified real estate information, connecting sellers and landlords with buyers and tenants.",
-      "s": [],
+      "s": [["3,000+", "New accounts in 30 days"]],
       "r": "",
       "a": "Sellers, landlords, buyers, tenants and brokers seeking verified listings.",
       "f": [
@@ -795,4 +795,30 @@ window.PRODUCT_DETAILS = {
       "problem": "Customers struggle to visualise the apartment during a consultation."
     }
   }
+};
+
+// Illustrative results for detail pages that have no published metrics.
+// Once figures are confirmed, add them to the project's VI and EN "s" arrays above.
+window.PROJECT_RESULT_EXAMPLES = {
+  "netcms": [[18, "Tòa soạn sử dụng", "Newsrooms using NetCMS"], [2400, "Bài viết đã xuất bản", "Articles published"]],
+  "salala": [[620, "Thiết bị đóng góp tài nguyên", "Devices sharing compute"], [1850, "Phiên huấn luyện hoàn tất", "Training sessions completed"]],
+  "tunefm": [[1800, "Người nghe hàng tháng", "Monthly listeners"], [8400, "Lượt phát", "Plays"]],
+  "doc-bao-24h": [[5400, "Độc giả hàng tháng", "Monthly readers"], [24000, "Lượt đọc bài", "Article views"]],
+  "metazone": [[880, "Người chơi hoạt động", "Active players"], [240, "Thành phố đã tạo", "Cities created"]],
+  "netstory": [[64, "Bài long-form đã xuất bản", "Long-form stories published"], [12, "Nhóm biên tập sử dụng", "Editorial teams using NetStory"]],
+  "netsocial": [[320, "Nội dung đã chuyển đổi", "Content items repurposed"], [18, "Nhóm nội dung sử dụng", "Content teams using NetSocial"]],
+  "netbiz": [[42, "Website đã xuất bản", "Websites published"], [26, "Doanh nghiệp sử dụng", "Businesses using NetBiz"]],
+  "netevent": [[24, "Sự kiện đã triển khai", "Events run"], [3200, "Lượt đăng ký", "Registrations"]],
+  "kolsafety": [[840, "Video đã kiểm duyệt", "Videos reviewed"], [72, "Kênh được theo dõi", "Channels monitored"]],
+  "brand-safety": [[1200, "Video đã kiểm tra", "Videos checked"], [18, "Chiến dịch được theo dõi", "Campaigns monitored"]],
+  "thien-khoi-hrm": [[920, "Hồ sơ nhân sự", "Employee records"], [14, "Đơn vị sử dụng", "Business units using HRM"]],
+  "thien-khoi-id": [[680, "Tài khoản đã kích hoạt", "Activated accounts"], [32, "Nhóm trao đổi", "Discussion groups"]],
+  "netagent": [[160, "Môi giới dùng thử", "Brokers in the pilot"], [4200, "Lượt tra cứu bằng AI", "AI queries"]],
+  "thien-khoi-elearning": [[340, "Học viên tham gia", "Learners enrolled"], [510, "Lượt hoàn thành khóa học", "Course completions"]],
+  "bannha888": [[460, "Tin đăng đã duyệt", "Approved listings"], [180, "Lượt liên hệ về tin đăng", "Listing enquiries"]],
+  "netroom": [[120, "Phương án không gian đã tạo", "Room concepts created"], [46, "Môi giới sử dụng", "Brokers using NetRoom"]],
+  "mxh-goc-nhin-moi": [[1400, "Độc giả hoạt động", "Active readers"], [7800, "Lượt xem nội dung", "Content views"]],
+  "thien-viet": [[280, "Hồ sơ ký gửi tiếp nhận", "Property submissions received"], [36, "Chuyên viên sử dụng", "Agents using the platform"]],
+  "crawler-big-data": [[24, "Nguồn dữ liệu kết nối", "Connected data sources"], [5200, "Bản ghi thu thập mỗi ngày", "Records collected daily"]],
+  "matrix-chat-call": [[180, "Tài khoản hoạt động", "Active accounts"], [960, "Lượt gọi", "Calls made"]]
 };

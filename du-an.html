@@ -121,9 +121,9 @@
 <link rel="stylesheet" href="/assets/project-views.css?v=2">
 <link rel="stylesheet" href="/assets/design-system.css?v=2">
 <link rel="stylesheet" href="/assets/hero.css?v=2">
-<link rel="stylesheet" href="/assets/components.css?v=31">
+<link rel="stylesheet" href="/assets/components.css?v=32">
 <link rel="stylesheet" href="/assets/liquid-glass.css?v=3">
-<script src="/assets/i18n.js?v=22" defer></script>
+<script src="/assets/i18n.js?v=23" defer></script>
 <script src="/assets/analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -423,20 +423,20 @@
               </section>
 
               <section class="nr-landing-section" data-story-section="results" tabindex="-1">
-                <h3><span data-i18n="nr.detail.results">Kết quả GreatRace</span></h3>
-                <p id="nr-result-sample" class="nr-result-sample"><span data-i18n="nr.aggregate.sample">Số liệu minh họa · 3 giải</span></p>
-                <dl class="nr-result-visual" aria-labelledby="nr-result-sample">
+                <h3 id="nr-results-heading"><span data-i18n="nr.detail.combinedResults">Kết quả chung</span></h3>
+                <dl class="nr-result-visual" aria-labelledby="nr-results-heading">
+                  <div><dt data-story-copy="pilotLabel"></dt><dd class="nr-result-figure" data-story-copy="pilotNumber"></dd></div>
+                  <div><dt data-story-copy="photoLabel"></dt><dd class="nr-result-figure" data-story-copy="photoNumber"></dd></div>
+                  <div><dt data-i18n="nr.detail.photoDelivery">Hoàn thiện NetRace Photo</dt><dd class="nr-result-figure">1 sprint</dd></div>
+                </dl>
+                <h4 id="nr-greatrace-heading" class="nr-result-group-title"><span data-i18n="nr.aggregate.draft">GreatRace · Số liệu mẫu</span></h4>
+                <dl class="nr-result-visual" aria-labelledby="nr-greatrace-heading">
                   <div><dt data-i18n="nr.aggregate.orders">Đơn đã thanh toán</dt><dd class="nr-result-figure" data-i18n="nr.aggregate.sampleOrders">1.720</dd></div>
                   <div><dt data-i18n="nr.aggregate.runners">Lượt runner có vé</dt><dd class="nr-result-figure" data-i18n="nr.aggregate.sampleRunners">2.300</dd></div>
                   <div><dt data-i18n="nr.aggregate.tickets">Vé hợp lệ</dt><dd class="nr-result-figure" data-i18n="nr.aggregate.sampleTickets">2.380</dd></div>
                   <div><dt data-i18n="nr.aggregate.payment">Tỷ lệ thanh toán thành công</dt><dd class="nr-result-figure" data-i18n="nr.aggregate.samplePayment">94,8%</dd></div>
                   <div><dt data-i18n="nr.aggregate.revenue">Doanh thu vé thuần</dt><dd class="nr-result-figure" data-i18n="nr.aggregate.sampleRevenue">1,18 tỷ ₫</dd></div>
                 </dl>
-              </section>
-
-              <section class="nr-landing-section nr-landing-note nr-ending">
-                <h3><span data-i18n="nr.structure.closeTitle">Từ một giải thật đến nền tảng toàn trình</span></h3>
-                <a href="/#lien-he" target="_blank" rel="noopener"><span data-i18n="nr.structure.contact">Liên hệ để trao đổi thêm</span></a>
               </section>
 
               <h3 class="nr-landing-gallery-title" data-story-section="screens" tabindex="-1"><span data-i18n="nr.detail.gallery">Thư viện màn hình sản phẩm</span></h3>
@@ -800,7 +800,7 @@
                   <li><button type="button" data-story-jump="screens"><span data-i18n="nf.detail.tab.screens">Thư viện màn hình</span></button></li>
                 </ul>
               </nav>
-              <header class="nr-landing-hero nf-landing-hero" data-story-section="overview" tabindex="-1">
+              <header class="nr-landing-hero" data-story-section="overview" tabindex="-1">
                 <div>
                   <p class="nr-landing-role">NetSpace · NetFoto</p>
                   <h3><span data-i18n="nf.detail.title">Tìm ảnh sự kiện bằng một tấm selfie</span></h3>
@@ -851,7 +851,7 @@
 
               <section class="nr-landing-section" data-story-section="results" tabindex="-1">
                 <h3 id="nf-results-heading" data-i18n="nf.detail.results">Kết quả NetFoto</h3>
-                <dl class="nr-result-visual nf-result-visual" aria-labelledby="nf-results-heading">
+                <dl class="nr-result-visual" aria-labelledby="nf-results-heading">
                   <div><dt data-i18n="nf.detail.events">Sự kiện</dt><dd class="nr-result-figure">54</dd></div>
                   <div><dt data-i18n="nf.detail.organisers">Tài khoản tổ chức</dt><dd class="nr-result-figure">75</dd></div>
                   <div><dt data-i18n="nf.detail.eventPhotos">Ảnh sự kiện</dt><dd class="nr-result-figure" data-i18n="nf.detail.eventPhotos.value">20.000+</dd></div>
@@ -1030,6 +1030,13 @@
         <section class="vw-info" id="vw-info" hidden><p class="vw-info-d" id="vw-info-d"></p><div id="vw-profile"></div><ul class="vw-stats" id="vw-stats"></ul><p class="vw-info-r" id="vw-info-r"></p></section>
         <aside class="vw-results" id="vw-results" hidden></aside>
       </div>
+      <section class="vw-contact" id="vw-contact" hidden>
+        <h3>
+          <span data-i18n="wk.contactTitle">Trao đổi về dự án</span>
+          <span data-i18n="nr.structure.closeTitle" hidden>Từ một giải thật đến nền tảng toàn trình</span>
+        </h3>
+        <a class="btn btn-secondary" href="/#lien-he"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav.contact">Liên hệ</span></a>
+      </section>
       <nav class="vw-project-end" aria-label="Điều hướng dự án" data-i18n-aria="wk.nav">
         <button class="btn btn-icon" type="button" data-vw="-1" data-i18n-aria="wk.prev" aria-label="Dự án trước"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
         <span class="code" id="vw-count"></span>
@@ -1144,9 +1151,9 @@
   </div>
 </footer>
 
-<script src="/assets/details.js?v=8" defer></script>
-<script src="/assets/project-story.js?v=4" defer></script>
-<script src="/assets/site.js?v=19" defer></script>
+<script src="/assets/details.js?v=9" defer></script>
+<script src="/assets/project-story.js?v=5" defer></script>
+<script src="/assets/site.js?v=20" defer></script>
 <script src="/assets/project-views.js?v=2" defer></script>
 </body>
 </html>

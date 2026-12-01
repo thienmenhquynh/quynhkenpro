@@ -292,6 +292,7 @@
       var vStory = $('#vw-story');
       var vStoryNav = $('#vw-story-nav');
       var vResults = $('#vw-results');
+      var vContact = $('#vw-contact');
       var resultsDesktop = vResults && window.matchMedia('(min-width:1024px)');
       var resultsSlot = null;
       var vTop = $('.vw-back-top', viewer);
@@ -382,6 +383,7 @@
         var offset = section.getBoundingClientRect().top - vEl.scroll.getBoundingClientRect().top;
         section.focus({ preventScroll: true });
         vEl.scroll.scrollTo({ top: vEl.scroll.scrollTop + offset - vStoryNav.offsetHeight, behavior: 'instant' });
+        updateStoryTab(button.dataset.storyJump);
       });
 
       function setStory(key, detail, card) {
@@ -390,6 +392,12 @@
         var content = template ? editorialStory(template, key, detail) :
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
         vStory.hidden = !content;
+        if (vContact) {
+          vContact.hidden = !content;
+          var contactTitles = $$('h3 > span', vContact);
+          contactTitles[0].hidden = key === 'pc-race';
+          contactTitles[1].hidden = key !== 'pc-race';
+        }
         vStory.replaceChildren();
         if (vResults) {
           vResults.hidden = true;

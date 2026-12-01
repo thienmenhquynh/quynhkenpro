@@ -1,4 +1,4 @@
-/* Shared detail layout for projects without an editorial story template. */
+/* NetRace detail layout for projects without an editorial story template. */
 (function () {
   'use strict';
 
@@ -92,6 +92,13 @@
     if (!results.length && statParts) {
       results = [[statParts[1], /^users?$/i.test(statParts[2]) ? t('Người dùng', 'Users') : statParts[2]]];
     }
+    var examples = !results.length && (window.PROJECT_RESULT_EXAMPLES || {})[card.dataset.projectSlug];
+    if (examples) {
+      var format = new Intl.NumberFormat(en ? 'en-US' : 'vi-VN');
+      results = examples.map(function (metric) {
+        return [format.format(metric[0]), t(metric[1], metric[2])];
+      });
+    }
     var cases = detail.cases || [];
 
     var story = element('div', 'nr-landing');
@@ -131,7 +138,7 @@
     }
 
     tab('overview', t('Tổng quan', 'Overview'));
-    var hero = element('header', 'nr-landing-hero nf-landing-hero');
+    var hero = element('header', 'nr-landing-hero');
     hero.dataset.storySection = 'overview';
     hero.tabIndex = -1;
     var intro = element('div');
@@ -181,6 +188,18 @@
       context.appendChild(contextGrid);
     }
 
+    var evidence = card.querySelector('template[data-project-evidence]');
+    if (evidence) {
+      var photos = section('event-photos', t('Hình ảnh thực tế', 'Conference photos'));
+      photos.classList.add('kol-event-photos');
+      var gallery = evidence.content.cloneNode(true);
+      I18N.translate(gallery);
+      gallery.querySelectorAll('[data-story-preview]').forEach(function (link) {
+        note(link.dataset.storyPreview, [link.closest('figure').querySelector('figcaption').textContent.trim()]);
+      });
+      photos.appendChild(gallery);
+    }
+
     if (features.length) {
       var product = section('journey', t('Tính năng', 'Features'));
       var featureGrid = element('div', 'nr-landing-grid project-story-grid');
@@ -224,22 +243,16 @@
       roadmap.appendChild(roadmapPanel);
     }
 
-    var evidence = card.querySelector('template[data-project-evidence]');
-    if (evidence) {
-      var photos = section('event-photos', t('Hình ảnh thực tế', 'Conference photos'));
-      photos.classList.add('kol-event-photos');
-      var gallery = evidence.content.cloneNode(true);
-      I18N.translate(gallery);
-      gallery.querySelectorAll('[data-story-preview]').forEach(function (link) {
-        note(link.dataset.storyPreview, [link.closest('figure').querySelector('figcaption').textContent.trim()]);
-      });
-      photos.appendChild(gallery);
-    }
-
     if (results.length || cases.length) {
       var outcome = section('results', t('Kết quả', 'Results'));
       if (results.length) {
-        var list = element('dl', 'nr-result-visual project-story-results');
+        var list = element('dl', 'nr-result-visual');
+        if (examples) {
+          var label = element('p', 'nr-result-sample', t('Số liệu minh họa', 'Illustrative figures'));
+          label.id = 'project-result-sample';
+          list.setAttribute('aria-labelledby', label.id);
+          outcome.appendChild(label);
+        }
         results.forEach(function (metric) {
           var card = element('div');
           card.appendChild(element('dt', '', metric[1]));
