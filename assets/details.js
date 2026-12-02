@@ -277,30 +277,52 @@ window.PRODUCT_DETAILS = {
   },
   "NS-05": {
     "vi": {
-      "d": "NetSocial chuyển đổi bài viết, tài liệu và bài đăng sẵn có thành video ngắn, podcast và bài đăng đa kênh (Facebook, TikTok, YouTube…). Toàn bộ quy trình: kịch bản, lồng giọng, dựng hình và đăng đa kênh được AI hỗ trợ xử lý.",
-      "s": [],
-      "r": "PM: định hướng sản phẩm, thiết kế bằng Vibe Design.",
-      "a": "Agency, tòa soạn, doanh nghiệp và nhà sáng tạo nội dung cần sản xuất đều đặn nội dung đa định dạng, đa kênh, nhưng khối lượng nội dung vượt quá sức sản xuất thủ công.",
+      "d": "Chuyển một bài nguồn thành bài đăng mạng xã hội, video ngắn hoặc podcast ngay trong cùng một quy trình.\nAI hỗ trợ viết kịch bản, lồng tiếng và dựng bản đầu.\nBiên tập viên duyệt nội dung, chỉnh sửa và quyết định bản đăng.",
+      "s": [
+        ["10–20 phút", "Mỗi video hoặc podcast, kể cả chỉnh sửa (trước đây 30–60 phút)"],
+        ["10+", "Tòa soạn được hỗ trợ"],
+        ["30+", "Doanh nghiệp được hỗ trợ"],
+        ["6–12", "Video/podcast mỗi ngày, công suất ước tính với 2 giờ sản xuất/người"]
+      ],
+      "r": "Phụ trách PM từ POC đến khi sản phẩm chạy thực tế tại NetSpace.\nReview UI/UX trong các vòng thử nghiệm để đội phát triển chủ động dựng và chỉnh nhanh bằng vibe coding.\nPhối hợp tích hợp NetSocial với CMS của các đơn vị sử dụng.",
+      "a": "Biên tập viên tòa soạn và các đội media, marketing, MCN, nội dung mạng xã hội.\nĐội ngũ doanh nghiệp cần sản xuất video, podcast và bài đăng đều đặn.",
+      "problem": "Lượt truy cập dịch chuyển từ báo điện tử sang Facebook, TikTok, YouTube và Instagram.\nBiên tập viên cần chuyển một bài nguồn sang nhiều định dạng để duy trì nhịp đăng trên từng kênh.",
       "f": [
-        "AI hỗ trợ sản xuất video: Từ một nội dung bất kỳ (URL, PDF, DOCX, ảnh, file âm thanh…), AI dựng kịch bản, storyboard, xuất video với giọng đọc và phụ đề; ghép video từ tối đa 8 nguồn.",
-        "AI hỗ trợ sản xuất podcast: Tạo kịch bản đơn thoại/hội thoại và sáng tạo giọng đọc, xuất file âm thanh; hỗ trợ tiếng Việt và tiếng Anh, từ 3 đến 15 phút.",
-        "Khám phá ý tưởng: Cập nhật tin tức, xu hướng mới (Google Trends…).",
-        "Chỉnh sửa ngay trên nền tảng: Đội ngũ nội dung có thể duyệt, chỉnh sửa ảnh, lời dẫn, giọng đọc… trước khi xuất bản.",
-        "Xuất bản đồng thời lên nhiều kênh: Đăng ngay, lên lịch hoặc để AI tối ưu khung giờ dựa trên dữ liệu từng kênh: Facebook, TikTok, YouTube, Zalo, Instagram, Threads… chuẩn SEO."
+        "Nhập nội dung nguồn: Dán link bài báo, nhập văn bản hoặc chọn bài đã đồng bộ từ CMS tòa soạn.",
+        "Thiết lập đầu ra: Chọn bài đăng, video hoặc podcast và điều chỉnh giọng đọc, tỷ lệ khung hình, phong cách theo định dạng.",
+        "Duyệt kịch bản: Kiểm tra cấu trúc, chỉnh lời dẫn và duyệt bản kịch bản trước khi hệ thống dựng nội dung.",
+        "Dựng và tinh chỉnh: Xem bản dựng video hoặc nghe bản podcast, rồi sửa nội dung, hình ảnh hoặc giọng đọc theo nhu cầu.",
+        "Đăng hoặc tải về: Tải bản hoàn chỉnh hoặc đăng tự động qua các kênh mạng xã hội đã kết nối."
+      ],
+      "cases": [
+        { "name": "NetSpace", "text": "Đội nội bộ đang dùng để sản xuất nội dung bán tự động cho media, marketing, MCN và các kênh mạng xã hội." },
+        { "name": "Góc Nhìn Mới và VietPress", "text": "Hỗ trợ tòa soạn chuyển bài báo thành nội dung cho các kênh mạng xã hội." },
+        { "name": "Thiên Khôi Group, Thiên Khôi CDC và Thiên Khôi Travel", "text": "Hỗ trợ đội truyền thông doanh nghiệp sản xuất nội dung đa định dạng." }
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     },
     "en": {
-      "d": "Transforms articles, documents and existing posts into short videos, podcasts and multi-channel posts, with AI assistance for scripts, voice, visuals and publishing.",
-      "s": [],
-      "r": "PM: set product direction, designed with Vibe Design.",
-      "a": "Agencies, newsrooms, businesses and creators whose content needs exceed manual production capacity.",
+      "d": "Turn one source story into a social post, a short video or a podcast in one workflow.\nAI helps draft the script, generate narration and assemble a first cut.\nEditors review and refine the content and decide what goes live.",
+      "s": [
+        ["10–20 min", "Per video or podcast, including edits (previously 30–60 min)"],
+        ["10+", "Newsrooms supported"],
+        ["30+", "Businesses supported"],
+        ["6–12", "Videos or podcasts per day, estimated at 2 production hours per editor"]
+      ],
+      "r": "Led NetSocial as PM from proof of concept to live internal use at NetSpace.\nReviewed UI and UX in each iteration so developers could prototype and refine the product quickly with vibe coding.\nHelped integrate NetSocial with partner CMS platforms.",
+      "a": "Newsroom editors, media and marketing teams, MCNs and social content teams.\nBusiness teams that publish videos, podcasts and posts regularly.",
+      "problem": "Audience traffic shifted from news sites to Facebook, TikTok, YouTube and Instagram.\nEditors needed to turn each source story into multiple formats to keep up with each channel’s publishing schedule.",
       "f": [
-        "AI video production: Build scripts, storyboards, voiceovers and subtitles from URLs, documents, images or audio; combine up to eight sources.",
-        "AI podcast production: Create Vietnamese or English solo or dialogue podcasts lasting 3–15 minutes.",
-        "Idea discovery: Follow news and emerging trends, including Google Trends.",
-        "In-platform editing: Review images, scripts and voices before publishing.",
-        "Multi-channel publishing: Publish or schedule for Facebook, TikTok, YouTube, Zalo, Instagram and Threads, with AI-assisted timing and SEO."
+        "Bring in source content: Paste an article link or text, or select an article synced from the newsroom CMS.",
+        "Set the output: Choose a post, video or podcast, then set options such as voice, aspect ratio and style as applicable.",
+        "Review the script: Check the structure, revise the copy and approve the script before production.",
+        "Render and refine: Review the video or podcast and adjust the copy, visuals or narration as needed.",
+        "Publish or download: Download the finished content or publish it automatically to connected social channels."
+      ],
+      "cases": [
+        { "name": "NetSpace", "text": "Internal teams use it to produce content for media, marketing, MCNs and social channels with partial automation." },
+        { "name": "Góc Nhìn Mới and VietPress", "text": "Helps newsrooms adapt stories for social channels." },
+        { "name": "Thiên Khôi Group, Thiên Khôi CDC and Thiên Khôi Travel", "text": "Helps corporate communications teams produce content in multiple formats." }
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     }

@@ -709,7 +709,7 @@ window.I18N = (function () {
   Object.assign(EN, {
   "profile.netcms": "AI and Big Data CMS for modern newsrooms.",
   "profile.netstory": "AI turns articles into e-magazines and long-form stories.",
-  "profile.netsocial": "AI creates videos, podcasts and multi-channel posts from existing content.",
+  "profile.netsocial": "Editors use AI to turn a source story into a video, podcast or social post.",
   "profile.netbiz": "A no-code platform for brand websites. Competition from vibe coding tools has reduced demand for a separate CMS.",
   "profile.netevent": "Communications, registration, ticketing and attendee care before, during and after events.",
   "profile.netrace": "A running-race platform connecting organisers, photographers and runners.",
