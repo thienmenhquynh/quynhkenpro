@@ -343,8 +343,8 @@ window.PRODUCT_DETAILS = {
       "s": [],
       "r": "PM: định hình luồng giao dịch và phân quyền. Giữ sàn ở phạm vi beta với Thiên Khôi, tạm hoãn tính năng mới. Đội BA Thiên Khôi phụ trách vận hành, đội kỹ thuật bảo trì.",
       "f": [
-        "Luồng demo: 5 giai đoạn từ đăng tin đến bàn giao, với 3 vai trò chính gồm quản trị, nguồn hàng và dẫn khách.",
-        "Phạm vi thiết kế demo: đề xuất liên thông VNeID, dữ liệu đất đai, thuế và ngân hàng."
+        "Luồng trên prototype: 5 giai đoạn từ đăng tin đến bàn giao, với 3 vai trò chính gồm quản trị, nguồn hàng và dẫn khách.",
+        "Phạm vi prototype: đề xuất liên thông VNeID, dữ liệu đất đai, thuế và ngân hàng."
       ]
     },
     "en": {
@@ -352,8 +352,8 @@ window.PRODUCT_DETAILS = {
       "s": [],
       "r": "PM: shaped the transaction flow and permissions. Kept the marketplace at beta scope with Thiên Khôi and deferred new features. Thiên Khôi’s business analysis team owns operations, and engineering handles maintenance.",
       "f": [
-        "Demo workflow: five phases from listing to handover and three main roles: admin, listing agent and showing agent.",
-        "Demo design scope: proposed integrations with VNeID, the land registry, tax systems and banking."
+        "Prototype workflow: five phases from listing to handover and three main roles: admin, listing agent and showing agent.",
+        "Prototype scope: proposed integrations with VNeID, the land registry, tax systems and banking."
       ]
     }
   },
@@ -519,7 +519,7 @@ window.PRODUCT_DETAILS = {
         "Tạo album sự kiện nhanh: Điền tên, ngày, địa điểm và ảnh bìa; mỗi sự kiện có một đường dẫn riêng để chia sẻ cho khách.",
         "Tải ảnh lên đám mây & theo dõi xử lý: Ban tổ chức hoặc nhiếp ảnh gia tải ảnh theo lô; hệ thống xử lý và nhận diện khuôn mặt, hiển thị tiến độ (ví dụ 226/226 ảnh, 100%).",
         "Tìm ảnh bằng selfie: Người tham dự chọn một ảnh selfie, AI nhận diện khuôn mặt và trả về mọi ảnh có mặt họ; selfie chỉ dùng để tìm ảnh, không được lưu.",
-        "Ảnh nổi bật trên trang sự kiện: Ban tổ chức chọn tối đa 12 ảnh minh hoạ cho sự kiện; các ảnh còn lại chỉ hiện khi khách tìm bằng selfie.",
+        "Ảnh nổi bật trên trang sự kiện: Ban tổ chức chọn tối đa 12 ảnh nổi bật cho sự kiện; các ảnh còn lại chỉ hiện khi khách tìm bằng selfie.",
         "Xem ảnh lớn & chia sẻ: Mở ảnh toàn màn hình kèm giờ chụp, duyệt qua dải ảnh nhỏ, tải ảnh hoặc chia sẻ trang ảnh.",
         "Tải ảnh linh hoạt: Chọn nhiều ảnh hoặc tải tất cả ảnh nổi bật; ảnh tải về có cạnh dài 2.048px kèm watermark của sự kiện (nếu ban tổ chức đặt).",
         "Watermark riêng từng sự kiện: Dùng logo mặc định, khung ảnh PNG, logo tuỳ chỉnh hoặc không đóng dấu.",
@@ -663,30 +663,38 @@ window.PRODUCT_DETAILS = {
   },
   "NS-04": {
     "vi": {
-      "d": "Trợ lý AI kết hợp mô hình ngôn ngữ lớn với nguồn dữ liệu được kiểm soát.\nGiúp tư vấn viên và môi giới tra cứu thông tin nghiệp vụ nhanh và chính xác.",
-      "s": [],
-      "r": "",
-      "a": "",
+      "d": "Một trợ lý AI, có mặt ngay trong công cụ các đội đang dùng.\nNetAgent đưa tri thức nội bộ vào Lark, thông tin BĐS vào app Thiên Khôi Proptech và trợ lý AI vào các giải pháp dành cho đối tác.",
+      "s": [
+        ["1", "Nền tảng cộng tác nội bộ tích hợp"],
+        ["1", "Ứng dụng BĐS tích hợp"],
+        ["4", "Đối tác tiêu biểu đã tích hợp"]
+      ],
+      "r": "Phụ trách PM, quản lý tiến độ của đội phát triển.\nĐiều phối giai đoạn tích hợp và phối hợp với các bên đối tác.",
+      "a": "Nhân sự NetSpace.\nTư vấn viên và môi giới của Thiên Khôi Group.\nNgười dùng các giải pháp triển khai cho đối tác.",
       "f": [
-        "Hỗ trợ xử lý công việc: Giải đáp nghiệp vụ, tra cứu quy trình, soạn nội dung theo yêu cầu.",
-        "Tìm kiếm thông tin nhanh chóng: Người dùng đặt câu hỏi trực tiếp để tiếp cận nội dung cần thiết; xử lý ngôn ngữ tự nhiên giúp tìm kiếm trực quan và thuận tiện hơn.",
-        "Hỗ trợ làm việc chủ động hơn: Công cụ giúp thành viên chủ động khai thác dữ liệu ngay trong công việc, thúc đẩy ứng dụng AI vào vận hành thực tế.",
-        "Phản hồi nhanh, thông tin nhất quán: Mô hình ngôn ngữ lớn kết hợp nguồn dữ liệu được quản lý giúp tối ưu tốc độ phản hồi, thống nhất cách khai thác thông tin trên toàn hệ thống.",
-        "Nguồn dữ liệu có kiểm soát: Xây dựng trên nguồn dữ liệu được chọn lọc và quản lý, hạn chế phụ thuộc vào những nguồn dữ liệu không được kiểm chứng."
+        "Lark nội bộ NetSpace: Tra quy định, quy trình, tài liệu và nội dung về văn hóa công ty ngay trên Lark.\nHỏi đáp nghiệp vụ và hỗ trợ soạn nội dung trong công việc hằng ngày.",
+        "App Thiên Khôi Proptech: Hỗ trợ môi giới tìm thông tin, nguồn hàng và nguồn lực.\nTra cứu thông tin pháp lý bất động sản ngay trong app.",
+        "Giải pháp cho đối tác: Tích hợp trợ lý AI vào các giải pháp triển khai cho đối tác của Thiên Khôi Group.\nCác triển khai tiêu biểu gồm Thiên Khôi Travel, Thiên Khôi CDC, Atera Central và Starworld.",
+        "Nguồn dữ liệu có kiểm soát: Kết hợp mô hình ngôn ngữ lớn với nguồn dữ liệu được chọn lọc và quản lý.",
+        "Vận hành thực tế: NetAgent đang chạy ổn định trên Lark, Thiên Khôi Proptech và các giải pháp đối tác kể trên."
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     },
     "en": {
-      "d": "An LLM-powered assistant using controlled data to help consultants and brokers find and use operational information quickly.",
-      "s": [],
-      "r": "",
-      "a": "Consultants, brokers and members of the Thien Khoi ecosystem.",
+      "d": "An AI assistant built into the tools teams already use.\nNetAgent brings internal knowledge to Lark, property information to the Thien Khoi Proptech app, and AI assistance to partner solutions.",
+      "s": [
+        ["1", "Internal collaboration platform integrated"],
+        ["1", "Real estate app integrated"],
+        ["4", "Named partners with integrations"]
+      ],
+      "r": "As PM, I managed the development team’s delivery timeline.\nI coordinated the integration phase with partner teams.",
+      "a": "NetSpace staff.\nThien Khoi Group consultants and brokers.\nUsers of partner solutions.",
       "f": [
-        "Task assistance: Answer procedural questions, find processes and draft requested content.",
-        "Fast information search: Use natural-language questions to access relevant content.",
-        "Proactive work: Help members use data directly in everyday tasks.",
-        "Consistent responses: Combine an LLM with managed data for consistent information access.",
-        "Controlled sources: Use selected, managed sources instead of relying on unverified information."
+        "NetSpace’s internal Lark workspace: Find policies, procedures, company culture resources and internal documents in Lark.\nGet answers to work questions and help drafting content.",
+        "Thien Khoi Proptech app: Help brokers find information, property listings and resources.\nLook up real estate legal information directly in the app.",
+        "Partner solutions: Integrate the AI assistant into solutions deployed for Thien Khoi Group’s partners.\nNamed deployments include Thien Khoi Travel, Thien Khoi CDC, Atera Central and Starworld.",
+        "Controlled data sources: Combine a large language model with selected, managed sources.",
+        "Live operations: NetAgent is running reliably across Lark, Thien Khoi Proptech and these partner solutions."
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     }
@@ -779,27 +787,4 @@ window.PRODUCT_DETAILS = {
       "problem": "Customers struggle to visualise the apartment during a consultation."
     }
   }
-};
-
-// Illustrative results for detail pages that have no published metrics.
-// Once figures are confirmed, add them to the project's VI and EN "s" arrays above.
-window.PROJECT_RESULT_EXAMPLES = {
-  "netcms": [[18, "Tòa soạn sử dụng", "Newsrooms using NetCMS"], [2400, "Bài viết đã xuất bản", "Articles published"]],
-  "salala": [[620, "Thiết bị đóng góp tài nguyên", "Devices sharing compute"], [1850, "Phiên huấn luyện hoàn tất", "Training sessions completed"]],
-  "tunefm": [[1800, "Người nghe hàng tháng", "Monthly listeners"], [8400, "Lượt phát", "Plays"]],
-  "doc-bao-24h": [[5400, "Độc giả hàng tháng", "Monthly readers"], [24000, "Lượt đọc bài", "Article views"]],
-  "metazone": [[880, "Người chơi hoạt động", "Active players"], [240, "Thành phố đã tạo", "Cities created"]],
-  "netstory": [[64, "Bài long-form đã xuất bản", "Long-form stories published"], [12, "Nhóm biên tập sử dụng", "Editorial teams using NetStory"]],
-  "netsocial": [[320, "Nội dung đã chuyển đổi", "Content items repurposed"], [18, "Nhóm nội dung sử dụng", "Content teams using NetSocial"]],
-  "netbiz": [[42, "Website đã xuất bản", "Websites published"], [26, "Doanh nghiệp sử dụng", "Businesses using NetBiz"]],
-  "netevent": [[24, "Sự kiện đã triển khai", "Events run"], [3200, "Lượt đăng ký", "Registrations"]],
-  "kolsafety": [[840, "Video đã kiểm duyệt", "Videos reviewed"], [72, "Kênh được theo dõi", "Channels monitored"], [18, "Chiến dịch được theo dõi", "Campaigns monitored"]],
-  "thien-khoi-hrm": [[920, "Hồ sơ nhân sự", "Employee records"], [14, "Đơn vị sử dụng", "Business units using HRM"]],
-  "thien-khoi-id": [[680, "Tài khoản đã kích hoạt", "Activated accounts"], [32, "Nhóm trao đổi", "Discussion groups"]],
-  "netagent": [[160, "Môi giới dùng thử", "Brokers in the pilot"], [4200, "Lượt tra cứu bằng AI", "AI queries"]],
-  "thien-khoi-elearning": [[340, "Học viên tham gia", "Learners enrolled"], [510, "Lượt hoàn thành khóa học", "Course completions"]],
-  "bannha888": [[460, "Tin đăng đã duyệt", "Approved listings"], [180, "Lượt liên hệ về tin đăng", "Listing enquiries"]],
-  "netroom": [[120, "Phương án không gian đã tạo", "Room concepts created"], [46, "Môi giới sử dụng", "Brokers using NetRoom"]],
-  "mxh-goc-nhin-moi": [[1400, "Độc giả hoạt động", "Active readers"], [7800, "Lượt xem nội dung", "Content views"]],
-  "thien-viet": [[280, "Hồ sơ ký gửi tiếp nhận", "Property submissions received"], [36, "Chuyên viên sử dụng", "Agents using the platform"]]
 };

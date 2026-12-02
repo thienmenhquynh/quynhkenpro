@@ -123,13 +123,6 @@
     if (!results.length && statParts) {
       results = [[statParts[1], /^users?$/i.test(statParts[2]) ? t('Người dùng', 'Users') : statParts[2]]];
     }
-    var examples = !results.length && (window.PROJECT_RESULT_EXAMPLES || {})[card.dataset.projectSlug];
-    if (examples) {
-      var format = new Intl.NumberFormat(en ? 'en-US' : 'vi-VN');
-      results = examples.map(function (metric) {
-        return [format.format(metric[0]), t(metric[1], metric[2])];
-      });
-    }
     var cases = detail.cases || [];
 
     var story = element('div', 'nr-landing');
@@ -275,12 +268,6 @@
     if (results.length) {
       var outcome = section('results', t('Kết quả', 'Results'));
       var list = element('dl', 'nr-result-visual');
-      if (examples) {
-        var label = element('p', 'nr-result-sample', t('Số liệu minh họa', 'Illustrative figures'));
-        label.id = 'project-result-sample';
-        list.setAttribute('aria-labelledby', label.id);
-        outcome.appendChild(label);
-      }
       results.forEach(function (metric) {
         var card = element('div');
         card.appendChild(element('dt', '', metric[1]));

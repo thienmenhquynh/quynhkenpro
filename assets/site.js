@@ -275,16 +275,17 @@
         return 0;
       }
       function setCount(k) { vEl.count.textContent = (k + 1) + ' / ' + seq().length; }
-      /* Link demo ở đầu trang xem trước (ẩn khi sản phẩm không có bản demo công khai) */
+      /* Liên kết công khai ở đầu trang xem trước */
       var vDemo = $('#vw-demo'), vDemoLabel = $('#vw-demo-label'), vDemoUrl = $('#vw-demo-url');
-      function setDemo(url) {
+      function setDemo(url, type) {
         if (!vDemo) return;
         var ok = url && /^https?:/.test(url);
         vDemo.hidden = !ok;
         if (!ok) return;
         var be = /behance\.net/.test(url), en = I18N.lang === 'en';
         vDemo.href = url;
-        vDemoLabel.textContent = be ? (en ? 'View on Behance' : 'Xem trên Behance') : (en ? 'Open live demo' : 'Xem demo trực tiếp');
+        vDemoLabel.textContent = be ? (en ? 'View on Behance' : 'Xem trên Behance') :
+          type === 'prototype' ? (en ? 'Open prototype' : 'Mở Prototype') : (en ? 'Open website' : 'Mở Website');
         vDemoUrl.textContent = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
       }
       /* Mô tả + con số của sản phẩm ở đầu trang xem trước */
@@ -312,17 +313,21 @@
         [vEl.scroll, vStoryNav, vResults].forEach(function (node) { resultsObserver.observe(node); });
       }
       function placeResults() {
-        var results = resultsSlot && (vResults.firstElementChild || resultsSlot.nextElementSibling);
-        if (!results) return;
+        if (!vResults) return;
+        var results = resultsSlot && ($('[data-story-section="results"]', vResults) || resultsSlot.nextElementSibling);
+        var contact = vContact && !vContact.hidden ? vContact : null;
+        if (!results && !contact) return;
         if (resultsDesktop.matches) {
-          vResults.appendChild(results);
-          vResults.setAttribute('aria-label', $('h3', results).textContent.trim());
+          if (results) vResults.appendChild(results);
+          if (contact) vResults.appendChild(contact);
+          var heading = results ? $('h3', results) : $('h3 > span:not([hidden])', contact);
+          vResults.setAttribute('aria-label', heading.textContent.trim());
           vResults.hidden = false;
         } else {
-          resultsSlot.after(results);
+          if (results) resultsSlot.after(results);
+          if (contact) (results || vEl.col).after(contact);
           vResults.hidden = true;
         }
-        if (vContact) results.after(vContact);
         fitResults();
         scheduleViewerScroll();
       }
@@ -394,7 +399,7 @@
         var button = event.target.closest('[data-story-jump]');
         if (!button) return;
         var key = button.dataset.storyJump;
-        var sideResult = key === 'results' && vResults && !vResults.hidden && vResults.firstElementChild;
+        var sideResult = key === 'results' && vResults && !vResults.hidden && $('[data-story-section="results"]', vResults);
         var section = sideResult || vStory.querySelector('[data-story-section="' + key + '"]');
         if (!section) return;
         section.focus({ preventScroll: true });
@@ -437,8 +442,8 @@
         if (results && $('.nr-result-visual', results)) {
           resultsSlot = document.createComment('Results return here on narrow screens');
           results.before(resultsSlot);
-          placeResults();
         }
+        placeResults();
         return true;
       }
       function editorialStory(template, key, detail) {
@@ -599,7 +604,7 @@
         setInfo(pcards[i].getAttribute('aria-labelledby'), pcards[i]);
         var hasStory = vStory && !vStory.hidden;
         var live = pcards[i].querySelector('.pc-live');
-        setDemo(live ? live.getAttribute('href') : pcards[i].getAttribute('data-demo'));
+        setDemo(live ? live.getAttribute('href') : pcards[i].getAttribute('data-demo'), pcards[i].dataset.demoType);
         vEl.col.classList.add('is-feat');
         delete vEl.col.dataset.galleryLayout;
         var card = pcards[i];
@@ -681,7 +686,7 @@
         if (!fromRoute) setProjectRoute(card);
         if (window.nsTrack) nsTrack('Project Viewed', { code: a.getAttribute('data-code'), title: a.querySelector('.work-title').textContent, source: 'list' });
         setInfo(a.getAttribute('data-code'), card);
-        setDemo(a.hasAttribute('data-demo') ? a.getAttribute('data-demo') : a.getAttribute('href'));
+        setDemo(a.hasAttribute('data-demo') ? a.getAttribute('data-demo') : a.getAttribute('href'), a.dataset.demoType);
         var hasStory = vStory && !vStory.hidden;
         vEl.col.classList.toggle('is-feat', Boolean(hasStory));
         vEl.col.dataset.galleryLayout = a.dataset.galleryLayout || '';
