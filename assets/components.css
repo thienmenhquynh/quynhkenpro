@@ -719,10 +719,11 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   text-align:end;
   overflow-wrap:anywhere;
 }
-:is(.nr-landing,.vw-results) .nr-result-group-title {
-  margin:10px 0 5px;
+.nr-result-visual + .nr-result-visual { margin-block-start:7px; }
+:is(.nr-landing,.vw-results) .nr-result-note {
+  margin:8px 0 0;
   color:var(--muted-foreground);
-  font:600 13px/1.4 var(--font-body);
+  font:400 12px/1.4 var(--font-body);
 }
 @media (max-width:640px) {
   .nr-landing-section[data-story-section="journey"] > .nr-landing-grid { grid-template-columns:minmax(0,1fr); }
