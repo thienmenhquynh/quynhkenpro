@@ -113,10 +113,18 @@ section .cs-meta.cap { padding:24px; }
   .kol-event-photos .nr-evidence-grid { grid-template-columns:minmax(0,1fr); }
 }
 .nr-field-grid figure:first-child img { align-self:center; }
-.nr-landing .nr-field-grid { align-items:start; }
+.nr-landing .nr-field-grid { align-items:stretch; }
 .nr-landing .nr-field-grid a { display:block; flex:none; background:transparent; }
+.nr-landing .nr-field-grid figcaption {
+  display:flex;
+  flex:1;
+  align-items:flex-end;
+}
 @media (min-width:561px) {
-  .nr-landing .nr-field-grid { grid-template-columns:minmax(0,2.8fr) minmax(0,1fr); }
+  .nr-landing .nr-field-grid {
+    /* Balance the square photo against two 970 × 1280 photos, the extra caption, and both gaps. */
+    grid-template-columns:minmax(0,1fr) calc((100% - 58px) / 3.64);
+  }
 }
 #netrace-vanson .nr-field-grid figure:not(:first-child) a { position:relative; display:block; min-height:0; }
 #netrace-vanson .nr-field-grid figure:not(:first-child) a::before { content:""; display:block; aspect-ratio:16 / 9; }
