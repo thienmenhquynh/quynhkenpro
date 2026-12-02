@@ -599,6 +599,15 @@
         fitResults();
         scheduleViewerScroll();
       }
+      function appendFeatureImage(figure, image, label) {
+        var caption = document.createElement('figcaption');
+        var number = document.createElement('span');
+        number.className = 'code';
+        number.textContent = String(vEl.col.childElementCount + 1).padStart(2, '0');
+        caption.append(number, ' ' + label);
+        figure.append(image, caption);
+        vEl.col.appendChild(figure);
+      }
       function openFeat(i, start, fromRoute) {
         vMode = 'feat'; fIdx = i;
         if (!fromRoute) setProjectRoute(pcards[i]);
@@ -614,11 +623,10 @@
         vEl.col.innerHTML = '';
         var detailCover = card.getAttribute('data-detail-cover');
         if (detailCover && (!vStory || vStory.hidden)) {
-          var coverFigure = document.createElement('figure'), coverImage = new Image(), coverCaption = document.createElement('figcaption');
+          var coverFigure = document.createElement('figure'), coverImage = new Image();
           coverFigure.className = 'vw-fig'; coverImage.src = detailCover;
           coverImage.alt = card.querySelector('.pc-name').textContent;
-          coverCaption.textContent = I18N.lang === 'en' ? 'Product overview' : 'Tổng quan sản phẩm';
-          coverFigure.appendChild(coverImage); coverFigure.appendChild(coverCaption); vEl.col.appendChild(coverFigure);
+          appendFeatureImage(coverFigure, coverImage, I18N.lang === 'en' ? 'Product overview' : 'Tổng quan sản phẩm');
         }
         var tabs = [].slice.call(card.querySelectorAll('.feat-item'));
         var notes = { 'ft-race-6': 'passport', 'ft-race-2': 'after', 'ft-race-3': 'after', 'ft-race-4': 'before', 'ft-race-5': 'during', 'ft-race-1': 'roadmap' };
@@ -635,9 +643,8 @@
             img.height = src.height;
           }
           img.src = src.getAttribute('src');
-          var cap = document.createElement('figcaption');
-          cap.innerHTML = '<span class="code">' + ('0' + (k + 1)).slice(-2) + '</span> ' + t.querySelector('.fi-title').textContent;
-          fig.appendChild(img); fig.appendChild(cap); vEl.col.appendChild(fig);
+          var title = t.querySelector('.fi-title').textContent;
+          appendFeatureImage(fig, img, title);
           if (k === (start || 0)) target = fig;
           var ex = t.getAttribute('data-extra'), exk = (t.getAttribute('data-extra-i18n') || '').split('|');
           var ratios = (t.getAttribute('data-extra-ratios') || '').split('|');
@@ -653,9 +660,7 @@
               im2.height = Number(size[1]);
             }
             im2.src = bits[0];
-            var c2 = document.createElement('figcaption');
-            c2.innerHTML = '<span class="code">' + ('0' + (k + 1)).slice(-2) + '</span> ' + t.querySelector('.fi-title').textContent + ' · ' + label;
-            f2.appendChild(im2); f2.appendChild(c2); vEl.col.appendChild(f2);
+            appendFeatureImage(f2, im2, title + ' · ' + label);
           });
         });
         showViewer();

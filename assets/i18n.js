@@ -494,6 +494,7 @@ window.I18N = (function () {
     'nr.detail.roadmapAlt': "NetRace Q4 2026 roadmap",
     'nr.detail.journeyCta': "Explore the journey",
     'nr.detail.demo': "Open website",
+    'nr.detail.prototypeCta': "Open prototype",
     'nr.detail.context': "From the problem to the Vân Sơn pilot",
     'nr.detail.problem': "Problem",
     'nr.detail.pilot': "MVP at a live race",
