@@ -90,7 +90,7 @@
   function records() {
     return sources.map(function (source, index) {
       var featured = source.classList.contains('pcard');
-      var target = source.querySelector(featured ? '.br-view' : 'a.work-link');
+      var target = source.querySelector(featured ? '.pc-link' : 'a.work-link');
       var image = source.querySelector(featured ? '.fp.is-on' : '.work-media img');
       return {
         source: source, target: target, index: index,

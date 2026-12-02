@@ -266,7 +266,7 @@
       }
       /* Thứ tự xem liền mạch: các product (pcard) trước, rồi tới các case study đang hiển thị */
       function seq() {
-        return pcards.filter(function (c) { return !c.hidden && c.querySelector('.br-view'); }).map(function (c) { return { p: c }; })
+        return pcards.filter(function (c) { return !c.hidden && c.querySelector('.pc-link'); }).map(function (c) { return { p: c }; })
           .concat(visibleWorks().map(function (a) { return { w: a }; }));
       }
       function seqPos(x) {
@@ -302,6 +302,7 @@
       var vStoryCard = null;
       var storyFrame = 0;
       var storyJump = null;
+      var hoveredStoryTab = null;
       function fitResults() {
         if (!viewer.open || !vResults) return;
         var navHeight = vStoryNav.offsetHeight;
@@ -334,6 +335,34 @@
       }
       if (resultsDesktop) resultsDesktop.addEventListener('change', placeResults);
 
+      function positionStoryTabs() {
+        var index = vStoryNav && $('.nr-landing-index', vStoryNav);
+        var active = index && $('button[aria-current="location"]', index);
+        if (!active || !active.offsetWidth) return;
+        var hover = hoveredStoryTab || active;
+        index.style.setProperty('--story-active-x', active.offsetLeft + 'px');
+        index.style.setProperty('--story-active-width', active.offsetWidth + 'px');
+        index.style.setProperty('--story-hover-x', hover.offsetLeft + 'px');
+        index.style.setProperty('--story-hover-width', hover.offsetWidth + 'px');
+        index.toggleAttribute('data-sliding-tabs', true);
+        index.toggleAttribute('data-story-hover', !!hoveredStoryTab);
+      }
+      var storyTabsObserver = vStoryNav && typeof ResizeObserver === 'function' &&
+        new ResizeObserver(positionStoryTabs);
+      if (vStoryNav) {
+        vStoryNav.addEventListener('pointerover', function (event) {
+          if (event.pointerType !== 'mouse') return;
+          var tab = event.target.closest('.nr-landing-index button');
+          if (hoveredStoryTab === tab) return;
+          hoveredStoryTab = tab;
+          positionStoryTabs();
+        });
+        vStoryNav.addEventListener('pointerleave', function () {
+          hoveredStoryTab = null;
+          positionStoryTabs();
+        });
+      }
+
       function updateStoryTab() {
         var tabs = vStoryNav && $('.nr-story-tabs', vStoryNav);
         if (!tabs || vStory.hidden) return;
@@ -352,16 +381,15 @@
           if (Math.abs(scroll.scrollTop - storyJump.top) <= 2) active = storyJump.key;
           else storyJump = null;
         }
-        $$('[data-story-jump]', tabs).forEach(function (button) {
-          if (button.dataset.storyJump !== active) {
-            button.removeAttribute('aria-current');
-          } else if (!button.hasAttribute('aria-current')) {
-            button.setAttribute('aria-current', 'location');
-            var item = button.getBoundingClientRect(), rail = tabs.getBoundingClientRect();
-            if (item.right > rail.right) tabs.scrollLeft += item.right - rail.right + 8;
-            if (item.left < rail.left) tabs.scrollLeft += item.left - rail.left - 8;
-          }
-        });
+        var button = $('[data-story-jump="' + active + '"]', tabs);
+        var previous = $('button[aria-current="location"]', tabs);
+        if (!button || button === previous) return;
+        if (previous) previous.removeAttribute('aria-current');
+        button.setAttribute('aria-current', 'location');
+        positionStoryTabs();
+        var item = button.getBoundingClientRect(), rail = tabs.getBoundingClientRect();
+        if (item.right > rail.right) tabs.scrollLeft += item.right - rail.right + 8;
+        if (item.left < rail.left) tabs.scrollLeft += item.left - rail.left - 8;
       }
       function updateViewerScroll() {
         storyFrame = 0;
@@ -383,6 +411,7 @@
       if (vTop) {
         window.addEventListener('resize', function () {
           fitResults();
+          positionStoryTabs();
           scheduleViewerScroll();
         });
         vTop.addEventListener('click', function () {
@@ -415,6 +444,8 @@
       function setStory(key, detail, card) {
         if (!vStory) return false;
         storyJump = null;
+        hoveredStoryTab = null;
+        if (storyTabsObserver) storyTabsObserver.disconnect();
         var template = detail && document.getElementById(key + '-story');
         var content = template ? editorialStory(template, key, detail) :
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
@@ -438,7 +469,13 @@
           vStoryNav.replaceChildren();
         }
         if (!content) return false;
-        if (vStoryNav) vStoryNav.appendChild($('.nr-story-tabs', content));
+        if (vStoryNav) {
+          vStoryNav.appendChild($('.nr-story-tabs', content));
+          positionStoryTabs();
+          if (storyTabsObserver) $$('[data-story-jump]', vStoryNav).forEach(function (button) {
+            storyTabsObserver.observe(button);
+          });
+        }
         vStory.appendChild(content);
         var results = vResults && $('[data-story-section="results"]', vStory);
         if (results && $('.nr-result-visual', results)) {
@@ -608,14 +645,13 @@
         figure.append(image, caption);
         vEl.col.appendChild(figure);
       }
-      function openFeat(i, start, fromRoute) {
+      function openFeat(i, fromRoute) {
         vMode = 'feat'; fIdx = i;
         if (!fromRoute) setProjectRoute(pcards[i]);
         if (window.nsTrack) nsTrack('Project Viewed', { code: pcards[i].getAttribute('aria-labelledby'), title: pcards[i].querySelector('.pc-name').textContent, source: 'featured' });
         setInfo(pcards[i].getAttribute('aria-labelledby'), pcards[i]);
         var hasStory = vStory && !vStory.hidden;
-        var live = pcards[i].querySelector('.pc-live');
-        setDemo(live ? live.getAttribute('href') : pcards[i].getAttribute('data-demo'), pcards[i].dataset.demoType);
+        setDemo(pcards[i].dataset.demo, pcards[i].dataset.demoType);
         vEl.col.classList.add('is-feat');
         delete vEl.col.dataset.galleryLayout;
         var card = pcards[i];
@@ -630,7 +666,6 @@
         }
         var tabs = [].slice.call(card.querySelectorAll('.feat-item'));
         var notes = { 'ft-race-6': 'passport', 'ft-race-2': 'after', 'ft-race-3': 'after', 'ft-race-4': 'before', 'ft-race-5': 'during', 'ft-race-1': 'roadmap' };
-        var target = null;
         tabs.forEach(function (t, k) {
           var src = document.getElementById(t.getAttribute('aria-controls'));
           var fig = document.createElement('figure'); fig.className = 'vw-fig';
@@ -645,7 +680,6 @@
           img.src = src.getAttribute('src');
           var title = t.querySelector('.fi-title').textContent;
           appendFeatureImage(fig, img, title);
-          if (k === (start || 0)) target = fig;
           var ex = t.getAttribute('data-extra'), exk = (t.getAttribute('data-extra-i18n') || '').split('|');
           var ratios = (t.getAttribute('data-extra-ratios') || '').split('|');
           if (ex) ex.split('|').forEach(function (pair, j) {
@@ -664,28 +698,15 @@
           });
         });
         showViewer();
-        if (target && start) {
-          if (vStory && !vStory.hidden) scrollToImage([].indexOf.call(vEl.col.querySelectorAll('img'), target.querySelector('img')));
-          else setTimeout(function () { vEl.scroll.scrollTop = target.offsetTop - 24; }, 60);
-        }
         if (window.gsap && !reduce.matches) gsap.fromTo(vEl.col, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
       }
       pcards.forEach(function (card, i) {
-        var detail = card.querySelector('[data-open-featured]');
+        var detail = card.querySelector('.pc-link');
         if (detail) detail.addEventListener('click', function (event) {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          openFeat(i, 0);
+          openFeat(i);
         });
-        var view = card.querySelector('.br-view');
-        if (!view) return;
-        function go() {
-          var tabs = [].slice.call(card.querySelectorAll('.feat-item'));
-          var cur = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
-          openFeat(i, Math.max(0, cur));
-        }
-        view.addEventListener('click', go);
-        view.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       });
       function openWork(a, fromRoute) {
         vMode = 'works';
@@ -761,7 +782,7 @@
         if (!list.length) return;
         var cur = seqPos(vMode === 'feat' ? { p: pcards[fIdx] } : { w: workLinks[vIdx] });
         var nx = list[(cur + d + list.length) % list.length];
-        if (nx.p) openFeat(pcards.indexOf(nx.p), 0); else openWork(nx.w);
+        if (nx.p) openFeat(pcards.indexOf(nx.p)); else openWork(nx.w);
       }
       /* Bấm ảnh trong trang xem trước để xem toàn màn hình; ← → chuyển ảnh, Esc đóng */
       var lb = document.createElement('div'), lbImg = new Image(), lbCap = document.createElement('h3'), lbList = [], lbIdx = 0, lbTrigger;
@@ -880,7 +901,7 @@
             if (viewer.open) viewer.close();
             return;
           }
-          if (card.matches('.pcard')) openFeat(pcards.indexOf(card), 0, true);
+          if (card.matches('.pcard')) openFeat(pcards.indexOf(card), true);
           else openWork($('a.work-link', card), true);
         }
         window.addEventListener('popstate', openRoute);
