@@ -294,7 +294,8 @@
       var vStoryNav = $('#vw-story-nav');
       var vResults = $('#vw-results');
       var vContact = $('#vw-contact');
-      var resultsDesktop = vResults && window.matchMedia('(min-width:1024px)');
+      var vContactShortcut = $('.vw-contact-shortcut', viewer);
+      var resultsDesktop = vResults && window.matchMedia('(min-width:901px)');
       var resultsSlot = null;
       var vTop = $('.vw-back-top', viewer);
       var vEnd = $('.vw-project-end', viewer);
@@ -418,6 +419,7 @@
         var content = template ? editorialStory(template, key, detail) :
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
         vStory.hidden = !content;
+        if (vContactShortcut) vContactShortcut.hidden = !content;
         if (vContact) {
           vEl.col.after(vContact);
           vContact.hidden = !content;

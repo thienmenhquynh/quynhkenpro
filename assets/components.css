@@ -412,6 +412,10 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
   grid-template-rows:auto minmax(0,1fr);
 }
 .viewer[data-project-page] .vw-bar { gap:8px; padding:6px var(--gutter); }
+.viewer[data-project-page] .vw-contact-shortcut { display:none; }
+@media (max-width:900px) {
+  .viewer[data-project-page] .vw-contact-shortcut:not([hidden]) { display:inline-flex; flex:none; }
+}
 .viewer[data-project-page]:has(.vw-story-nav:not([hidden])) .vw-bar { border-block-end:0; }
 .viewer[data-project-page] .vw-avatar { width:32px; height:32px; }
 .viewer[data-project-page] .vw-code { font-size:12px; line-height:16px; }
@@ -836,7 +840,7 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
   .pcards .fi-title { font-size:14px; line-height:20px; overflow-wrap:anywhere; }
 }
 
-@media (min-width:1024px) {
+@media (min-width:901px) {
   .vw-layout:has(> .vw-results:not([hidden])) {
     grid-template-columns:minmax(0,1fr) clamp(230px,25%,300px);
     max-width:var(--story-content-width);
