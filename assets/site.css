@@ -212,18 +212,44 @@ section.alt { background:var(--canvas-alt); border-top:1px solid var(--hairline)
 @media (max-width:640px) { .pf-grid { grid-template-columns:1fr; } }
 
 /* ============ KINH NGHIỆM (các chặng, có đường tiến độ) ============ */
-.timeline { padding-left:40px; position:relative; }
+.timeline {
+  --timeline-indent:40px;
+  --timeline-axis:8px;
+  --timeline-dot:14px;
+  --timeline-number:24px;
+  --timeline-row-pad:var(--space-5);
+  padding-inline-start:var(--timeline-indent);
+  position:relative;
+}
 .jobs { list-style:none; margin:0; padding:0; }
-.track, .track-fill { position:absolute; left:7px; top:12px; bottom:12px; width:2px; border-radius:var(--rounded-pill); }
+.timeline > :is(.track,.track-fill) {
+  position:absolute;
+  inset-inline-start:calc(var(--timeline-axis) - 1px);
+  top:calc(var(--timeline-number) / 2);
+  bottom:12px;
+  width:2px;
+  border-radius:var(--rounded-pill);
+}
 .track { background:var(--hairline-strong); }
 .track-fill { background:var(--cyan-ink); transform-origin:top center; }
-.job { position:relative; display:grid; grid-template-columns:200px minmax(0,1fr); gap:var(--space-5); padding:var(--space-5) 0; border-bottom:1px solid var(--hairline); }
-.job:first-child { padding-top:0; }
+.job { --job-top:var(--timeline-row-pad); position:relative; display:grid; grid-template-columns:200px minmax(0,1fr); gap:var(--space-5); padding:var(--job-top) 0 var(--timeline-row-pad); border-bottom:1px solid var(--hairline); }
+.job:first-child { --job-top:0px; }
 .job:last-child { border-bottom:0; padding-bottom:0; }
-.job::before { content:""; position:absolute; left:-40px; top:calc(var(--space-5) + 4px); width:16px; height:16px; border-radius:50%; background:var(--mint); border:2px solid var(--canvas-alt); }
-.job:first-child::before { top:4px; }
-.job.is-current::before { background:var(--accent-cyan); }
-.job-no { display:block; color:var(--ink); line-height:1; }
+.job::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset-inline-start:calc(var(--timeline-axis) - var(--timeline-indent) - var(--timeline-dot) / 2);
+  top:calc(var(--job-top) + (var(--timeline-number) - var(--timeline-dot)) / 2);
+  width:var(--timeline-dot);
+  height:var(--timeline-dot);
+  border:2px solid var(--primary);
+  border-radius:50%;
+  background:var(--background);
+  box-shadow:0 0 0 2px var(--background);
+}
+.job.is-current::before { background:var(--primary); }
+.timeline .job-no { display:block; color:var(--ink); font-size:var(--timeline-number); line-height:1; }
 .job-when .data { font-size:18px; line-height:1.3; display:block; margin-top:var(--space-2); }
 .job-when small { display:block; font-size:14px; line-height:20px; color:var(--ink-subtle); margin-top:2px; }
 .job-when .badge { margin-top:var(--space-2); }
@@ -239,11 +265,8 @@ section.alt { background:var(--canvas-alt); border-top:1px solid var(--hairline)
 .win .data { font-size:18px; }
 .win .code { color:var(--ink); margin-right:var(--space-1); }
 @media (max-width:760px) {
-  .timeline { padding-left:32px; }
-  .track, .track-fill { left:5px; }
-  .job { grid-template-columns:1fr; gap:var(--space-3); padding:var(--space-4) 0; }
-  .job::before { left:-32px; top:calc(var(--space-4) + 4px); width:12px; height:12px; }
-  .job-no { font-size:32px; }
+  .timeline { --timeline-indent:32px; --timeline-axis:6px; --timeline-dot:12px; --timeline-number:32px; --timeline-row-pad:var(--space-4); }
+  .job { grid-template-columns:1fr; gap:var(--space-3); }
 }
 
 /* ============ KỸ NĂNG (bộ trang bị) ============ */
