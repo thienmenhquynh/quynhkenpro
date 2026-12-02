@@ -195,6 +195,8 @@ section .cs-meta.cap { padding:24px; }
 .work-link:is(:hover,:focus-visible,:active) .work-thumb-frame img { transform:none; }
 .work-link:hover .work-media,.work-link:focus-visible .work-media { box-shadow:var(--elevation-media); border-color:var(--edge-raised); }
 .work-link:hover .work-media img,.work-link:focus-visible .work-media img { transform:scale(1.015); }
+.work-link.is-static:not(a):hover .work-media { box-shadow:var(--elevation-card); border-color:var(--border); }
+.work-link.is-static:not(a):hover .work-media img { transform:none; }
 .work-tags .badge { box-shadow:none; }
 .board-wrap { border-color:var(--edge-raised); box-shadow:var(--elevation-raised); }
 .board th { text-transform:none; letter-spacing:normal; }

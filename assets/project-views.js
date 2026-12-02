@@ -128,7 +128,7 @@
     var button = element('button', 'project-record-link', record.name);
     button.type = 'button'; button.disabled = !record.available;
     button.dataset.projectCode = record.code;
-    if (!record.available) button.title = label('Đang cập nhật ảnh', 'Screens coming soon');
+    if (!record.available) button.title = text(record.source, '.work-lock') || label('Đang cập nhật ảnh', 'Screens coming soon');
     button.addEventListener('click', function () { open(record); });
     return button;
   }

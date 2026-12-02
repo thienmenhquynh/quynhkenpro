@@ -713,7 +713,7 @@ window.I18N = (function () {
   "profile.netcms": "AI and Big Data CMS for modern newsrooms.",
   "profile.netstory": "AI turns articles into e-magazines and long-form stories.",
   "profile.netsocial": "AI creates videos, podcasts and multi-channel posts from existing content.",
-  "profile.netbiz": "No-code brand websites with central content management and analytics.",
+  "profile.netbiz": "A no-code platform for brand websites. Competition from vibe coding tools has reduced demand for a separate CMS.",
   "profile.netevent": "Communications, registration, ticketing and attendee care before, during and after events.",
   "profile.netrace": "A running-race platform connecting organisers, photographers and runners.",
   "profile.netfoto": "Find event photos with a selfie using AI face recognition.",
