@@ -113,6 +113,11 @@ section .cs-meta.cap { padding:24px; }
   .kol-event-photos .nr-evidence-grid { grid-template-columns:minmax(0,1fr); }
 }
 .nr-field-grid figure:first-child img { align-self:center; }
+.nr-landing .nr-field-grid { align-items:start; }
+.nr-landing .nr-field-grid a { display:block; flex:none; background:transparent; }
+@media (min-width:561px) {
+  .nr-landing .nr-field-grid { grid-template-columns:minmax(0,2.8fr) minmax(0,1fr); }
+}
 #netrace-vanson .nr-field-grid figure:not(:first-child) a { position:relative; display:block; min-height:0; }
 #netrace-vanson .nr-field-grid figure:not(:first-child) a::before { content:""; display:block; aspect-ratio:16 / 9; }
 #netrace-vanson .nr-field-grid figure:not(:first-child) img {
@@ -524,14 +529,12 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .nr-landing-index button:hover { color:var(--foreground); }
 .nr-landing-index button[aria-current="location"] {
-  background:var(--card);
-  color:var(--primary);
+  background:var(--primary);
+  color:var(--primary-foreground);
   box-shadow:var(--shadow-xs);
 }
-[data-theme="dark"] .nr-landing-index button[aria-current="location"] {
-  background:color-mix(in srgb,var(--card) 87%,var(--foreground));
-}
 .nr-landing-index button:focus-visible { outline:2px solid var(--ring); outline-offset:-2px; }
+.nr-landing-index button[aria-current="location"]:focus-visible { outline-color:currentColor; outline-offset:-3px; }
 @media (forced-colors:active) {
   .nr-landing-index button[aria-current="location"] { outline:1px solid Highlight; outline-offset:-2px; }
 }
