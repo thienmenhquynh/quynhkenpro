@@ -322,6 +322,7 @@
           resultsSlot.after(results);
           vResults.hidden = true;
         }
+        if (vContact) results.after(vContact);
         fitResults();
         scheduleViewerScroll();
       }
@@ -413,6 +414,7 @@
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
         vStory.hidden = !content;
         if (vContact) {
+          vEl.col.after(vContact);
           vContact.hidden = !content;
           var contactTitles = $$('h3 > span', vContact);
           contactTitles[0].hidden = key === 'pc-race';
