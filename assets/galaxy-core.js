@@ -1,10 +1,8 @@
 (() => {
   const canvas = document.querySelector('.galaxy-core-canvas');
   if (!canvas) return;
-  const context = canvas.getContext('2d');
-  if (!context) return;
-
   const core = canvas.parentElement;
+  const compact = matchMedia('(max-width: 680px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const staticPreview = new URLSearchParams(location.search).has('static');
   const turn = Math.PI * 2;
@@ -38,6 +36,40 @@
   }
 
   const stars = Array.from({ length: 5100 }, makeStar);
+
+  // A single composited SVG disk keeps the particle layer visible on mobile.
+  function addCompactDisk() {
+    if (!compact.matches || core.querySelector('.galaxy-mobile-stars')) return;
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const disk = document.createElementNS(svgNamespace, 'svg');
+    disk.classList.add('galaxy-mobile-stars');
+    disk.setAttribute('viewBox', '-150 -150 300 300');
+    const plane = document.createElementNS(svgNamespace, 'g');
+    plane.setAttribute('transform', 'rotate(-16) scale(1 .55)');
+    const orbit = document.createElementNS(svgNamespace, 'g');
+    orbit.classList.add('galaxy-mobile-orbit');
+    const tones = ['--galaxy-star', '--galaxy-deep', '--galaxy-warm'];
+    for (const star of stars.slice(0, 700)) {
+      const point = document.createElementNS(svgNamespace, 'circle');
+      const distance = star.radius * 126;
+      point.setAttribute('cx', Math.cos(star.angle) * distance);
+      point.setAttribute('cy', Math.sin(star.angle) * distance + star.lift * 42);
+      point.setAttribute('r', star.size * .92);
+      point.setAttribute('opacity', Math.min(.94, star.alpha * 1.7));
+      point.style.fill = `var(${tones[star.tone]})`;
+      orbit.append(point);
+    }
+    plane.append(orbit);
+    disk.append(plane);
+    core.append(disk);
+  }
+
+  if (staticPreview) core.dataset.staticGalaxy = '';
+  addCompactDisk();
+  compact.addEventListener('change', addCompactDisk);
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
   const nebulae = Array.from({ length: 46 }, (_, index) => {
     const radius = .16 + Math.floor(index / 2) * .034 + random() * .03;
     return {
@@ -117,12 +149,12 @@
   }
 
   function schedule() {
-    if (!frame && visible && !document.hidden && width && height) frame = requestAnimationFrame(tick);
+    if (!frame && !compact.matches && visible && !document.hidden && width && height) frame = requestAnimationFrame(tick);
   }
 
   function tick(now) {
     frame = 0;
-    if (!visible || document.hidden) return;
+    if (compact.matches || !visible || document.hidden) return;
     const still = staticPreview || reduce.matches;
     if (needsPaint || (!still && now - previous >= minimumFrameGap)) {
       if (!still && previous) elapsed += Math.min((now - previous) / 1000, .08);
@@ -138,6 +170,7 @@
   }
 
   function resize() {
+    if (compact.matches) return;
     width = core.clientWidth;
     height = core.clientHeight;
     if (!width || !height) return;
@@ -176,6 +209,7 @@
   new ResizeObserver(resize).observe(core);
   new MutationObserver(readTheme).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
   reduce.addEventListener('change', resume);
+  compact.addEventListener('change', resize);
   document.addEventListener('visibilitychange', resume);
   readTheme();
   resize();

@@ -65,6 +65,7 @@
 
   toggle.addEventListener('click', () => {
     paused = !paused;
+    stage.toggleAttribute('data-orbit-paused', paused);
     labels();
     sync();
   });

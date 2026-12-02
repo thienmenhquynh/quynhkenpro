@@ -33,6 +33,36 @@
   height:100%;
 }
 
+.galaxy-mobile-stars { display:none; }
+
+@media (max-width:680px) {
+  .galaxy-core-canvas { display:none; }
+  .galaxy-mobile-stars {
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+  .galaxy-mobile-orbit {
+    transform-box:view-box;
+    transform-origin:0 0;
+    transform:rotate(49deg);
+  }
+}
+
+@media (max-width:680px) and (prefers-reduced-motion:no-preference) {
+  .galaxy-core:not([data-static-galaxy]) .galaxy-mobile-orbit {
+    animation:galaxy-mobile-spin 74s linear infinite;
+  }
+  [data-orbit-paused] .galaxy-core .galaxy-mobile-orbit { animation-play-state:paused; }
+}
+
+@keyframes galaxy-mobile-spin {
+  from { transform:rotate(49deg); }
+  to { transform:rotate(409deg); }
+}
+
 @media print, (forced-colors:active) {
   .galaxy-core { display:none; }
 }
