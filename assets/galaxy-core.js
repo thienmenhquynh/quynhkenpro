@@ -2,6 +2,7 @@
   const canvas = document.querySelector('.galaxy-core-canvas');
   if (!canvas) return;
   const core = canvas.parentElement;
+  const stage = core.closest('[data-galaxy-orbit]');
   const compact = matchMedia('(max-width: 680px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const staticPreview = new URLSearchParams(location.search).has('static');
@@ -156,8 +157,9 @@
     frame = 0;
     if (compact.matches || !visible || document.hidden) return;
     const still = staticPreview || reduce.matches;
-    if (needsPaint || (!still && now - previous >= minimumFrameGap)) {
-      if (!still && previous) elapsed += Math.min((now - previous) / 1000, .08);
+    const animate = !still && !stage?.hasAttribute('data-orbit-paused');
+    if (needsPaint || (animate && now - previous >= minimumFrameGap)) {
+      if (animate && previous) elapsed += Math.min((now - previous) / 1000, .08);
       previous = now;
       paint(still);
       needsPaint = false;
@@ -166,7 +168,7 @@
         core.classList.add('has-galaxy-canvas');
       }
     }
-    if (!still) schedule();
+    if (animate) schedule();
   }
 
   function resize() {
@@ -208,6 +210,7 @@
   }, { rootMargin:'64px' }).observe(core);
   new ResizeObserver(resize).observe(core);
   new MutationObserver(readTheme).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+  if (stage) new MutationObserver(resume).observe(stage, { attributes:true, attributeFilter:['data-orbit-paused'] });
   reduce.addEventListener('change', resume);
   compact.addEventListener('change', resize);
   document.addEventListener('visibilitychange', resume);

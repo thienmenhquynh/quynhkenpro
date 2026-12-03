@@ -99,6 +99,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      stage.toggleAttribute('data-orbit-outside', !visible);
       sync();
     }).observe(stage);
   }
