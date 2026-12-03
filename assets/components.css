@@ -370,7 +370,7 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 }
 .nr-landing-metrics li { display:grid; align-content:start; gap:4px; padding:clamp(10px,1.8cqi,16px); }
 .nr-landing-metrics b { color:var(--primary); font:700 clamp(20px,3.2cqi,28px)/1.15 var(--font-heading); }
-.nr-landing-metrics span { color:var(--muted-foreground); font-size:13px; line-height:1.35; }
+.nr-landing-metrics span { color:var(--muted-foreground); font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
 .project-audience-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
@@ -905,6 +905,9 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
 .nr-landing-hero.project-story-text-only {
   grid-template-columns:minmax(0,1fr);
   grid-template-areas:"intro";
+}
+.nr-landing-hero.project-story-text-only:has(> .nr-landing-metrics) {
+  grid-template-areas:"intro" "metrics";
 }
 .nr-landing .project-story-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
 .project-story-profile {

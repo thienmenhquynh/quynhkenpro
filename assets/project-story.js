@@ -161,6 +161,10 @@
     if (!results.length && statParts) {
       results = [[statParts[1], /^users?$/i.test(statParts[2]) ? t('Người dùng', 'Users') : statParts[2]]];
     }
+    var highlights = results.concat(detail.highlights || []).slice(0, 3);
+    if (highlights.length < 3 && media.length) {
+      highlights.push([String(media.length), t('Ảnh giao diện trong hồ sơ', 'Screenshots in this portfolio')]);
+    }
     var cases = detail.cases || [];
 
     var story = element('div', 'nr-landing');
@@ -231,6 +235,16 @@
       note('overview', [detail.d || summary, detail.a, detail.problem]);
     } else {
       hero.classList.add('project-story-text-only');
+    }
+    if (highlights.length) {
+      var metrics = element('ul', 'nr-landing-metrics');
+      metrics.setAttribute('role', 'list');
+      highlights.forEach(function (metric) {
+        var item = element('li');
+        item.append(element('b', '', metric[0]), element('span', '', metric[1]));
+        metrics.appendChild(item);
+      });
+      hero.appendChild(metrics);
     }
     story.appendChild(hero);
 
