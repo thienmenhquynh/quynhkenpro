@@ -343,7 +343,7 @@ window.I18N = (function () {
     'pf.cms4t': 'AI content creation',
     'pf.cms4d': 'Send a CMS article to NetSocial to create AI-assisted posts, videos or podcasts for social channels.',
     'pf.cms4a': 'NetSocial.AI home screen with options to create a video, social post or podcast from source content',
-    'pf.cms4x1': 'Create a magazine: AI lays out pages and writes headlines and the editor’s note',
+    'pf.cms4x1': 'NetSocial.AI: Choose a content source to create a video',
     'pf.cms5t': 'AI e-magazine builder',
     'pf.cms5d': 'Send a source article to NetStory to lay out an eMagazine from a template, suggest effects and check spelling before publishing.',
     'pf.cms5a': 'NetStory: AI layout assistant next to the e-magazine being built',
