@@ -151,32 +151,38 @@ window.PRODUCT_DETAILS = {
   },
   "pc-cms": {
     "vi": {
-      "d": "NetCMS là hệ thống quản trị nội dung (CMS) thế hệ mới dành cho tòa soạn hiện đại. Tích hợp AI và Big Data, NetCMS tối ưu hóa quy trình sản xuất và phân phối nội dung đa định dạng trên nhiều kênh, linh hoạt trên mọi thiết bị.",
+      "d": "CMS hội tụ dành cho tòa soạn báo chí và doanh nghiệp nội dung tại Việt Nam.\nSoạn, duyệt và xuất bản trên web, mobile và mạng xã hội từ một hệ thống.\nTừ cùng một bài nguồn, NetSocial tạo nội dung cho mạng xã hội, còn NetStory chuyển bài thành eMagazine.",
       "s": [],
-      "r": "PM: chuẩn hoá quy trình duyệt bài, định hướng mảng tạo nội dung bằng AI.",
-      "a": "Tòa soạn quy mô vừa và nhỏ, ngân sách chuyển đổi số hạn chế, cần thay hệ thống CMS cũ mà không tốn chi phí hay đầu tư hạ tầng phức tạp.",
+      "r": "Đảm nhiệm BA, UI/UX và PO khi đội kỹ thuật có 4–5 người.\nViết tài liệu nghiệp vụ, dựng wireframe và thiết kế giao diện để đưa sản phẩm vào tòa soạn.\nChốt MVP và luồng biên tập với các bên liên quan, sau đó thí điểm tại 2 tòa soạn của NetSpace để hoàn thiện sản phẩm.",
+      "a": "Phóng viên, biên tập viên và thư ký tòa soạn.\nĐội ngũ doanh nghiệp sản xuất và phân phối nội dung đa kênh.",
+      "problem": "Tòa soạn cần số hóa quy trình mà vẫn giữ cách viết, duyệt và xuất bản quen thuộc.\nMỗi bài viết còn phải được chuyển sang nhiều định dạng cho web, mobile và mạng xã hội.",
       "f": [
-        "Quản lý & vận hành toàn trình: Từ ý tưởng, biên tập, duyệt đến xuất bản trên một nền tảng; phân quyền theo vai trò, theo dõi hoạt động trên hệ thống.",
-        "AI hỗ trợ biên tập nội dung: AI gợi ý tiêu đề, tối ưu SEO, phát hiện lỗi chính tả và tóm tắt nội dung.",
-        "Chấm nhuận tự động: Tự động tính nhuận bút theo quy định, minh bạch, chính xác, tiết kiệm thời gian.",
-        "Xuất bản đa kênh: Soạn một lần, xuất bản nội dung lên web và mạng xã hội trong một hệ thống duy nhất.",
-        "Template nội dung nâng cao: Tạo bài E-magazine và long-form nhanh chóng với 50+ template có sẵn, không cần thiết kế hay code.",
-        "Báo cáo & phân tích: Theo dõi chỉ số lượt đọc, tương tác… và hiệu suất nội dung theo thời gian thực."
+        "NetAssistant hỗ trợ biên tập viên viết bài và soát chính tả ngay trong trình soạn thảo.",
+        "AI tự động chấm điểm bài viết, đề xuất cách viết lại theo SEO/GEO và gợi ý thẻ phù hợp.",
+        "Phân quyền theo vai trò, tự động tính nhuận bút theo quy định và theo dõi lượt đọc, tương tác sau khi xuất bản."
+      ],
+      "roadmap": [
+        ["Triển khai nhanh", "Mục tiêu đưa tòa soạn vào hệ thống trong dưới 24 giờ.\nTự động chuyển dữ liệu và hướng tới chuyển đổi không gián đoạn."],
+        ["Năng suất biên tập", "Mục tiêu tăng 50% năng suất nhờ tự động hóa các bước lặp lại trong quy trình biên tập."],
+        ["Độ ổn định và bảo mật", "Mục tiêu uptime 99,99% và đáp ứng 50 triệu yêu cầu mỗi ngày.\nƯu tiên bảo mật dữ liệu và kiểm soát quyền truy cập."]
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     },
     "en": {
-      "d": "A modern newsroom CMS with AI and Big Data for producing and distributing multi-format content across channels and devices.",
+      "d": "A converged CMS built for newsrooms and content businesses in Vietnam.\nWrite, review and publish across web, mobile and social channels from one system.\nFrom the same source story, NetSocial creates social content and NetStory turns the article into an eMagazine.",
       "s": [],
-      "r": "PM: standardised the approval workflow and led the AI content area.",
-      "a": "Small and medium newsrooms replacing legacy CMS tools with limited digital transformation budgets.",
+      "r": "Worked as business analyst, UI/UX designer and product owner on an engineering team of four to five people.\nWrote requirements, built wireframes and designed the interface before rolling it out to newsrooms.\nAgreed the MVP and editorial workflow with stakeholders, then piloted it in two NetSpace newsrooms to refine the product.",
+      "a": "Reporters, editors and managing editors.\nBusiness teams that produce and distribute content across channels.",
+      "problem": "Newsrooms needed to digitise their work while keeping familiar writing, approval and publishing workflows.\nEach article also needed to be adapted for web, mobile and social media.",
       "f": [
-        "End-to-end editorial workflow: Manage ideas, editing, approval, publishing, permissions and activity in one place.",
-        "AI editorial assistance: Suggest headlines, improve SEO, check spelling and summarise content.",
-        "Automated contributor payments: Calculate contributor fees using configured rules.",
-        "Multi-channel publishing: Publish to websites and social networks from one system.",
-        "Advanced templates: Create e-magazines and long-form stories with over 50 templates, without code.",
-        "Reporting and analytics: Track readership, engagement and content performance."
+        "NetAssistant helps editors draft articles and check spelling in the editor.",
+        "AI scores articles, suggests rewrites for SEO and GEO, and recommends relevant tags.",
+        "Manage role-based access, calculate contributor fees using configured rules, and track readership and engagement after publication."
+      ],
+      "roadmap": [
+        ["Fast rollout", "Target newsroom onboarding in under 24 hours.\nAutomate data migration and aim for a cutover with no downtime."],
+        ["Editorial productivity", "Target a 50% increase in editorial productivity by automating repetitive tasks."],
+        ["Reliability and security", "Target 99.99% uptime and capacity for 50 million requests per day.\nPrioritise data security and access control."]
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html"
     }
