@@ -9,6 +9,7 @@
   const satellites = [...ring.children];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const staticView = new URLSearchParams(location.search).has('static');
+  stage.toggleAttribute('data-orbit-static', staticView);
   const turn = 2 * Math.PI;
   const slope = -16 * Math.PI / 180;
   const cos = Math.cos(slope), sin = Math.sin(slope);
