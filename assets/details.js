@@ -14,7 +14,7 @@ window.PRODUCT_DETAILS = {
           "Ảnh qua 3 giải"
         ]
       ],
-      "a": "Ban tổ chức cần bán vé, quản lý vận động viên và check-in.\nVận động viên đăng ký giải, nhận vé và tìm ảnh.\nNhiếp ảnh gia tải ảnh lên và phân phối ảnh sau giải.",
+      "a": "Ban tổ chức: Bán vé, quản lý vận động viên và check-in.\nVận động viên: Đăng ký giải, nhận vé và tìm ảnh.\nNhiếp ảnh gia: Tải lên và phân phối ảnh sau giải.",
       "problem": "Một giải chạy có ngày tổ chức cố định và nhiều khâu nối tiếp nhau: bán vé, thu thông tin vận động viên, phát race kit, check-in, công bố kết quả và trả ảnh. AI giúp team rút ngắn thời gian làm bản chạy được, đồng thời tăng áp lực cạnh tranh. Với nguồn vốn có hạn, tôi cần chọn một MVP đủ nhỏ để thử ở giải thật và tìm cơ sở cho mô hình doanh thu.",
       "story": {
         "role": "Tôi phụ trách PM kiêm Product Design: xác định phạm vi MVP, thiết kế luồng và quyết định thứ tự triển khai các phân hệ trước khi thống nhất với các bên liên quan và đối tác vận hành GreatRace. Team có sự đồng hành của Đỗ Hải Dũng, PO kiêm cố vấn sản phẩm, đồng nghiệp cũ của tôi tại WePay (VCCorp).",
@@ -48,7 +48,7 @@ window.PRODUCT_DETAILS = {
           "Photos across 3 races"
         ]
       ],
-      "a": "Organisers selling tickets, managing entrants and running check-in.\nRunners registering for races, receiving tickets and finding photos.\nPhotographers uploading and distributing race photos.",
+      "a": "Race organisers: Sell tickets, manage entrants and run check-in.\nRunners: Register for races, receive tickets and find photos.\nPhotographers: Upload and distribute race photos.",
       "problem": "A race has a fixed date and a series of handoffs: ticket sales, participant information, race kit collection, check-in, results and photo delivery. AI made it faster to build a working product and raised competitive pressure. With limited funding, I needed an MVP small enough to test at a real race and start evaluating how the product could generate revenue.",
       "story": {
         "role": "I led product management and product design. I scoped the MVP, designed the workflows and set the order of delivery before aligning with stakeholders and GreatRace, our operations partner. The team worked with Đỗ Hải Dũng, a product owner and adviser and my former colleague at WePay (VCCorp).",
@@ -550,7 +550,7 @@ window.PRODUCT_DETAILS = {
       "d": "NetFoto là công cụ ứng dụng AI nhận diện khuôn mặt, giúp ban tổ chức phân phối ảnh sự kiện đến đúng người tham dự trên môi trường số. Chỉ với một tấm selfie, người tham dự có thể nhanh chóng tìm thấy toàn bộ khoảnh khắc của mình trong kho ảnh sự kiện, không cần tìm kiếm thủ công.",
       "s": [],
       "r": "",
-      "a": "Ban tổ chức cần chia sẻ kho ảnh sau sự kiện.\nNhiếp ảnh gia tải và quản lý ảnh theo album.\nNgười tham dự muốn dùng selfie để tìm và tải ảnh của mình.",
+      "a": "Ban tổ chức: Chia sẻ kho ảnh sau sự kiện.\nNhiếp ảnh gia: Tải và quản lý ảnh theo album.\nNgười tham dự: Dùng selfie để tìm và tải ảnh của mình.",
       "f": [
         "Tạo album sự kiện nhanh: Điền tên, ngày, địa điểm và ảnh bìa; mỗi sự kiện có một đường dẫn riêng để chia sẻ cho khách.",
         "Tải ảnh lên đám mây & theo dõi xử lý: Ban tổ chức hoặc nhiếp ảnh gia tải ảnh theo lô; hệ thống xử lý và nhận diện khuôn mặt, hiển thị tiến độ (ví dụ 226/226 ảnh, 100%).",
@@ -569,7 +569,7 @@ window.PRODUCT_DETAILS = {
       "d": "An AI face-recognition tool that helps organisers distribute event photos to attendees, who can find their moments with a single selfie.",
       "s": [],
       "r": "",
-      "a": "Event organisers sharing photos with attendees.\nPhotographers uploading and managing photos by album.\nAttendees using a selfie to find and download their own photos.",
+      "a": "Event organisers: Share photos with attendees.\nPhotographers: Upload and manage photos by album.\nAttendees: Use a selfie to find and download their own photos.",
       "f": [
         "Quick event albums: Enter the name, date, venue and a cover image; each event gets its own link to share with guests.",
         "Cloud upload and processing progress: Organisers or photographers upload in batches; the system processes photos and detects faces, with live progress (for example 226/226 photos, 100%).",

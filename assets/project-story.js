@@ -43,9 +43,27 @@
     var section = element('section', 'nr-landing-section');
     section.dataset.storySection = 'audience';
     section.tabIndex = -1;
-    var panel = element('div', 'nr-landing-panel');
-    panel.appendChild(checklist(copy));
-    section.append(element('h3', '', label), panel);
+    var list = checklist(copy);
+    list.className = 'project-audience-grid';
+    var icons = (story.querySelector('.nr-landing')?.dataset.audienceIcons || '').split(' ');
+    var svgNamespace = 'http://www.w3.org/2000/svg';
+    Array.from(list.children).forEach(function (item, index) {
+      var icon = document.createElementNS(svgNamespace, 'svg');
+      var use = document.createElementNS(svgNamespace, 'use');
+      icon.classList.add('ico', 'project-audience-icon');
+      icon.setAttribute('aria-hidden', 'true');
+      use.setAttribute('href', '#i-' + (icons[index] || 'users'));
+      icon.appendChild(use);
+
+      var text = item.textContent;
+      var split = text.indexOf(': ');
+      item.replaceChildren(icon);
+      var body = element('div');
+      if (split > 0) body.appendChild(element('h4', '', text.slice(0, split)));
+      body.appendChild(element('p', '', split > 0 ? text.slice(split + 2) : text));
+      item.appendChild(body);
+    });
+    section.append(element('h3', '', label), list);
     story.querySelector('[data-story-section="overview"]').after(section);
   }
 

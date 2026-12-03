@@ -313,7 +313,8 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-panel,
 .nr-landing-card,
 .nr-landing-note,
-.nr-landing-metrics li {
+.nr-landing-metrics li,
+.project-audience-grid > li {
   min-width:0;
   border:1px solid var(--border);
   border-radius:var(--radius-xl);
@@ -370,6 +371,32 @@ footer .stripe { width:64px; height:2px; margin-top:8px; }
 .nr-landing-metrics li { display:grid; align-content:start; gap:4px; padding:clamp(10px,1.8cqi,16px); }
 .nr-landing-metrics b { color:var(--primary); font:700 clamp(20px,3.2cqi,28px)/1.15 var(--font-heading); }
 .nr-landing-metrics span { color:var(--muted-foreground); font-size:13px; line-height:1.35; }
+.project-audience-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+  gap:12px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.project-audience-grid > li {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  gap:12px;
+  padding:16px;
+  background:var(--background);
+}
+.project-audience-grid .project-audience-icon {
+  width:36px;
+  height:36px;
+  padding:8px;
+  border-radius:var(--radius-md);
+  color:var(--accent-foreground);
+  background:var(--accent);
+}
+.nr-landing .project-audience-grid h4 { margin:0 0 4px; font-size:15px; line-height:1.35; }
+.nr-landing .project-audience-grid p { font-size:14px; line-height:1.5; }
 .nr-landing-section { margin-top:clamp(32px,5vw,64px); padding:0; scroll-margin-top:16px; }
 .nr-landing-section > h3 { margin-bottom:14px; }
 .nr-landing-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
