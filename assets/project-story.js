@@ -30,6 +30,25 @@
     return list;
   }
 
+  function addAudience(story, copy) {
+    if (!copy) return;
+    var label = I18N.lang === 'en' ? 'Product audience' : 'Đối tượng sản phẩm';
+    var navItem = element('li');
+    var button = element('button', '', label);
+    button.type = 'button';
+    button.dataset.storyJump = 'audience';
+    navItem.appendChild(button);
+    story.querySelector('.nr-story-tabs [data-story-jump="overview"]').closest('li').after(navItem);
+
+    var section = element('section', 'nr-landing-section');
+    section.dataset.storySection = 'audience';
+    section.tabIndex = -1;
+    var panel = element('div', 'nr-landing-panel');
+    panel.appendChild(checklist(copy));
+    section.append(element('h3', '', label), panel);
+    story.querySelector('[data-story-section="overview"]').after(section);
+  }
+
   function external(href, label, className) {
     var link = element('a', className, label);
     link.href = href; link.target = '_blank'; link.rel = 'noopener';
@@ -195,12 +214,11 @@
     }
     story.appendChild(hero);
 
-    if (detail.r || detail.a || detail.problem) {
+    if (detail.r || detail.problem) {
       var context = section('context', t('Bối cảnh và vai trò', 'Context and role'));
       var contextGrid = element('div', 'nr-landing-grid project-story-grid');
       [
         [t('Vai trò của tôi', 'My role'), detail.r],
-        [t('Đối tượng', 'Who it is for'), detail.a],
         [t('Bài toán', 'Problem'), detail.problem]
       ].forEach(function (row) {
         if (!row[1]) return;
@@ -303,5 +321,5 @@
     return story;
   }
 
-  window.QKProjectStory = { build: build, checklist: checklist };
+  window.QKProjectStory = { build: build, checklist: checklist, addAudience: addAudience };
 })();

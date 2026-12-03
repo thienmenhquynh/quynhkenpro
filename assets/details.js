@@ -14,7 +14,7 @@ window.PRODUCT_DETAILS = {
           "Ảnh qua 3 giải"
         ]
       ],
-      "a": "Ban tổ chức giải chạy, vận động viên và nhiếp ảnh gia.",
+      "a": "Ban tổ chức cần bán vé, quản lý vận động viên và check-in.\nVận động viên đăng ký giải, nhận vé và tìm ảnh.\nNhiếp ảnh gia tải ảnh lên và phân phối ảnh sau giải.",
       "problem": "Một giải chạy có ngày tổ chức cố định và nhiều khâu nối tiếp nhau: bán vé, thu thông tin vận động viên, phát race kit, check-in, công bố kết quả và trả ảnh. AI giúp team rút ngắn thời gian làm bản chạy được, đồng thời tăng áp lực cạnh tranh. Với nguồn vốn có hạn, tôi cần chọn một MVP đủ nhỏ để thử ở giải thật và tìm cơ sở cho mô hình doanh thu.",
       "story": {
         "role": "Tôi phụ trách PM kiêm Product Design: xác định phạm vi MVP, thiết kế luồng và quyết định thứ tự triển khai các phân hệ trước khi thống nhất với các bên liên quan và đối tác vận hành GreatRace. Team có sự đồng hành của Đỗ Hải Dũng, PO kiêm cố vấn sản phẩm, đồng nghiệp cũ của tôi tại WePay (VCCorp).",
@@ -48,7 +48,7 @@ window.PRODUCT_DETAILS = {
           "Photos across 3 races"
         ]
       ],
-      "a": "Race organisers, runners and photographers.",
+      "a": "Organisers selling tickets, managing entrants and running check-in.\nRunners registering for races, receiving tickets and finding photos.\nPhotographers uploading and distributing race photos.",
       "problem": "A race has a fixed date and a series of handoffs: ticket sales, participant information, race kit collection, check-in, results and photo delivery. AI made it faster to build a working product and raised competitive pressure. With limited funding, I needed an MVP small enough to test at a real race and start evaluating how the product could generate revenue.",
       "story": {
         "role": "I led product management and product design. I scoped the MVP, designed the workflows and set the order of delivery before aligning with stakeholders and GreatRace, our operations partner. The team worked with Đỗ Hải Dũng, a product owner and adviser and my former colleague at WePay (VCCorp).",
@@ -244,7 +244,7 @@ window.PRODUCT_DETAILS = {
       "d": "Tự động hóa quy trình truyền thông sự kiện cho doanh nghiệp.\nQuản lý và đồng hành cùng người tham dự trước, trong và sau sự kiện.",
       "s": [],
       "r": "PM: định hình luồng cho ban tổ chức và ưu tiên NetEvent cùng NetFoto trong năm 2026 để đội Media và Truyền thông có giải pháp chào bán.",
-      "a": "Mọi loại hình sự kiện: hội nghị, hội thảo, tri ân khách hàng, đào tạo, workshop, sự kiện nội bộ, ngày hội giao lưu và ra mắt sản phẩm.",
+      "a": "Ban tổ chức hội nghị, hội thảo, chương trình đào tạo và sự kiện doanh nghiệp.\nCác đội phụ trách truyền thông, bán vé và chăm sóc khách tham dự.",
       "f": [
         "Quản lý & phân tích tập trung: Chiến dịch, kho vé đa hạng (thường, VIP…), đơn hàng, thanh toán trên một dashboard; dữ liệu hành vi khách tiếp cận tới các sự kiện tiếp theo.",
         "Landing page & bán vé không cần lập trình: Tạo trang từ template hoặc kéo thả, đăng ký và bán vé ngay trên trang; tin khách tự động lưu vào hệ thống.",
@@ -258,7 +258,7 @@ window.PRODUCT_DETAILS = {
       "d": "Tools for automating event communications and attendee management across the entire event lifecycle.",
       "s": [],
       "r": "PM: shaped the organiser flow and prioritised NetEvent alongside NetFoto in 2026 so the media and communications teams could offer event solutions to clients.",
-      "a": "Conferences, seminars, customer events, training, workshops, internal events and product launches.",
+      "a": "Organisers of conferences, seminars, training programmes and corporate events.\nTeams managing event communications, ticket sales and attendee care.",
       "f": [
         "Central management and analytics: Manage campaigns, ticket tiers, orders and payments on one dashboard.",
         "No-code landing pages and ticketing: Build registration and sales pages from templates or drag-and-drop modules.",
@@ -271,11 +271,13 @@ window.PRODUCT_DETAILS = {
   },
   "NS-03": {
     "vi": {
+      "a": "Độc giả Góc Nhìn Mới quan tâm đến nội dung chuyên sâu, eMagazine, video và audio.",
       "d": "Mạng xã hội nội dung chiều sâu của Báo Góc Nhìn Mới: Spotlight, Nghe & Xem, eMagazine; nội dung được xuất bản từ NetCMS.",
       "s": [],
       "r": ""
     },
     "en": {
+      "a": "Góc Nhìn Mới readers interested in in-depth stories, eMagazines, video and audio.",
       "d": "An in-depth content social network for Goc Nhin Moi: Spotlight, Listen & Watch and eMagazine, published from NetCMS.",
       "s": [],
       "r": ""
@@ -338,7 +340,7 @@ window.PRODUCT_DETAILS = {
       "d": "KOLSafety dùng AI để kiểm duyệt video tiếng Việt trước khi xuất bản theo Bộ Quy tắc ứng xử trên môi trường số (QĐ 423/QĐ-BVHTTDL). Phân hệ Brand Safety giúp nhãn hàng và agency nghiệm thu video KOL/KOC theo tiêu chí từng chiến dịch.",
       "s": [],
       "r": "PM: xây quy trình quét → cảnh báo → xử lý, bộ quy tắc và ngưỡng vi phạm, admin portal.",
-      "a": "KOL, KOC, MCN, agency và nhãn hàng cần kiểm duyệt, nghiệm thu video số lượng lớn.\nPhát hiện và sửa vi phạm trước khi đăng để giảm rủi ro gỡ video hoặc bị xử phạt.",
+      "a": "KOL, KOC và MCN cần rà soát video trước khi xuất bản.\nAgency và nhãn hàng cần nghiệm thu video theo tiêu chí chiến dịch.",
       "f": [
         "Kiểm duyệt video hàng loạt: Tải nhiều video cùng lúc, AI chấm Điểm An toàn 0–100, chỉ rõ nội dung và mốc thời gian vi phạm.",
         "Rà soát toàn bộ kênh: Quét định kỳ kênh TikTok, YouTube, Facebook; phân loại từng video theo 3 mức An toàn, Vùng xám, Vi phạm.",
@@ -353,7 +355,7 @@ window.PRODUCT_DETAILS = {
       "d": "KOLSafety uses AI to review Vietnamese videos before publishing against the online code of conduct in Decision 423/QD-BVHTTDL. Its Brand Safety module helps brands and agencies review KOL/KOC videos against campaign criteria.",
       "s": [],
       "r": "PM: built the scan → alert → action flow, rule sets and thresholds, and the admin portal.",
-      "a": "Creators, MCNs, agencies and brands reviewing large volumes of video before publishing.",
+      "a": "Creators and MCNs reviewing videos before publication.\nAgencies and brands checking videos against campaign requirements.",
       "f": [
         "Batch video moderation: Score videos from 0–100 and identify issues with timestamps.",
         "Whole-channel review: Scan TikTok, YouTube and Facebook channels and classify videos as Safe, Grey area or Violation.",
@@ -367,6 +369,7 @@ window.PRODUCT_DETAILS = {
   },
   "NS-07": {
     "vi": {
+      "a": "Chuyên viên nguồn hàng phụ trách nhận ký gửi và đăng tin.\nChuyên viên dẫn khách phụ trách lịch xem nhà.\nQuản trị viên duyệt tin và theo dõi giao dịch.",
       "d": "Sàn giao dịch bất động sản trực tuyến.\nChuyên viên nguồn hàng nhận ký gửi, khảo sát và đăng tin.\nChuyên viên dẫn khách xếp lịch xem nhà, báo cáo và lập phiếu YCCCDV.\nAdmin duyệt tin, theo dõi giao dịch, dòng tiền và chi trả hoa hồng.",
       "s": [],
       "r": "PM: định hình luồng giao dịch và phân quyền. Giữ sàn ở phạm vi beta với Thiên Khôi, tạm hoãn tính năng mới. Đội BA Thiên Khôi phụ trách vận hành, đội kỹ thuật bảo trì.",
@@ -376,6 +379,7 @@ window.PRODUCT_DETAILS = {
       ]
     },
     "en": {
+      "a": "Listing agents handling consignments and property listings.\nShowing agents organising property viewings.\nAdministrators approving listings and tracking transactions.",
       "d": "An online real estate marketplace.\nListing agents take consignments, survey properties and publish listings.\nShowing agents schedule viewings and file reports and service requests.\nThe central admin approves listings and tracks deals, cash flow and commission payouts.",
       "s": [],
       "r": "PM: shaped the transaction flow and permissions. Kept the marketplace at beta scope with Thiên Khôi and deferred new features. Thiên Khôi’s business analysis team owns operations, and engineering handles maintenance.",
@@ -390,7 +394,7 @@ window.PRODUCT_DETAILS = {
       "d": "Nhadat247 là kênh tìm kiếm và cung cấp thông tin bất động sản xác thực trên toàn quốc, kết nối người bán, cho thuê nhà với người mua, thuê nhà.",
       "s": [["3.000+", "Tài khoản mới trong 30 ngày"]],
       "r": "",
-      "a": "",
+      "a": "Người mua, người thuê tìm tin bất động sản đã xác thực.\nChủ nhà, người bán và môi giới cần đăng tin bán hoặc cho thuê.",
       "f": [
         "Đồng bộ nguồn hàng tự động: Kết nối công nghệ với đối tác, tin đăng được đồng bộ trực tiếp, không nhập lại thủ công.",
         "Thông tin xác thực: Nhà thật, ảnh thật, giá thật, danh tính chủ nhà và môi giới được xác minh.",
@@ -404,7 +408,7 @@ window.PRODUCT_DETAILS = {
       "d": "A nationwide channel for verified real estate information, connecting sellers and landlords with buyers and tenants.",
       "s": [["3,000+", "New accounts in 30 days"]],
       "r": "",
-      "a": "Sellers, landlords, buyers, tenants and brokers seeking verified listings.",
+      "a": "Buyers and tenants looking for verified property listings.\nOwners, sellers and brokers posting properties for sale or rent.",
       "f": [
         "Automatic listing sync: Sync directly with partner systems without re-entering listings.",
         "Verified information: Real properties, photos and prices with verified owners and brokers.",
@@ -417,6 +421,7 @@ window.PRODUCT_DETAILS = {
   },
   "CS-01": {
     "vi": {
+      "a": "Chủ shop và nhà bán lẻ muốn tự tạo, cập nhật website bán hàng bằng KiotViet.",
       "d": "Page Builder KiotViet: công cụ no-code để chủ shop tự dựng website bán hàng.",
       "s": [
         [
@@ -431,6 +436,7 @@ window.PRODUCT_DETAILS = {
       "r": "Product Design Lead kiêm PO. Dẫn dắt thiết kế Storefront và Page Builder KMS2, đồng sở hữu backlog với Product Executive."
     },
     "en": {
+      "a": "Shop owners and retailers who want to build and update their online store with KiotViet.",
       "d": "KiotViet Page Builder: a no-code tool for shop owners to build their own store website.",
       "s": [
         [
@@ -447,6 +453,7 @@ window.PRODUCT_DETAILS = {
   },
   "CS-03": {
     "vi": {
+      "a": "Độc giả truyện tranh và tiểu thuyết muốn đọc trên điện thoại.",
       "d": "App đọc truyện Weeboo với luồng mua IAP Apple/Google, xu và gói VIP.",
       "s": [
         [
@@ -461,6 +468,7 @@ window.PRODUCT_DETAILS = {
       "r": "Product Designer."
     },
     "en": {
+      "a": "Comic and novel readers looking for a mobile reading app.",
       "d": "Weeboo story-reading app with Apple/Google IAP, coins and VIP plans.",
       "s": [
         [
@@ -542,7 +550,7 @@ window.PRODUCT_DETAILS = {
       "d": "NetFoto là công cụ ứng dụng AI nhận diện khuôn mặt, giúp ban tổ chức phân phối ảnh sự kiện đến đúng người tham dự trên môi trường số. Chỉ với một tấm selfie, người tham dự có thể nhanh chóng tìm thấy toàn bộ khoảnh khắc của mình trong kho ảnh sự kiện, không cần tìm kiếm thủ công.",
       "s": [],
       "r": "",
-      "a": "Mọi loại hình sự kiện: hội nghị, hội thảo, tri ân khách hàng, đào tạo, workshop, sự kiện nội bộ, ngày hội giao lưu và ra mắt sản phẩm.",
+      "a": "Ban tổ chức cần chia sẻ kho ảnh sau sự kiện.\nNhiếp ảnh gia tải và quản lý ảnh theo album.\nNgười tham dự muốn dùng selfie để tìm và tải ảnh của mình.",
       "f": [
         "Tạo album sự kiện nhanh: Điền tên, ngày, địa điểm và ảnh bìa; mỗi sự kiện có một đường dẫn riêng để chia sẻ cho khách.",
         "Tải ảnh lên đám mây & theo dõi xử lý: Ban tổ chức hoặc nhiếp ảnh gia tải ảnh theo lô; hệ thống xử lý và nhận diện khuôn mặt, hiển thị tiến độ (ví dụ 226/226 ảnh, 100%).",
@@ -561,7 +569,7 @@ window.PRODUCT_DETAILS = {
       "d": "An AI face-recognition tool that helps organisers distribute event photos to attendees, who can find their moments with a single selfie.",
       "s": [],
       "r": "",
-      "a": "Conferences, seminars, customer events, training, workshops, internal events and launches.",
+      "a": "Event organisers sharing photos with attendees.\nPhotographers uploading and managing photos by album.\nAttendees using a selfie to find and download their own photos.",
       "f": [
         "Quick event albums: Enter the name, date, venue and a cover image; each event gets its own link to share with guests.",
         "Cloud upload and processing progress: Organisers or photographers upload in batches; the system processes photos and detects faces, with live progress (for example 226/226 photos, 100%).",
@@ -636,7 +644,7 @@ window.PRODUCT_DETAILS = {
       "d": "Quản lý nhân sự Thiên Khôi Group trên một hệ thống.\nHỗ trợ quản lý năng lực của đội ngũ tư vấn và môi giới.",
       "s": [],
       "r": "",
-      "a": "",
+      "a": "Đội ngũ nhân sự Thiên Khôi Group phụ trách đào tạo, điều chuyển và phân quyền.\nTư vấn viên và môi giới trong hệ thống.",
       "f": [
         "Tối ưu năng lực đội ngũ: Hệ thống tinh năng giúp tối ưu hóa năng lực, hỗ trợ các nhà Tư vấn, nhà Môi giới.",
         "Quản lý nhân sự chủ động: Chủ động quản lý đào tạo, cơ cấu, điều chuyển và phân quyền nhân sự.",
@@ -648,7 +656,7 @@ window.PRODUCT_DETAILS = {
       "d": "A streamlined HR system for managing personnel and supporting Thien Khoi Group’s consultants and brokers.",
       "s": [],
       "r": "",
-      "a": "Thien Khoi consultants, brokers and personnel managers.",
+      "a": "Thien Khoi Group HR teams handling training, transfers and permissions.\nConsultants and brokers in the group.",
       "f": [
         "Team capacity: Tools to support consultants and brokers.",
         "Proactive HR management: Manage training, organisation, transfers and permissions.",
@@ -662,7 +670,7 @@ window.PRODUCT_DETAILS = {
       "d": "Trong môi trường làm việc quy mô lớn, tốc độ kết nối và trao đổi thông tin ảnh hưởng trực tiếp đến hiệu quả vận hành. Thiên Khôi ID giúp đội ngũ trao đổi công việc nhanh chóng, thuận tiện và an toàn trên cùng một nền tảng.",
       "s": [],
       "r": "",
-      "a": "",
+      "a": "Các phòng ban, đội kinh doanh, tư vấn viên và môi giới trong hệ thống Thiên Khôi.",
       "f": [
         "Kết nối nhanh chóng, trao đổi thuận tiện: Giao tiếp trực tiếp qua nhắn tin, gọi điện giữa các nhân, nhóm và bộ phận.",
         "Hỗ trợ giao tiếp đa chiều: Trao đổi giữa cá nhân với nhóm và với từng nhu cầu công việc.",
@@ -677,7 +685,7 @@ window.PRODUCT_DETAILS = {
       "d": "A shared platform for fast, convenient and secure communication across large teams.",
       "s": [],
       "r": "",
-      "a": "Teams, departments, property consultants and brokers in the Thien Khoi ecosystem.",
+      "a": "Departments, sales teams, consultants and brokers in the Thien Khoi network.",
       "f": [
         "Fast communication: Message and call individuals, groups and departments.",
         "Multi-directional communication: Support conversations between individuals and groups.",
@@ -732,7 +740,7 @@ window.PRODUCT_DETAILS = {
       "d": "Thiên Khôi Elearning là nền tảng đào tạo trực tuyến kết nối giảng viên với học viên, giúp học tập, ôn luyện thi mọi lúc, mọi nơi.",
       "s": [],
       "r": "",
-      "a": "",
+      "a": "Giảng viên và nhân sự phụ trách đào tạo nghiệp vụ môi giới.\nHọc viên học và ôn thi chứng chỉ hành nghề môi giới bất động sản.",
       "f": [
         "Khóa học & lộ trình: Danh sách khóa học, theo dõi tiến độ, lộ trình học.",
         "Kỳ thi trực tuyến: Gán kỳ thi, chấm điểm, hiển thị kết quả.",
@@ -746,7 +754,7 @@ window.PRODUCT_DETAILS = {
       "d": "An online learning platform connecting instructors and learners for study, revision and examinations at any time and location.",
       "s": [],
       "r": "",
-      "a": "Large cohorts of property brokerage certification candidates and staff.",
+      "a": "Instructors and staff delivering brokerage training.\nLearners preparing for real estate brokerage certification.",
       "f": [
         "Courses and learning paths: Browse courses, track progress and follow learning paths.",
         "Online examinations: Assign exams, grade them and show results.",
@@ -762,7 +770,7 @@ window.PRODUCT_DETAILS = {
       "d": "Bannha888 là nền tảng mua bán bất động sản với tin đăng được kiểm duyệt, kết nối người bán với người mua có nhu cầu thật, minh bạch về giá và pháp lý.",
       "s": [],
       "r": "",
-      "a": "",
+      "a": "Người mua cần tìm bất động sản có giá và thông tin pháp lý rõ ràng.\nChủ nhà, người bán và môi giới đã xác thực.",
       "f": [
         "Kết nối nguồn hàng xác thực: Liên kết với nguồn hàng BĐS từ các doanh nghiệp uy tín.",
         "Kiểm duyệt tin đăng: Tin được kiểm duyệt kỹ lưỡng, minh bạch về giá và pháp lý.",
@@ -776,7 +784,7 @@ window.PRODUCT_DETAILS = {
       "d": "A property marketplace with moderated listings that connects sellers with genuine buyers and provides transparent pricing and legal information.",
       "s": [],
       "r": "",
-      "a": "Buyers, sellers and verified brokers seeking genuine property listings.",
+      "a": "Buyers looking for property with clear pricing and legal information.\nVerified property owners, sellers and brokers.",
       "f": [
         "Verified inventory: Connect to property inventory from trusted businesses.",
         "Listing moderation: Review listings for transparent pricing and legal information.",
@@ -792,7 +800,7 @@ window.PRODUCT_DETAILS = {
       "d": "NetRoom là công cụ trực tuyến giúp đội ngũ môi giới lên ý tưởng không gian ngay lúc tư vấn, giúp buổi tư vấn sinh động và tăng sức thuyết phục với khách hàng.",
       "s": [],
       "r": "",
-      "a": "",
+      "a": "Môi giới cần minh họa phương án nội thất trong buổi tư vấn.\nKhách hàng muốn hình dung cách bố trí căn hộ.",
       "f": [
         "Xóa chi tiết trong không gian: Làm trống căn phòng để khách dễ hình dung.",
         "Thay đổi bố trí nội thất: Dựng phương án bố trí ngay trong buổi tư vấn.",
@@ -805,7 +813,7 @@ window.PRODUCT_DETAILS = {
       "d": "An online tool that helps brokers illustrate interior concepts during consultations so customers can better picture the space.",
       "s": [],
       "r": "",
-      "a": "Property brokers and customers who need help visualising an apartment.",
+      "a": "Brokers showing interior options during consultations.\nCustomers who want to visualise apartment layouts.",
       "f": [
         "Remove room details: Clear a room so customers can imagine the space.",
         "Change furniture layouts: Build a layout during the consultation.",
@@ -813,6 +821,54 @@ window.PRODUCT_DETAILS = {
       ],
       "source": "https://netspace-profile.vercel.app/giai-phap.html",
       "problem": "Customers struggle to visualise the apartment during a consultation."
+    }
+  },
+  "CS-02": {
+    "vi": {
+      "d": "Ứng dụng điện toán biên và chia sẻ tài nguyên tính toán cho AI.",
+      "s": [],
+      "a": "Người quan tâm đến điện toán biên và mô hình chia sẻ tài nguyên tính toán cho AI."
+    },
+    "en": {
+      "d": "An edge computing app for sharing compute resources for AI.",
+      "s": [],
+      "a": "People interested in edge computing and shared computing resources for AI."
+    }
+  },
+  "CS-04": {
+    "vi": {
+      "d": "Ứng dụng nghe truyện audio, radio và podcast.",
+      "s": [],
+      "a": "Người nghe truyện audio, radio và podcast."
+    },
+    "en": {
+      "d": "An app for audio stories, radio and podcasts.",
+      "s": [],
+      "a": "Listeners of audio stories, radio and podcasts."
+    }
+  },
+  "CS-05": {
+    "vi": {
+      "d": "Ứng dụng tin tức cập nhật 24/7 với gợi ý theo sở thích.",
+      "s": [],
+      "a": "Độc giả muốn theo dõi tin tức hằng ngày trên điện thoại theo chủ đề quan tâm."
+    },
+    "en": {
+      "d": "A 24/7 news app with personalised recommendations.",
+      "s": [],
+      "a": "Readers following daily news on their phones based on their interests."
+    }
+  },
+  "CS-06": {
+    "vi": {
+      "d": "Game xây dựng thành phố NFT trong thế giới ảo.",
+      "s": [],
+      "a": "Người chơi yêu thích game xây dựng thành phố và khám phá thế giới ảo."
+    },
+    "en": {
+      "d": "A game about building an NFT city in a virtual world.",
+      "s": [],
+      "a": "Players interested in city-building games and exploring virtual worlds."
     }
   }
 };

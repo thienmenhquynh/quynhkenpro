@@ -469,6 +469,7 @@
           vStoryNav.replaceChildren();
         }
         if (!content) return false;
+        if (detail && window.QKProjectStory) window.QKProjectStory.addAudience(content, detail.a);
         if (vStoryNav) {
           vStoryNav.appendChild($('.nr-story-tabs', content));
           positionStoryTabs();
@@ -562,7 +563,7 @@
             p.appendChild(b); p.appendChild(document.createTextNode(text));
             vProfile.appendChild(p);
           }
-          paragraph(en ? 'Who it is for' : 'Đối tượng', it.a);
+          paragraph(en ? 'Product audience' : 'Đối tượng sản phẩm', it.a);
           paragraph(en ? 'Problem' : 'Bài toán', it.problem);
           function detailTable(label, className) {
             var table = document.createElement('table'), caption = document.createElement('caption'), body = document.createElement('tbody');
