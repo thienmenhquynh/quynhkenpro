@@ -93,7 +93,7 @@ window.PRODUCT_DETAILS = {
         ]
       ],
       "r": "PM: chốt quy tắc xếp hạng, nhóm chỉ số tương tác và phạm vi MVP với Cục. Nhóm dựng prototype trong 3 ngày và ra mắt cổng trong 1 tháng.",
-      "a": "Cơ quan quản lý, nhà sáng tạo nội dung, MCN và người cần tra cứu dữ liệu công khai.",
+      "a": "Cơ quan quản lý: Theo dõi hồ sơ, kênh và dữ liệu tương tác của nhà sáng tạo.\nNhà sáng tạo nội dung (KOL/KOC): Đăng ký hồ sơ và theo dõi thứ hạng.\nMạng lưới đa kênh (MCN): Đăng ký vào danh sách xét duyệt và theo dõi thứ hạng MCN.\nNgười tra cứu: Xem bảng xếp hạng và dữ liệu công khai theo nền tảng.",
       "problem": "Thu thập dữ liệu ổn định từ các kênh trong danh sách đã thống nhất với Cục.\nSo sánh công bằng trong từng nền tảng và giữa các nền tảng.",
       "roadmap": [
         ["MVP", "Chốt bảng xếp hạng KOL đang được chú ý, Top MCN tăng trưởng và luồng đăng ký KOL/MCN."],
@@ -131,7 +131,7 @@ window.PRODUCT_DETAILS = {
         ]
       ],
       "r": "PM: agreed the ranking rules, engagement metrics and MVP scope with the regulator. The team prototyped in three days and launched in one month.",
-      "a": "Regulators, creators, MCNs and people looking up public data.",
+      "a": "Regulators: Monitor creator profiles, channels and engagement data.\nContent creators (KOLs/KOCs): Register profiles and track rankings.\nMulti-channel networks (MCNs): Apply for the allowlist and track network rankings.\nPublic visitors: Browse rankings and public data by platform.",
       "problem": "Keep data collection reliable for channels on the list agreed with the regulator and compare engagement consistently both within and across platforms.",
       "roadmap": [
         ["MVP", "Defined trending KOL rankings, top-growing MCNs and registration for KOLs and MCNs."],

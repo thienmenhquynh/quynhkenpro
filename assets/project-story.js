@@ -45,7 +45,8 @@
     section.tabIndex = -1;
     var list = checklist(copy);
     list.className = 'project-audience-grid';
-    var icons = (story.querySelector('.nr-landing')?.dataset.audienceIcons || '').split(' ');
+    var layout = story.querySelector('.nr-landing') || story;
+    var icons = (layout.dataset.audienceIcons || '').split(' ');
     var svgNamespace = 'http://www.w3.org/2000/svg';
     Array.from(list.children).forEach(function (item, index) {
       var icon = document.createElementNS(svgNamespace, 'svg');
@@ -163,6 +164,7 @@
     var cases = detail.cases || [];
 
     var story = element('div', 'nr-landing');
+    if (card.dataset.audienceIcons) story.dataset.audienceIcons = card.dataset.audienceIcons;
     var nav = element('nav', 'nr-story-tabs');
     nav.setAttribute('aria-label', t('Mục lục dự án', 'Project contents'));
     var index = element('ul', 'nr-landing-index');
