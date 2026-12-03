@@ -154,7 +154,7 @@ window.PRODUCT_DETAILS = {
       "d": "CMS hội tụ dành cho tòa soạn báo chí và doanh nghiệp nội dung tại Việt Nam.\nSoạn, duyệt và xuất bản trên web, mobile và mạng xã hội từ một hệ thống.\nTừ cùng một bài nguồn, NetSocial tạo nội dung cho mạng xã hội, còn NetStory chuyển bài thành eMagazine.",
       "s": [],
       "r": "Đảm nhiệm BA, UI/UX và PO khi đội kỹ thuật có 4–5 người.\nViết tài liệu nghiệp vụ, dựng wireframe và thiết kế giao diện để đưa sản phẩm vào tòa soạn.\nChốt MVP và luồng biên tập với các bên liên quan, sau đó thí điểm tại 2 tòa soạn của NetSpace để hoàn thiện sản phẩm.",
-      "a": "Phóng viên, biên tập viên và thư ký tòa soạn.\nĐội ngũ doanh nghiệp sản xuất và phân phối nội dung đa kênh.",
+      "a": "Phóng viên: Soạn bài và gửi biên tập.\nBiên tập viên: Góp ý, chỉnh bài và kiểm tra nội dung bằng AI.\nThư ký tòa soạn: Duyệt bài trước khi xuất bản.\nĐội ngũ nội dung doanh nghiệp: Sản xuất và phân phối nội dung đa kênh.",
       "problem": "Tòa soạn cần số hóa quy trình mà vẫn giữ cách viết, duyệt và xuất bản quen thuộc.\nMỗi bài viết còn phải được chuyển sang nhiều định dạng cho web, mobile và mạng xã hội.",
       "f": [
         "NetAssistant hỗ trợ biên tập viên viết bài và soát chính tả ngay trong trình soạn thảo.",
@@ -172,7 +172,7 @@ window.PRODUCT_DETAILS = {
       "d": "A converged CMS built for newsrooms and content businesses in Vietnam.\nWrite, review and publish across web, mobile and social channels from one system.\nFrom the same source story, NetSocial creates social content and NetStory turns the article into an eMagazine.",
       "s": [],
       "r": "Worked as business analyst, UI/UX designer and product owner on an engineering team of four to five people.\nWrote requirements, built wireframes and designed the interface before rolling it out to newsrooms.\nAgreed the MVP and editorial workflow with stakeholders, then piloted it in two NetSpace newsrooms to refine the product.",
-      "a": "Reporters, editors and managing editors.\nBusiness teams that produce and distribute content across channels.",
+      "a": "Reporters: Draft stories and submit them for review.\nEditors: Review copy and use AI to check articles.\nManaging editors: Approve articles before publication.\nBusiness content teams: Produce and distribute content across channels.",
       "problem": "Newsrooms needed to digitise their work while keeping familiar writing, approval and publishing workflows.\nEach article also needed to be adapted for web, mobile and social media.",
       "f": [
         "NetAssistant helps editors draft articles and check spelling in the editor.",
@@ -192,7 +192,7 @@ window.PRODUCT_DETAILS = {
       "d": "NetStory là công cụ chuyển đổi một bài báo thành E-magazine, long-form chuyên nghiệp. Toàn bộ khâu dàn trang và thiết kế ấn phẩm được AI hỗ trợ xử lý.",
       "s": [],
       "r": "PM: định hình luồng tạo e-magazine bằng AI, thiết kế bằng Vibe Design.",
-      "a": "Mọi tòa soạn và doanh nghiệp nội dung có nhu cầu về ấn phẩm số nhanh chóng, đảm bảo thẩm mỹ.",
+      "a": "Tòa soạn: Chuyển bài báo thành eMagazine và bài long-form.\nĐội ngũ nội dung doanh nghiệp: Dành ít thời gian hơn cho việc dàn trang ấn phẩm số.",
       "f": [
         "Tạo E-magazine bằng AI: Chuyển nội dung có sẵn thành E-magazine.",
         "AI thiết kế: AI dàn trang và thiết kế ấn phẩm.",
@@ -217,7 +217,7 @@ window.PRODUCT_DETAILS = {
       "d": "Turns an article into a professional e-magazine or long-form story, with AI-assisted layout and publication design.",
       "s": [],
       "r": "PM: shaped the AI e-magazine flow, designed with Vibe Design.",
-      "a": "Newsrooms and content businesses needing attractive digital publications quickly.",
+      "a": "Newsrooms: Turn articles into eMagazines and long-form stories.\nBusiness content teams: Spend less time laying out digital publications.",
       "f": [
         "AI e-magazines: Turn existing content into an e-magazine.",
         "AI design: AI assists with layout and publication design.",
@@ -244,7 +244,7 @@ window.PRODUCT_DETAILS = {
       "d": "Tự động hóa quy trình truyền thông sự kiện cho doanh nghiệp.\nQuản lý và đồng hành cùng người tham dự trước, trong và sau sự kiện.",
       "s": [],
       "r": "PM: định hình luồng cho ban tổ chức và ưu tiên NetEvent cùng NetFoto trong năm 2026 để đội Media và Truyền thông có giải pháp chào bán.",
-      "a": "Ban tổ chức hội nghị, hội thảo, chương trình đào tạo và sự kiện doanh nghiệp.\nCác đội phụ trách truyền thông, bán vé và chăm sóc khách tham dự.",
+      "a": "Ban tổ chức: Quản lý hội nghị, hội thảo và sự kiện doanh nghiệp.\nĐội vận hành sự kiện: Truyền thông, bán vé và chăm sóc khách tham dự.",
       "f": [
         "Quản lý & phân tích tập trung: Chiến dịch, kho vé đa hạng (thường, VIP…), đơn hàng, thanh toán trên một dashboard; dữ liệu hành vi khách tiếp cận tới các sự kiện tiếp theo.",
         "Landing page & bán vé không cần lập trình: Tạo trang từ template hoặc kéo thả, đăng ký và bán vé ngay trên trang; tin khách tự động lưu vào hệ thống.",
@@ -258,7 +258,7 @@ window.PRODUCT_DETAILS = {
       "d": "Tools for automating event communications and attendee management across the entire event lifecycle.",
       "s": [],
       "r": "PM: shaped the organiser flow and prioritised NetEvent alongside NetFoto in 2026 so the media and communications teams could offer event solutions to clients.",
-      "a": "Organisers of conferences, seminars, training programmes and corporate events.\nTeams managing event communications, ticket sales and attendee care.",
+      "a": "Event organisers: Manage conferences, workshops and corporate events.\nEvent operations teams: Handle communications, ticketing and attendee care.",
       "f": [
         "Central management and analytics: Manage campaigns, ticket tiers, orders and payments on one dashboard.",
         "No-code landing pages and ticketing: Build registration and sales pages from templates or drag-and-drop modules.",
@@ -271,13 +271,13 @@ window.PRODUCT_DETAILS = {
   },
   "NS-03": {
     "vi": {
-      "a": "Độc giả Góc Nhìn Mới quan tâm đến nội dung chuyên sâu, eMagazine, video và audio.",
+      "a": "Độc giả Góc Nhìn Mới: Đọc bài chuyên sâu, xem eMagazine, nghe và xem nội dung đa phương tiện.",
       "d": "Mạng xã hội nội dung chiều sâu của Báo Góc Nhìn Mới: Spotlight, Nghe & Xem, eMagazine; nội dung được xuất bản từ NetCMS.",
       "s": [],
       "r": ""
     },
     "en": {
-      "a": "Góc Nhìn Mới readers interested in in-depth stories, eMagazines, video and audio.",
+      "a": "Góc Nhìn Mới readers: Explore in-depth stories, eMagazines, audio and video.",
       "d": "An in-depth content social network for Goc Nhin Moi: Spotlight, Listen & Watch and eMagazine, published from NetCMS.",
       "s": [],
       "r": ""
@@ -293,7 +293,7 @@ window.PRODUCT_DETAILS = {
         ["6–12", "Video/podcast mỗi ngày, công suất ước tính với 2 giờ sản xuất/người"]
       ],
       "r": "Phụ trách PM từ POC đến khi sản phẩm chạy thực tế tại NetSpace.\nReview UI/UX trong các vòng thử nghiệm để đội phát triển chủ động dựng và chỉnh nhanh bằng vibe coding.\nPhối hợp tích hợp NetSocial với CMS của các đơn vị sử dụng.",
-      "a": "Biên tập viên tòa soạn và các đội media, marketing, MCN, nội dung mạng xã hội.\nĐội ngũ doanh nghiệp cần sản xuất video, podcast và bài đăng đều đặn.",
+      "a": "Biên tập viên tòa soạn: Chuyển bài báo thành video, podcast hoặc bài đăng mạng xã hội.\nĐội media và MCN: Sản xuất và biên tập nội dung cho nhiều kênh.\nĐội marketing doanh nghiệp: Duy trì lịch đăng nội dung đa định dạng.",
       "problem": "Lượt truy cập dịch chuyển từ báo điện tử sang Facebook, TikTok, YouTube và Instagram.\nBiên tập viên cần chuyển một bài nguồn sang nhiều định dạng để duy trì nhịp đăng trên từng kênh.",
       "f": [
         "Nhập nội dung nguồn: Dán link bài báo, nhập văn bản hoặc chọn bài đã đồng bộ từ CMS tòa soạn.",
@@ -318,7 +318,7 @@ window.PRODUCT_DETAILS = {
         ["6–12", "Videos or podcasts per day, estimated at 2 production hours per editor"]
       ],
       "r": "Led NetSocial as PM from proof of concept to live internal use at NetSpace.\nReviewed UI and UX in each iteration so developers could prototype and refine the product quickly with vibe coding.\nHelped integrate NetSocial with partner CMS platforms.",
-      "a": "Newsroom editors, media and marketing teams, MCNs and social content teams.\nBusiness teams that publish videos, podcasts and posts regularly.",
+      "a": "Newsroom editors: Adapt articles into videos, podcasts or social posts.\nMedia teams and MCNs: Produce and edit content for multiple channels.\nBusiness marketing teams: Keep a regular schedule across content formats.",
       "problem": "Audience traffic shifted from news sites to Facebook, TikTok, YouTube and Instagram.\nEditors needed to turn each source story into multiple formats to keep up with each channel’s publishing schedule.",
       "f": [
         "Bring in source content: Paste an article link or text, or select an article synced from the newsroom CMS.",
@@ -340,7 +340,7 @@ window.PRODUCT_DETAILS = {
       "d": "KOLSafety dùng AI để kiểm duyệt video tiếng Việt trước khi xuất bản theo Bộ Quy tắc ứng xử trên môi trường số (QĐ 423/QĐ-BVHTTDL). Phân hệ Brand Safety giúp nhãn hàng và agency nghiệm thu video KOL/KOC theo tiêu chí từng chiến dịch.",
       "s": [],
       "r": "PM: xây quy trình quét → cảnh báo → xử lý, bộ quy tắc và ngưỡng vi phạm, admin portal.",
-      "a": "KOL, KOC và MCN cần rà soát video trước khi xuất bản.\nAgency và nhãn hàng cần nghiệm thu video theo tiêu chí chiến dịch.",
+      "a": "KOL và KOC: Rà soát video trước khi đăng.\nMCN: Kiểm duyệt video của nhiều nhà sáng tạo.\nAgency và nhãn hàng: Nghiệm thu video theo tiêu chí chiến dịch.",
       "f": [
         "Kiểm duyệt video hàng loạt: Tải nhiều video cùng lúc, AI chấm Điểm An toàn 0–100, chỉ rõ nội dung và mốc thời gian vi phạm.",
         "Rà soát toàn bộ kênh: Quét định kỳ kênh TikTok, YouTube, Facebook; phân loại từng video theo 3 mức An toàn, Vùng xám, Vi phạm.",
@@ -355,7 +355,7 @@ window.PRODUCT_DETAILS = {
       "d": "KOLSafety uses AI to review Vietnamese videos before publishing against the online code of conduct in Decision 423/QD-BVHTTDL. Its Brand Safety module helps brands and agencies review KOL/KOC videos against campaign criteria.",
       "s": [],
       "r": "PM: built the scan → alert → action flow, rule sets and thresholds, and the admin portal.",
-      "a": "Creators and MCNs reviewing videos before publication.\nAgencies and brands checking videos against campaign requirements.",
+      "a": "Creators: Review videos before publishing.\nMCNs: Review videos across their creator network.\nAgencies and brands: Check videos against campaign requirements.",
       "f": [
         "Batch video moderation: Score videos from 0–100 and identify issues with timestamps.",
         "Whole-channel review: Scan TikTok, YouTube and Facebook channels and classify videos as Safe, Grey area or Violation.",
@@ -369,7 +369,7 @@ window.PRODUCT_DETAILS = {
   },
   "NS-07": {
     "vi": {
-      "a": "Chuyên viên nguồn hàng phụ trách nhận ký gửi và đăng tin.\nChuyên viên dẫn khách phụ trách lịch xem nhà.\nQuản trị viên duyệt tin và theo dõi giao dịch.",
+      "a": "Chuyên viên nguồn hàng: Nhận ký gửi và đăng tin bất động sản.\nChuyên viên dẫn khách: Xếp lịch xem nhà.\nQuản trị viên: Duyệt tin và theo dõi giao dịch.",
       "d": "Sàn giao dịch bất động sản trực tuyến.\nChuyên viên nguồn hàng nhận ký gửi, khảo sát và đăng tin.\nChuyên viên dẫn khách xếp lịch xem nhà, báo cáo và lập phiếu YCCCDV.\nAdmin duyệt tin, theo dõi giao dịch, dòng tiền và chi trả hoa hồng.",
       "s": [],
       "r": "PM: định hình luồng giao dịch và phân quyền. Giữ sàn ở phạm vi beta với Thiên Khôi, tạm hoãn tính năng mới. Đội BA Thiên Khôi phụ trách vận hành, đội kỹ thuật bảo trì.",
@@ -379,7 +379,7 @@ window.PRODUCT_DETAILS = {
       ]
     },
     "en": {
-      "a": "Listing agents handling consignments and property listings.\nShowing agents organising property viewings.\nAdministrators approving listings and tracking transactions.",
+      "a": "Listing agents: Take consignments and publish property listings.\nShowing agents: Schedule property viewings.\nAdministrators: Approve listings and track transactions.",
       "d": "An online real estate marketplace.\nListing agents take consignments, survey properties and publish listings.\nShowing agents schedule viewings and file reports and service requests.\nThe central admin approves listings and tracks deals, cash flow and commission payouts.",
       "s": [],
       "r": "PM: shaped the transaction flow and permissions. Kept the marketplace at beta scope with Thiên Khôi and deferred new features. Thiên Khôi’s business analysis team owns operations, and engineering handles maintenance.",
@@ -394,7 +394,7 @@ window.PRODUCT_DETAILS = {
       "d": "Nhadat247 là kênh tìm kiếm và cung cấp thông tin bất động sản xác thực trên toàn quốc, kết nối người bán, cho thuê nhà với người mua, thuê nhà.",
       "s": [["3.000+", "Tài khoản mới trong 30 ngày"]],
       "r": "",
-      "a": "Người mua, người thuê tìm tin bất động sản đã xác thực.\nChủ nhà, người bán và môi giới cần đăng tin bán hoặc cho thuê.",
+      "a": "Người mua và người thuê: Tìm tin bất động sản đã xác thực.\nChủ nhà: Đăng tin bán hoặc cho thuê.\nMôi giới: Đăng và quản lý tin bất động sản.",
       "f": [
         "Đồng bộ nguồn hàng tự động: Kết nối công nghệ với đối tác, tin đăng được đồng bộ trực tiếp, không nhập lại thủ công.",
         "Thông tin xác thực: Nhà thật, ảnh thật, giá thật, danh tính chủ nhà và môi giới được xác minh.",
@@ -408,7 +408,7 @@ window.PRODUCT_DETAILS = {
       "d": "A nationwide channel for verified real estate information, connecting sellers and landlords with buyers and tenants.",
       "s": [["3,000+", "New accounts in 30 days"]],
       "r": "",
-      "a": "Buyers and tenants looking for verified property listings.\nOwners, sellers and brokers posting properties for sale or rent.",
+      "a": "Buyers and tenants: Find verified property listings.\nOwners: List properties for sale or rent.\nBrokers: Publish and manage property listings.",
       "f": [
         "Automatic listing sync: Sync directly with partner systems without re-entering listings.",
         "Verified information: Real properties, photos and prices with verified owners and brokers.",
@@ -421,7 +421,7 @@ window.PRODUCT_DETAILS = {
   },
   "CS-01": {
     "vi": {
-      "a": "Chủ shop và nhà bán lẻ muốn tự tạo, cập nhật website bán hàng bằng KiotViet.",
+      "a": "Chủ shop và nhà bán lẻ: Tự tạo và cập nhật website bán hàng bằng KiotViet.",
       "d": "Page Builder KiotViet: công cụ no-code để chủ shop tự dựng website bán hàng.",
       "s": [
         [
@@ -436,7 +436,7 @@ window.PRODUCT_DETAILS = {
       "r": "Product Design Lead kiêm PO. Dẫn dắt thiết kế Storefront và Page Builder KMS2, đồng sở hữu backlog với Product Executive."
     },
     "en": {
-      "a": "Shop owners and retailers who want to build and update their online store with KiotViet.",
+      "a": "Shop owners and retailers: Build and update an online store with KiotViet.",
       "d": "KiotViet Page Builder: a no-code tool for shop owners to build their own store website.",
       "s": [
         [
@@ -453,7 +453,7 @@ window.PRODUCT_DETAILS = {
   },
   "CS-03": {
     "vi": {
-      "a": "Độc giả truyện tranh và tiểu thuyết muốn đọc trên điện thoại.",
+      "a": "Độc giả truyện tranh và tiểu thuyết: Đọc truyện trên điện thoại.",
       "d": "App đọc truyện Weeboo với luồng mua IAP Apple/Google, xu và gói VIP.",
       "s": [
         [
@@ -468,7 +468,7 @@ window.PRODUCT_DETAILS = {
       "r": "Product Designer."
     },
     "en": {
-      "a": "Comic and novel readers looking for a mobile reading app.",
+      "a": "Comic and novel readers: Read stories on mobile.",
       "d": "Weeboo story-reading app with Apple/Google IAP, coins and VIP plans.",
       "s": [
         [
@@ -603,7 +603,7 @@ window.PRODUCT_DETAILS = {
         ]
       ],
       "r": "Làm PM, cùng 2 PO lập kế hoạch theo tuần và theo sprint.\nHỗ trợ các PO tìm phương án và phối hợp giữa các nhóm để gỡ vướng.\nGiữ tiến độ đã cam kết với ban lãnh đạo.",
-      "a": "Môi giới và các đơn vị kinh doanh của Thiên Khôi Group.\n21 trụ sở và chi nhánh trên toàn quốc.\n448 đại lý kinh doanh đất nền.",
+      "a": "Môi giới Thiên Khôi: Tra cứu và khai thác nguồn hàng bất động sản.\nTrụ sở và chi nhánh: Điều phối nguồn hàng trong hệ thống 21 trụ sở và chi nhánh toàn quốc.\nĐại lý kinh doanh: Tra cứu nguồn hàng đất nền trong mạng lưới 448 đại lý.",
       "problem": "Backlog có lúc vượt 400 hạng mục từ các bên liên quan và môi giới.\nPM và PO liên tục phân loại, đánh giá và thống nhất thứ tự triển khai.\nMục tiêu là phân bổ nguồn lực hợp lý và giảm nguy cơ phát sinh lỗi, yêu cầu thay đổi.",
       "f": [
         "Nhập và duyệt nguồn hàng: Luồng phức tạp nhất, áp dụng cho đất nền, dự án thứ cấp và BĐS cho thuê.\n36 trường dữ liệu qua khoảng 8 bước.\nKiểm tra hồ sơ và đánh dấu “Chuẩn” hoặc “Chưa chuẩn”.\nChỉ hồ sơ đã duyệt mới lên danh sách nguồn hàng.\nLiên tục so sánh và tinh chỉnh các phương án UI/UX.",
@@ -629,7 +629,7 @@ window.PRODUCT_DETAILS = {
         ]
       ],
       "r": "As PM, planned weekly delivery and sprints with two POs.\nHelped the POs evaluate options and coordinated across teams to resolve blockers.\nKept delivery on track against commitments to leadership.",
-      "a": "Brokers and business units in Thien Khoi Group’s network.\n21 offices and branches nationwide.\n448 agencies selling land plots.",
+      "a": "Thien Khoi brokers: Find and work with property listings.\nOffices and branches: Coordinate listings across 21 locations nationwide.\nSales agencies: Find land listings across a network of 448 agencies.",
       "problem": "The backlog sometimes exceeded 400 requests from stakeholders and brokers.\nThe PM and POs continually triaged requests, assessed trade-offs and agreed on delivery priorities.\nThe aim was to allocate resources effectively and limit defects and late change requests.",
       "f": [
         "Property intake and approval: The most complex workflow covers land plots, secondary-market properties and rentals.\n36 fields across about eight steps.\nCheck whether each submission meets data standards.\nOnly approved submissions appear in the inventory.\nCompare and refine multiple UI/UX options for the workflow.",
@@ -644,7 +644,7 @@ window.PRODUCT_DETAILS = {
       "d": "Quản lý nhân sự Thiên Khôi Group trên một hệ thống.\nHỗ trợ quản lý năng lực của đội ngũ tư vấn và môi giới.",
       "s": [],
       "r": "",
-      "a": "Đội ngũ nhân sự Thiên Khôi Group phụ trách đào tạo, điều chuyển và phân quyền.\nTư vấn viên và môi giới trong hệ thống.",
+      "a": "Đội ngũ nhân sự Thiên Khôi: Quản lý đào tạo, điều chuyển và phân quyền.\nTư vấn viên và môi giới: Tham gia đào tạo và phát triển năng lực.",
       "f": [
         "Tối ưu năng lực đội ngũ: Hệ thống tinh năng giúp tối ưu hóa năng lực, hỗ trợ các nhà Tư vấn, nhà Môi giới.",
         "Quản lý nhân sự chủ động: Chủ động quản lý đào tạo, cơ cấu, điều chuyển và phân quyền nhân sự.",
@@ -656,7 +656,7 @@ window.PRODUCT_DETAILS = {
       "d": "A streamlined HR system for managing personnel and supporting Thien Khoi Group’s consultants and brokers.",
       "s": [],
       "r": "",
-      "a": "Thien Khoi Group HR teams handling training, transfers and permissions.\nConsultants and brokers in the group.",
+      "a": "Thien Khoi HR teams: Manage training, transfers and permissions.\nConsultants and brokers: Take part in training and professional development.",
       "f": [
         "Team capacity: Tools to support consultants and brokers.",
         "Proactive HR management: Manage training, organisation, transfers and permissions.",
@@ -670,7 +670,7 @@ window.PRODUCT_DETAILS = {
       "d": "Trong môi trường làm việc quy mô lớn, tốc độ kết nối và trao đổi thông tin ảnh hưởng trực tiếp đến hiệu quả vận hành. Thiên Khôi ID giúp đội ngũ trao đổi công việc nhanh chóng, thuận tiện và an toàn trên cùng một nền tảng.",
       "s": [],
       "r": "",
-      "a": "Các phòng ban, đội kinh doanh, tư vấn viên và môi giới trong hệ thống Thiên Khôi.",
+      "a": "Phòng ban và đội kinh doanh: Nhắn tin, gọi điện và phối hợp nội bộ.\nTư vấn viên và môi giới: Trao đổi về nguồn hàng, khách hàng và nghiệp vụ.",
       "f": [
         "Kết nối nhanh chóng, trao đổi thuận tiện: Giao tiếp trực tiếp qua nhắn tin, gọi điện giữa các nhân, nhóm và bộ phận.",
         "Hỗ trợ giao tiếp đa chiều: Trao đổi giữa cá nhân với nhóm và với từng nhu cầu công việc.",
@@ -685,7 +685,7 @@ window.PRODUCT_DETAILS = {
       "d": "A shared platform for fast, convenient and secure communication across large teams.",
       "s": [],
       "r": "",
-      "a": "Departments, sales teams, consultants and brokers in the Thien Khoi network.",
+      "a": "Departments and sales teams: Message, call and coordinate internally.\nConsultants and brokers: Discuss listings, customers and procedures.",
       "f": [
         "Fast communication: Message and call individuals, groups and departments.",
         "Multi-directional communication: Support conversations between individuals and groups.",
@@ -706,7 +706,7 @@ window.PRODUCT_DETAILS = {
         ["4", "Đối tác tiêu biểu đã tích hợp"]
       ],
       "r": "Phụ trách PM, quản lý tiến độ của đội phát triển.\nĐiều phối giai đoạn tích hợp và phối hợp với các bên đối tác.",
-      "a": "Nhân sự NetSpace.\nTư vấn viên và môi giới của Thiên Khôi Group.\nNgười dùng các giải pháp triển khai cho đối tác.",
+      "a": "Nhân sự NetSpace: Tra cứu tài liệu, quy định và quy trình trên Lark.\nTư vấn viên và môi giới Thiên Khôi: Tìm nguồn hàng, thông tin và pháp lý bất động sản.\nNgười dùng giải pháp đối tác: Hỏi đáp ngay trên sản phẩm đã tích hợp trợ lý AI.",
       "f": [
         "Lark nội bộ NetSpace: Tra quy định, quy trình, tài liệu và nội dung về văn hóa công ty ngay trên Lark.\nHỏi đáp nghiệp vụ và hỗ trợ soạn nội dung trong công việc hằng ngày.",
         "App Thiên Khôi Proptech: Hỗ trợ môi giới tìm thông tin, nguồn hàng và nguồn lực.\nTra cứu thông tin pháp lý bất động sản ngay trong app.",
@@ -724,7 +724,7 @@ window.PRODUCT_DETAILS = {
         ["4", "Named partners with integrations"]
       ],
       "r": "As PM, I managed the development team’s delivery timeline.\nI coordinated the integration phase with partner teams.",
-      "a": "NetSpace staff.\nThien Khoi Group consultants and brokers.\nUsers of partner solutions.",
+      "a": "NetSpace staff: Look up documents, policies and procedures in Lark.\nThien Khoi consultants and brokers: Find listings, property information and legal guidance.\nPartner users: Ask questions inside the product with the integrated AI assistant.",
       "f": [
         "NetSpace’s internal Lark workspace: Find policies, procedures, company culture resources and internal documents in Lark.\nGet answers to work questions and help drafting content.",
         "Thien Khoi Proptech app: Help brokers find information, property listings and resources.\nLook up real estate legal information directly in the app.",
@@ -740,7 +740,7 @@ window.PRODUCT_DETAILS = {
       "d": "Thiên Khôi Elearning là nền tảng đào tạo trực tuyến kết nối giảng viên với học viên, giúp học tập, ôn luyện thi mọi lúc, mọi nơi.",
       "s": [],
       "r": "",
-      "a": "Giảng viên và nhân sự phụ trách đào tạo nghiệp vụ môi giới.\nHọc viên học và ôn thi chứng chỉ hành nghề môi giới bất động sản.",
+      "a": "Giảng viên và đội đào tạo: Giao khóa học, tổ chức thi và theo dõi kết quả.\nHọc viên môi giới: Học nghiệp vụ và ôn thi chứng chỉ hành nghề.",
       "f": [
         "Khóa học & lộ trình: Danh sách khóa học, theo dõi tiến độ, lộ trình học.",
         "Kỳ thi trực tuyến: Gán kỳ thi, chấm điểm, hiển thị kết quả.",
@@ -754,7 +754,7 @@ window.PRODUCT_DETAILS = {
       "d": "An online learning platform connecting instructors and learners for study, revision and examinations at any time and location.",
       "s": [],
       "r": "",
-      "a": "Instructors and staff delivering brokerage training.\nLearners preparing for real estate brokerage certification.",
+      "a": "Instructors and training teams: Assign courses, run exams and track results.\nBrokerage learners: Study property brokerage and prepare for certification.",
       "f": [
         "Courses and learning paths: Browse courses, track progress and follow learning paths.",
         "Online examinations: Assign exams, grade them and show results.",
@@ -770,7 +770,7 @@ window.PRODUCT_DETAILS = {
       "d": "Bannha888 là nền tảng mua bán bất động sản với tin đăng được kiểm duyệt, kết nối người bán với người mua có nhu cầu thật, minh bạch về giá và pháp lý.",
       "s": [],
       "r": "",
-      "a": "Người mua cần tìm bất động sản có giá và thông tin pháp lý rõ ràng.\nChủ nhà, người bán và môi giới đã xác thực.",
+      "a": "Người mua: Tìm bất động sản có giá và thông tin pháp lý rõ ràng.\nChủ nhà: Đăng tin bán và kết nối với người mua.\nMôi giới đã xác thực: Quản lý tin đăng và thông tin khách hàng.",
       "f": [
         "Kết nối nguồn hàng xác thực: Liên kết với nguồn hàng BĐS từ các doanh nghiệp uy tín.",
         "Kiểm duyệt tin đăng: Tin được kiểm duyệt kỹ lưỡng, minh bạch về giá và pháp lý.",
@@ -784,7 +784,7 @@ window.PRODUCT_DETAILS = {
       "d": "A property marketplace with moderated listings that connects sellers with genuine buyers and provides transparent pricing and legal information.",
       "s": [],
       "r": "",
-      "a": "Buyers looking for property with clear pricing and legal information.\nVerified property owners, sellers and brokers.",
+      "a": "Buyers: Find properties with clear pricing and legal information.\nOwners: List properties for sale and connect with buyers.\nVerified brokers: Manage listings and customer information.",
       "f": [
         "Verified inventory: Connect to property inventory from trusted businesses.",
         "Listing moderation: Review listings for transparent pricing and legal information.",
@@ -800,7 +800,7 @@ window.PRODUCT_DETAILS = {
       "d": "NetRoom là công cụ trực tuyến giúp đội ngũ môi giới lên ý tưởng không gian ngay lúc tư vấn, giúp buổi tư vấn sinh động và tăng sức thuyết phục với khách hàng.",
       "s": [],
       "r": "",
-      "a": "Môi giới cần minh họa phương án nội thất trong buổi tư vấn.\nKhách hàng muốn hình dung cách bố trí căn hộ.",
+      "a": "Môi giới: Minh họa phương án nội thất trong buổi tư vấn.\nKhách hàng: Hình dung cách bố trí và phong cách của căn hộ.",
       "f": [
         "Xóa chi tiết trong không gian: Làm trống căn phòng để khách dễ hình dung.",
         "Thay đổi bố trí nội thất: Dựng phương án bố trí ngay trong buổi tư vấn.",
@@ -813,7 +813,7 @@ window.PRODUCT_DETAILS = {
       "d": "An online tool that helps brokers illustrate interior concepts during consultations so customers can better picture the space.",
       "s": [],
       "r": "",
-      "a": "Brokers showing interior options during consultations.\nCustomers who want to visualise apartment layouts.",
+      "a": "Brokers: Show interior options during consultations.\nCustomers: Visualise apartment layouts and interior styles.",
       "f": [
         "Remove room details: Clear a room so customers can imagine the space.",
         "Change furniture layouts: Build a layout during the consultation.",
@@ -827,48 +827,48 @@ window.PRODUCT_DETAILS = {
     "vi": {
       "d": "Ứng dụng điện toán biên và chia sẻ tài nguyên tính toán cho AI.",
       "s": [],
-      "a": "Người quan tâm đến điện toán biên và mô hình chia sẻ tài nguyên tính toán cho AI."
+      "a": "Người quan tâm đến điện toán biên: Tìm hiểu mô hình chia sẻ tài nguyên tính toán cho AI."
     },
     "en": {
       "d": "An edge computing app for sharing compute resources for AI.",
       "s": [],
-      "a": "People interested in edge computing and shared computing resources for AI."
+      "a": "Edge computing enthusiasts: Explore a model for sharing compute resources for AI."
     }
   },
   "CS-04": {
     "vi": {
       "d": "Ứng dụng nghe truyện audio, radio và podcast.",
       "s": [],
-      "a": "Người nghe truyện audio, radio và podcast."
+      "a": "Người nghe nội dung audio: Khám phá truyện audio, radio và podcast."
     },
     "en": {
       "d": "An app for audio stories, radio and podcasts.",
       "s": [],
-      "a": "Listeners of audio stories, radio and podcasts."
+      "a": "Audio listeners: Explore audio stories, radio and podcasts."
     }
   },
   "CS-05": {
     "vi": {
       "d": "Ứng dụng tin tức cập nhật 24/7 với gợi ý theo sở thích.",
       "s": [],
-      "a": "Độc giả muốn theo dõi tin tức hằng ngày trên điện thoại theo chủ đề quan tâm."
+      "a": "Độc giả tin tức: Theo dõi tin hằng ngày trên điện thoại theo chủ đề quan tâm."
     },
     "en": {
       "d": "A 24/7 news app with personalised recommendations.",
       "s": [],
-      "a": "Readers following daily news on their phones based on their interests."
+      "a": "News readers: Follow daily stories on mobile by topic."
     }
   },
   "CS-06": {
     "vi": {
       "d": "Game xây dựng thành phố NFT trong thế giới ảo.",
       "s": [],
-      "a": "Người chơi yêu thích game xây dựng thành phố và khám phá thế giới ảo."
+      "a": "Người chơi game xây dựng: Xây thành phố và khám phá thế giới ảo."
     },
     "en": {
       "d": "A game about building an NFT city in a virtual world.",
       "s": [],
-      "a": "Players interested in city-building games and exploring virtual worlds."
+      "a": "City-building players: Build a city and explore a virtual world."
     }
   }
 };
