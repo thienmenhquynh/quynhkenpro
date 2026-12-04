@@ -171,9 +171,17 @@
   pointer-events:none;
 }
 
-.hero .hero-portrait .runner-card {
+/* Single-sided CV cards provide their own height. The homepage rotor sizes both faces. */
+.hero .hero-portrait > .runner-card {
+  position:relative;
+  aspect-ratio:.765;
+}
+.hero-portrait-rotor > .runner-card {
   position:absolute;
   inset:0;
+}
+
+.hero .hero-portrait .runner-card {
   -webkit-backface-visibility:hidden;
   backface-visibility:hidden;
   isolation:isolate;

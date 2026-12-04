@@ -9,8 +9,8 @@
   const satellites = [...ring.children];
   const stars = [...stage.querySelectorAll('.galaxy-star')];
   const rotor = stage.querySelector('.hero-portrait-rotor');
-  const typedName = rotor.querySelector('.hero-portrait-type');
-  const names = [typedName.textContent, 'Quỳnh Ken'];
+  const typedName = rotor?.querySelector('.hero-portrait-type');
+  const names = [typedName?.textContent, 'Quỳnh Ken'];
   const flightDuration = 10000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const staticView = new URLSearchParams(location.search).has('static');
@@ -64,14 +64,16 @@
     if (last) {
       const elapsed = Math.min(now - last, 60);
       phase = (phase + elapsed * turn / 40000) % turn;
-      flightTime += elapsed;
-      if (flightTime >= flightDuration) {
-        flightTime -= flightDuration;
-        nameIndex = (nameIndex + 1) % names.length;
+      if (rotor) {
+        flightTime += elapsed;
+        if (flightTime >= flightDuration) {
+          flightTime -= flightDuration;
+          nameIndex = (nameIndex + 1) % names.length;
+        }
+        if (typedName) paintName();
+        const showBack = flightTime >= 3000 && flightTime < 7400;
+        if (rotor.hasAttribute('data-show-back') !== showBack) rotor.toggleAttribute('data-show-back', showBack);
       }
-      paintName();
-      const showBack = flightTime >= 3000 && flightTime < 7400;
-      if (rotor.hasAttribute('data-show-back') !== showBack) rotor.toggleAttribute('data-show-back', showBack);
     }
     last = now;
     paint();
@@ -87,7 +89,7 @@
     radiusX = ring.clientWidth * .42;
     radiusY = ring.clientHeight * .28;
     paint();
-    if (!canAnimate) typedName.textContent = names[0];
+    if (!canAnimate && typedName) typedName.textContent = names[0];
     if (canAnimate && !paused && !hovered && !focused && visible && !document.hidden) {
       frame = requestAnimationFrame(tick);
     }
