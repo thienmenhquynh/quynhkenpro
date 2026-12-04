@@ -9,6 +9,9 @@
   const satellites = [...ring.children];
   const stars = [...stage.querySelectorAll('.galaxy-star')];
   const rotor = stage.querySelector('.hero-portrait-rotor');
+  const typedName = rotor.querySelector('.hero-portrait-type');
+  const names = [typedName.textContent, 'Quỳnh Ken'];
+  const flightDuration = 10000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const staticView = new URLSearchParams(location.search).has('static');
   stage.toggleAttribute('data-orbit-static', staticView);
@@ -17,7 +20,7 @@
   const cos = Math.cos(slope), sin = Math.sin(slope);
   let phase = -.58, radiusX = 0, radiusY = 0, flightTime = 0;
   let frame = 0, last = 0, visible = true, paused = false;
-  let hovered, focused;
+  let hovered, focused, nameIndex = 0;
 
   function labels() {
     const english = document.documentElement.lang === 'en';
@@ -47,11 +50,26 @@
     });
   }
 
+  function paintName() {
+    const previous = names[nameIndex];
+    const next = names[(nameIndex + 1) % names.length];
+    const elapsed = Math.max(0, flightTime - 980);
+    const remaining = previous.length - Math.floor(elapsed / 42);
+    const nextLength = Math.max(0, Math.floor((elapsed - previous.length * 42 - 95) / 54));
+    const text = remaining > 0 ? previous.slice(0, remaining) : next.slice(0, nextLength);
+    if (typedName.textContent !== text) typedName.textContent = text;
+  }
+
   function tick(now) {
     if (last) {
       const elapsed = Math.min(now - last, 60);
       phase = (phase + elapsed * turn / 40000) % turn;
-      flightTime = (flightTime + elapsed) % 10000;
+      flightTime += elapsed;
+      if (flightTime >= flightDuration) {
+        flightTime -= flightDuration;
+        nameIndex = (nameIndex + 1) % names.length;
+      }
+      paintName();
       const showBack = flightTime >= 3000 && flightTime < 7400;
       if (rotor.hasAttribute('data-show-back') !== showBack) rotor.toggleAttribute('data-show-back', showBack);
     }
@@ -69,6 +87,7 @@
     radiusX = ring.clientWidth * .42;
     radiusY = ring.clientHeight * .28;
     paint();
+    if (!canAnimate) typedName.textContent = names[0];
     if (canAnimate && !paused && !hovered && !focused && visible && !document.hidden) {
       frame = requestAnimationFrame(tick);
     }
