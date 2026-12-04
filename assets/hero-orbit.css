@@ -159,7 +159,7 @@
   flex:none;
   width:min(100%,218px);
   aspect-ratio:1;
-  padding:2px;
+  padding:3px;
   overflow:hidden;
   isolation:isolate;
   border-radius:50%;
