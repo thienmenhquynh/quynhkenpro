@@ -54,8 +54,8 @@
   container-type:inline-size;
   z-index:5;
   top:50%;
-  left:45%;
-  width:min(67%, 310px);
+  left:39%;
+  width:min(62%, 278px);
   margin:0;
   transform:translate(-50%,-50%);
 }
@@ -69,7 +69,17 @@
 .hero .hero-portrait .live,
 .hero .hero-portrait .plate-role { display:none; }
 
+.hero-portrait-rotor {
+  position:relative;
+  aspect-ratio:.765;
+  transform-style:preserve-3d;
+}
+
 .hero .hero-portrait .runner-card {
+  position:absolute;
+  inset:0;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
   isolation:isolate;
   display:flex;
   flex-direction:column;
@@ -87,7 +97,9 @@
 
 .hero .hero-portrait .runner-card img {
   align-self:center;
-  width:min(86%,220px);
+  flex:none;
+  margin-block:auto;
+  width:min(100%,220px);
   height:auto;
   aspect-ratio:1;
   object-position:50% 23%;
@@ -141,10 +153,23 @@
 .hero .hero-portrait .plate-bib small { margin:0; color:inherit; font-size:9px; }
 .hero .hero-portrait .plate .headline {
   margin:0;
-  font:600 clamp(13px,6.5cqi,20px)/1.25 var(--font-heading);
+  font:600 clamp(13px,6cqi,17px)/1.25 var(--font-heading);
   letter-spacing:-.02em;
   text-align:center;
 }
+
+.hero .hero-portrait .hero-portrait-back { transform:rotateY(180deg); }
+.hero-portrait-stats { margin:auto 0; border-block-start:1px solid var(--border); }
+.hero-portrait-stats > div {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  padding-block:clamp(9px,7cqi,20px);
+  border-block-end:1px solid var(--border);
+}
+.hero-portrait-stats dt { color:var(--muted-foreground); font-size:clamp(11px,5cqi,14px); line-height:1.3; }
+.hero-portrait-stats dd { margin:0; color:var(--primary); font:700 clamp(17px,9cqi,26px)/1 var(--font-heading); white-space:nowrap; }
 
 .portrait-spark {
   position:absolute;
@@ -167,7 +192,7 @@
 .portrait-spark-foot { --spark-size:clamp(20px,2.5vw,34px); bottom:-9px; right:-15px; opacity:.88; }
 
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  .hero-universe:not([data-orbit-static]) .hero-portrait .runner-card { animation:hero-card-float 7s ease-in-out infinite; }
+  .hero-universe:not([data-orbit-static]) .hero-portrait-rotor { animation:hero-card-flight 10s ease-in-out infinite; }
   .hero-universe:not([data-orbit-static]) .hero-portrait .runner-card::after {
     animation:portrait-foil-sweep 7s ease-in-out infinite;
   }
@@ -175,12 +200,16 @@
   .hero-universe:not([data-orbit-static]) .portrait-spark-side { animation-delay:-2s; }
   .hero-universe:not([data-orbit-static]) .portrait-spark-foot { animation-delay:-3.4s; }
   .hero-universe:is([data-orbit-paused],[data-orbit-outside]) .hero-portrait .runner-card::after,
-  .hero-universe:is([data-orbit-paused],[data-orbit-outside]) .hero-portrait .runner-card,
+  .hero-universe:is([data-orbit-paused],[data-orbit-outside]) .hero-portrait-rotor,
   .hero-universe:is([data-orbit-paused],[data-orbit-outside]) .portrait-spark { animation-play-state:paused; }
 }
-@keyframes hero-card-float {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-7px); }
+@keyframes hero-card-flight {
+  0%,100% { transform:perspective(900px) translateY(0) rotateY(0) scale(1); }
+  16% { transform:perspective(900px) translateY(-7px) rotateY(0) scale(1.015); }
+  30% { transform:perspective(900px) translateY(-3px) rotateY(0) scale(1); }
+  41%,54% { transform:perspective(900px) translateY(-7px) rotateY(180deg) scale(1.075); }
+  68%,74% { transform:perspective(900px) translateY(6px) rotateY(180deg) scale(.97); }
+  87% { transform:perspective(900px) translateY(3px) rotateY(0) scale(.98); }
 }
 @keyframes portrait-foil-sweep {
   0%,18% { transform:translateX(-110%); }
@@ -394,13 +423,13 @@
 
 @media (max-width:980px) {
   .hero .hero-universe { max-width:650px; justify-self:start; }
-  .hero .hero-portrait { left:48%; width:min(72%, 290px); }
+  .hero .hero-portrait { left:39%; width:min(62%, 270px); }
   .hero .hero-portrait .hero-track { width:122%; }
 }
 
 @media (max-width:600px) {
   .hero .hero-universe { --orbit-center-x:77%; }
-  .hero .hero-portrait { left:45%; }
+  .hero .hero-portrait { left:41%; }
   .hero .galaxy-motion { right:0; }
 }
 

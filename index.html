@@ -111,13 +111,13 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=3">
 <link rel="stylesheet" href="/assets/design-system.css?v=2">
-<link rel="stylesheet" href="/assets/hero.css?v=2">
+<link rel="stylesheet" href="/assets/hero.css?v=3">
 <link rel="stylesheet" href="/assets/particle-field.css?v=2">
 <script src="/assets/particle-field.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/components.css?v=47">
 <link rel="stylesheet" href="/assets/liquid-glass.css?v=3">
 <link rel="stylesheet" href="/assets/galaxy-core.css?v=3">
-<link rel="stylesheet" href="/assets/hero-orbit.css?v=12">
+<link rel="stylesheet" href="/assets/hero-orbit.css?v=13">
 <script src="/assets/galaxy-core.js?v=4" defer></script>
 <script src="/assets/hero-orbit.js?v=7" defer></script>
 <script src="/assets/i18n.js?v=29" defer></script>
@@ -268,7 +268,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hello" data-i18n="hero.hello">// Xin chào, tôi là</p>
-        <h1 id="hero-title" class="hero-name"><span class="l1" data-text="Hoàng">Hoàng</span> <span class="l2" data-text="Xuân Quỳnh">Xuân Quỳnh</span></h1>
+        <h1 id="hero-title" class="hero-name"><span class="l1">Hoàng</span> <span class="l2">Xuân Quỳnh</span></h1>
         <p class="hero-role"><span class="prompt" aria-hidden="true">&gt;</span><span data-i18n="hero.role">Product Manager · Product Owner</span><span class="caret" aria-hidden="true"></span></p>
         <p class="lead-strong" data-i18n="hero.lead1">10+ năm làm sản phẩm số, 4 năm sở hữu sản phẩm. Tại NetSpace, tôi phụ trách <b>25 sản phẩm</b> và dẫn dắt <b>Khối Công nghệ 28–30 người</b>. Tôi chọn phạm vi MVP, phân bổ nguồn lực giữa các sản phẩm và chốt yêu cầu bằng <span class="hl">prototype chạy được</span>.</p>
         <div class="btn-row">
@@ -292,18 +292,28 @@
                 <g class="cps" id="hero-cps"></g>
                 <circle class="trail-head" id="hero-head" r="6" cx="0" cy="0"/>
               </svg>
-            <div class="runner-card">
-              <div class="hero-portrait-label">
-                <span class="hero-portrait-mark" aria-hidden="true">QK</span>
-                <div class="plate-bib"><small>BIB</small>02812</div>
-              </div>
-              <img src="/assets/optimized/avatar.webp" width="528" height="656" alt="Hoàng Xuân Quỳnh cầm micro phát biểu, áo trắng" data-i18n-alt="race.alt" fetchpriority="high" srcset="/assets/optimized/avatar-320.webp 320w, /assets/optimized/avatar.webp 528w" sizes="310px">
-              <div class="live" aria-hidden="true"><span class="dot"></span><span data-i18n="race.passing">Mốc</span><b id="race-live">CP5 · NetSpace</b></div>
-              <div class="plate">
-                <div>
-                  <p class="headline">Hoàng Xuân Quỳnh</p>
-                  <p class="plate-role"><span class="sr-only">Product Manager · Product Owner</span><span class="role-type" id="role-type" aria-hidden="true">Product Manager</span><span class="caret" aria-hidden="true"></span></p>
+            <div class="hero-portrait-rotor">
+              <div class="runner-card hero-portrait-face">
+                <div class="hero-portrait-label">
+                  <span class="hero-portrait-mark" aria-hidden="true">QK</span>
+                  <div class="plate-bib"><small>BIB</small>02812</div>
                 </div>
+                <img src="/assets/optimized/avatar.webp" width="528" height="656" alt="Hoàng Xuân Quỳnh cầm micro phát biểu, áo trắng" data-i18n-alt="race.alt" fetchpriority="high" srcset="/assets/optimized/avatar-320.webp 320w, /assets/optimized/avatar.webp 528w" sizes="310px">
+                <div class="live" aria-hidden="true"><span class="dot"></span><span data-i18n="race.passing">Mốc</span><b id="race-live">CP5 · NetSpace</b></div>
+                <div class="plate">
+                  <div>
+                    <p class="headline">Hoàng Xuân Quỳnh</p>
+                    <p class="plate-role"><span class="sr-only">Product Manager · Product Owner</span><span class="role-type" id="role-type" aria-hidden="true">Product Manager</span><span class="caret" aria-hidden="true"></span></p>
+                  </div>
+                </div>
+              </div>
+              <div class="runner-card hero-portrait-face hero-portrait-back" aria-hidden="true">
+                <div class="hero-portrait-label"><span class="hero-portrait-mark">QK</span><div class="plate-bib"><small>BIB</small>02812</div></div>
+                <dl class="hero-portrait-stats">
+                  <div><dt data-i18n="stat.yearsL">Làm sản phẩm số</dt><dd data-i18n="stat.years">10+ năm</dd></div>
+                  <div><dt data-i18n="stat.prodL">Sản phẩm công nghệ</dt><dd>25+</dd></div>
+                  <div><dt data-i18n="stat.teamL">Nhân sự quản lý</dt><dd>28+</dd></div>
+                </dl>
               </div>
             </div>
             <span class="portrait-spark portrait-spark-top" aria-hidden="true"></span>

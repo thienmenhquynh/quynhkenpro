@@ -19,7 +19,30 @@
   color:var(--muted-foreground); font:500 13px/20px var(--font-body); letter-spacing:.01em;
 }
 .hero .hero-name { font:600 clamp(40px,4.4vw,60px)/1.08 var(--font-heading); letter-spacing:-.045em; }
-[data-theme] .hero .hero-name .l2 { color:var(--foreground); }
+[data-theme] .hero .hero-name .l2 { color:var(--primary); }
+
+@supports (background-clip:text) {
+  @media (forced-colors:none) {
+    [data-theme] .hero .hero-name .l2 {
+      background-image:linear-gradient(105deg, var(--primary) 15%, var(--accent-foreground) 31%, var(--primary) 47%, var(--primary) 70%);
+      background-size:220% 100%;
+      background-position:100% 50%;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    [data-theme="dark"] .hero .hero-name .l2 {
+      background-image:linear-gradient(105deg, var(--brand-cyan) 15%, var(--brand-cyan-50) 29%, var(--brand-lime) 42%, var(--brand-cyan) 57%, var(--brand-cyan) 84%);
+    }
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .hero .hero-name .l2 { animation:hero-title-light 5.8s ease-in-out infinite; }
+  .hero:has(.hero-universe[data-orbit-paused]) .hero-name .l2 { animation-play-state:paused; }
+}
+@keyframes hero-title-light {
+  0%, 22%, 100% { background-position:100% 50%; }
+  72%, 83% { background-position:0% 50%; }
+}
 .hero .hero-role {
   margin:16px 0 0; gap:8px; color:var(--foreground); font:500 16px/24px var(--font-body); white-space:normal;
 }
