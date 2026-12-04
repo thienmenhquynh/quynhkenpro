@@ -7,13 +7,15 @@
   const toggle = stage.querySelector('.galaxy-motion');
   const ring = stage.querySelector('.galaxy-satellites');
   const satellites = [...ring.children];
+  const stars = [...stage.querySelectorAll('.galaxy-star')];
+  const rotor = stage.querySelector('.hero-portrait-rotor');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const staticView = new URLSearchParams(location.search).has('static');
   stage.toggleAttribute('data-orbit-static', staticView);
   const turn = 2 * Math.PI;
   const slope = -16 * Math.PI / 180;
   const cos = Math.cos(slope), sin = Math.sin(slope);
-  let phase = -.58, radiusX = 0, radiusY = 0;
+  let phase = -.58, radiusX = 0, radiusY = 0, flightTime = 0;
   let frame = 0, last = 0, visible = true, paused = false;
   let hovered, focused;
 
@@ -27,19 +29,32 @@
       : toggle.getAttribute('aria-label');
   }
 
+  function paintBody(body, angle, radius, rotation = 0) {
+    const x = radiusX * radius * Math.cos(angle);
+    const y = radiusY * radius * Math.sin(angle);
+    const depth = (Math.sin(angle) + 1) / 2;
+    body.style.opacity = String(.62 + .38 * depth);
+    body.style.transform = `translate3d(calc(-50% + ${x * cos - y * sin}px), calc(-50% + ${x * sin + y * cos}px), 0) rotate(${rotation}deg) scale(${.70 + .30 * depth})`;
+  }
+
   function paint() {
     satellites.forEach((satellite, index) => {
-      const angle = phase + index * turn / satellites.length;
-      const x = radiusX * Math.cos(angle);
-      const y = radiusY * Math.sin(angle);
-      const depth = (Math.sin(angle) + 1) / 2;
-      satellite.style.opacity = String(.62 + .38 * depth);
-      satellite.style.transform = `translate3d(calc(-50% + ${x * cos - y * sin}px), calc(-50% + ${x * sin + y * cos}px), 0) scale(${.70 + .30 * depth})`;
+      paintBody(satellite, phase + index * turn / satellites.length, 1);
+    });
+    stars.forEach((star, index) => {
+      const angle = phase * 2 + (index + .4) * turn / stars.length;
+      paintBody(star, angle, 1.24 - index * .14, 12);
     });
   }
 
   function tick(now) {
-    if (last) phase = (phase + Math.min(now - last, 60) * turn / 40000) % turn;
+    if (last) {
+      const elapsed = Math.min(now - last, 60);
+      phase = (phase + elapsed * turn / 40000) % turn;
+      flightTime = (flightTime + elapsed) % 10000;
+      const showBack = flightTime >= 3000 && flightTime < 7400;
+      if (rotor.hasAttribute('data-show-back') !== showBack) rotor.toggleAttribute('data-show-back', showBack);
+    }
     last = now;
     paint();
     frame = requestAnimationFrame(tick);
