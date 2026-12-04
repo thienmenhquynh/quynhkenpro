@@ -117,7 +117,7 @@
 <link rel="stylesheet" href="/assets/components.css?v=47">
 <link rel="stylesheet" href="/assets/liquid-glass.css?v=3">
 <link rel="stylesheet" href="/assets/galaxy-core.css?v=3">
-<link rel="stylesheet" href="/assets/hero-orbit.css?v=15">
+<link rel="stylesheet" href="/assets/hero-orbit.css?v=16">
 <script src="/assets/galaxy-core.js?v=4" defer></script>
 <script src="/assets/hero-orbit.js?v=8" defer></script>
 <script src="/assets/i18n.js?v=29" defer></script>
@@ -265,6 +265,9 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-meteors" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hello" data-i18n="hero.hello">// Xin chào, tôi là</p>
@@ -298,7 +301,9 @@
                   <span class="hero-portrait-mark" aria-hidden="true">QK</span>
                   <div class="plate-bib"><small>BIB</small>02812</div>
                 </div>
-                <img src="/assets/optimized/avatar.webp" width="528" height="656" alt="Hoàng Xuân Quỳnh cầm micro phát biểu, áo trắng" data-i18n-alt="race.alt" fetchpriority="high" srcset="/assets/optimized/avatar-320.webp 320w, /assets/optimized/avatar.webp 528w" sizes="310px">
+                <div class="hero-portrait-avatar">
+                  <img src="/assets/optimized/avatar.webp" width="528" height="656" alt="Hoàng Xuân Quỳnh cầm micro phát biểu, áo trắng" data-i18n-alt="race.alt" fetchpriority="high" srcset="/assets/optimized/avatar-320.webp 320w, /assets/optimized/avatar.webp 528w" sizes="310px">
+                </div>
                 <div class="live" aria-hidden="true"><span class="dot"></span><span data-i18n="race.passing">Mốc</span><b id="race-live">CP5 · NetSpace</b></div>
                 <div class="plate">
                   <div>
