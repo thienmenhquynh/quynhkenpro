@@ -114,9 +114,9 @@
       var title = tab.querySelector('.fi-title').textContent.trim();
       return {
         title: title,
-        text: tab.querySelector('.fi-desc').textContent.trim(),
+        text: document.getElementById(tab.getAttribute('aria-controls')).textContent.trim(),
         note: 'feature-' + i,
-        image: readImage(document.getElementById(tab.getAttribute('aria-controls')), title)
+        image: readImage(document.getElementById(tab.dataset.previewId), title)
       };
     });
 

@@ -668,7 +668,7 @@
         var tabs = [].slice.call(card.querySelectorAll('.feat-item'));
         var notes = { 'ft-race-6': 'passport', 'ft-race-2': 'after', 'ft-race-3': 'after', 'ft-race-4': 'before', 'ft-race-5': 'during', 'ft-race-1': 'roadmap' };
         tabs.forEach(function (t, k) {
-          var src = document.getElementById(t.getAttribute('aria-controls'));
+          var src = document.getElementById(t.dataset.previewId);
           var fig = document.createElement('figure'); fig.className = 'vw-fig';
           var img = new Image(); img.alt = src.alt; img.decoding = 'async';
           img.tabIndex = 0; img.setAttribute('role', 'button');
@@ -1065,62 +1065,36 @@
   });
 })();
 
-/* Dự án nổi bật: switcher danh sách + ảnh trong khung trình duyệt (tự chuyển, dừng khi rê chuột / focus) */
-[].forEach.call(document.querySelectorAll('.feat'), function (root) {
-  var tabs = [].slice.call(root.querySelectorAll('.feat-item'));
+/* Featured project disclosures and their shared preview. */
+document.querySelectorAll('.pcard .feat').forEach(function (root) {
+  var buttons = Array.from(root.querySelectorAll('.feat-item'));
   var url = root.querySelector('.feat-url');
   var mock = root.querySelector('.br-mock');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var STATIC = /[?&]static\b/.test(location.search);
-  var MS = 7000, idx = 0, timer = null, paused = false;
-  root.style.setProperty('--feat-ms', MS + 'ms');
 
-  function show(i, focus) {
-    if (i === idx && !focus) return;
-    var prev = idx; idx = (i + tabs.length) % tabs.length;
-    tabs.forEach(function (t, k) {
-      var on = k === idx;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      var p = document.getElementById(t.getAttribute('aria-controls'));
-      if (on) { p.hidden = false; void p.offsetWidth; p.classList.add('is-on'); }
-      else if (k === prev) { p.classList.remove('is-on'); setTimeout(function () { if (tabs[idx] !== t) p.hidden = true; }, 520); }
-      else { p.classList.remove('is-on'); p.hidden = true; }
+  buttons.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      var opening = button.getAttribute('aria-expanded') === 'false';
+      buttons.forEach(function (item) {
+        var expanded = opening && item === button;
+        item.setAttribute('aria-expanded', String(expanded));
+        document.getElementById(item.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!expanded));
+      });
+      if (!opening) return;
+      buttons.forEach(function (item) {
+        var preview = document.getElementById(item.dataset.previewId);
+        preview.hidden = item !== button;
+        preview.classList.toggle('is-on', item === button);
+      });
+      url.textContent = button.dataset.url;
+      if (mock) mock.hidden = !button.hasAttribute('data-mock');
     });
-    url.textContent = tabs[idx].getAttribute('data-url');
-    if (mock) mock.hidden = !tabs[idx].hasAttribute('data-mock');
-    if (focus) tabs[idx].focus();
-    restart();
-  }
-  function restart() {
-    clearTimeout(timer);
-    if (!root.classList.contains('is-auto')) return;
-    var bar = tabs[idx].querySelector('.fi-bar');
-    bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-    if (!paused) timer = setTimeout(function () { show(idx + 1); }, MS);
-  }
-  tabs.forEach(function (t, k) {
-    t.addEventListener('click', function () { show(k); });
-    t.addEventListener('keydown', function (e) {
-      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); show(idx + d, true); }
-      else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
-      else if (e.key === 'End') { e.preventDefault(); show(tabs.length - 1, true); }
+    button.addEventListener('keydown', function (event) {
+      var next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: buttons.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      buttons[(next + buttons.length) % buttons.length].focus();
     });
   });
-  function pause(on) { paused = on; root.classList.toggle('is-paused', on); if (on) clearTimeout(timer); else restart(); }
-  root.addEventListener('mouseenter', function () { pause(true); });
-  root.addEventListener('mouseleave', function () { pause(false); });
-  root.addEventListener('focusin', function () { pause(true); });
-  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) pause(false); });
-  if (!reduce.matches && !STATIC && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (en.isIntersecting) { root.classList.add('is-auto'); restart(); }
-        else { root.classList.remove('is-auto'); clearTimeout(timer); }
-      });
-    }, { threshold: 0.35 }).observe(root);
-  }
 });
 
 /* Thẻ dự án nổi bật đổi dark/light theo theme của trang */
