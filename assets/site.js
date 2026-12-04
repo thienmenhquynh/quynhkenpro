@@ -446,8 +446,8 @@
         storyJump = null;
         hoveredStoryTab = null;
         if (storyTabsObserver) storyTabsObserver.disconnect();
-        var template = detail && document.getElementById(key + '-story');
-        var content = template ? editorialStory(template, key, detail) :
+        var template = key && document.getElementById(key + '-story');
+        var content = template ? editorialStory(template, key, detail || {}) :
           projectPage && card && window.QKProjectStory && window.QKProjectStory.build(card, detail, resolveWorkImage);
         vStory.hidden = !content;
         if (vContactShortcut) vContactShortcut.hidden = !content;
