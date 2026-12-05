@@ -316,10 +316,11 @@
     const cursor = !still && pointer;
     const smoothing = 1 - Math.exp(-step * 11);
     const displayScale = width < 680 ? .85 : 1;
+    const fromForm = from % forms.length, toForm = to % forms.length;
 
     for (let i = 0; i < count; i++) {
       const point = particles[i];
-      const a = point.targets[from], b = point.targets[to];
+      const a = point.targets[fromForm], b = point.targets[toForm];
       const travel = ease(clamp(t + morph * (point.shade - .5) * .28));
       const px = lerp(a[0], b[0], travel) + morph * Math.cos(point.phase) * .27;
       const py = lerp(a[1], b[1], travel) + morph * Math.sin(point.phase) * .25;

@@ -89,7 +89,7 @@ function content(locale, profile) {
   const design = profile.type === 'design';
   const pageOne = intro + currentSection + (design ? previous + leadership : portfolio);
   const pageTwo = design
-    ? section(labels.selectedDesign, cards(profile.cases)) + portfolio + section('Cách tôi làm việc', '<p>' + esc(profile.process) + '</p>')
+    ? section(labels.selectedDesign, cards(profile.cases)) + portfolio + section(labels.process, '<p>' + esc(profile.process) + '</p>')
     : (profile.type === 'ai' ? section(labels.method, entries(locale.aiMethod)) : '') +
       leadership + (profile.type === 'product' ? section(labels.domains, cards(locale.domains.map(([title, body]) => ({title, body})))) : '') + previous;
   return [pageOne, pageTwo];
@@ -168,7 +168,7 @@ try {
   const debuggerUrl = 'http://127.0.0.1:' + readFileSync(portFile, 'utf8').split('\n')[0];
   const chosen = process.argv.slice(2);
   const selected = chosen.length ? profiles.filter(profile => chosen.includes(profile.file)) : profiles;
-  if (!selected.length) throw new Error('Specify an existing CV filename or omit arguments to regenerate all four.');
+  if (!selected.length) throw new Error('Specify an existing CV filename or omit arguments to regenerate all CVs.');
   for (const profile of selected) {
     writeFileSync(join(root, 'assets', profile.file), await print(document(profile), debuggerUrl));
     console.log(profile.file);

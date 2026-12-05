@@ -10,7 +10,7 @@ export const vi = {
     languages: 'Ngôn ngữ', extra: 'Hoạt động khác', experience: 'Kinh nghiệm làm việc',
     previous: 'Kinh nghiệm trước đó', portfolio: 'Sản phẩm tiêu biểu tại NetSpace',
     leadership: 'Lãnh đạo & vận hành', method: 'Vibe Design trong thực tế',
-    selectedDesign: 'Case study thiết kế', domains: 'Danh mục 25 sản phẩm · 4 mảng',
+    selectedDesign: 'Case study thiết kế', domains: 'Danh mục 25 sản phẩm · 4 mảng', process: 'Cách tôi làm việc',
   },
   education: [
     ['Arena Multimedia', '2010 – 2012 · Chuyên gia Nghệ thuật Đa phương tiện · Thủ khoa khóa II'],
@@ -116,6 +116,7 @@ export const en = {
     languages: 'Languages', extra: 'Additional activities', experience: 'Work experience',
     previous: 'Previous experience', portfolio: 'Selected NetSpace products',
     leadership: 'Leadership & operations', method: 'Vibe Design in practice',
+    selectedDesign: 'Design case studies', domains: '25 products across four areas', process: 'How I work',
   },
   education: [
     ['Arena Multimedia', '2010 – 2012 · Multimedia Arts Specialist · Valedictorian, Class II'],
@@ -136,6 +137,12 @@ export const en = {
     'Reduce CMS maintenance capacity, keep the property marketplace at beta scope, and prioritise MCN, social and marketing tools, NetFoto, NetEvent and the NetRace pilot.',
     'Coach 4 POs in Agile/Scrum. Set quarterly OKRs and feature success metrics, track them after release and run A/B tests.',
     'Lead UAT and sign off releases. Train the team to use AI and use working prototypes to agree requirements with developers before each sprint.',
+  ],
+  domains: [
+    ['Media', '8 products · NetCMS, NetStory, NetEvent, NetRace, MXH Góc Nhìn Mới'],
+    ['AI & shared infrastructure', '5 products · NetAgent, NetSocial, Crawler Big Data, Matrix'],
+    ['KOL / MCN', '5 products · Kol.gov.vn, Kolhub.vn, KOLSafety'],
+    ['Real estate', '7 products · Thiên Việt, Nhadat247, NetRoom'],
   ],
   history: [
     {
@@ -248,6 +255,50 @@ export const profiles = [
       'Đào tạo đội ngũ áp dụng AI vào quy trình thiết kế và kiểm chứng prototype.',
     ],
     process: 'Phỏng vấn người dùng và phân tích dữ liệu → định phạm vi MVP và chỉ số → thiết kế theo Design System → kiểm thử prototype cùng người dùng và Dev → handoff, QA và đo sau phát hành.',
+  },
+  {
+    lang: 'en', role: 'Product Manager · Product Owner', type: 'product',
+    file: 'Hoang-Xuan-Quynh-CV-EN.pdf', path: '/en',
+    summary: 'I have spent over 10 years building digital products, including four years owning products across B2B SaaS, marketplaces, media, KOL/MCN and real estate. At NetSpace, I manage 25 products and lead a 28–30 person technology division. I focus on product discovery, data-informed prioritisation, monetisation, Trust & Safety and AI-assisted prototyping.',
+    stats: [['10+', 'Years in digital products'], ['4', 'Years of product ownership'], ['25', 'Products at NetSpace'], ['28–30', 'People led']],
+    current: 'Own the strategy and roadmap for 25 products across four areas. Lead a 28–30 person division across product ownership, UI/UX, frontend, backend and testing. Track outcomes after launch.',
+    skills: [
+      ['Product Strategy', 'Discovery · Roadmaps · Prioritisation · MVP · Go-to-market · User research'],
+      ['Delivery', 'Backlogs · Epics · User stories · Acceptance criteria · PRDs/BRDs · Agile/Scrum · UAT'],
+      ['Data & Growth', 'OKRs · A/B tests · Success metrics · Monetisation · B2B SaaS'],
+      ['Trust & Safety', 'KOL/MCN · Content moderation · Marketplaces'],
+      ['AI & Prototyping', 'AI-assisted prototyping · LLMs and AI agents · Team training'],
+    ],
+    tools: 'Jira · Confluence · Notion · Lark · Figma · FigJam / Miro',
+  },
+  {
+    lang: 'en', role: 'Senior / Lead Product Designer', type: 'design',
+    file: 'Hoang-Xuan-Quynh-CV-Designer-EN.pdf', path: '/en/designer',
+    summary: 'I have spent over 10 years designing digital products across fintech, games, SaaS, media and real estate. I led the design team at KiotViet. At NetSpace, I lead UX direction for 25 products, standardise interfaces with a design system and use AI to build working prototypes before handoff.',
+    stats: [['10+', 'Years in product design'], ['200K+', 'Weeboo users'], ['10K+', 'Merchants activated a website'], ['25', 'Products with UX direction']],
+    current: 'Lead UX/UI direction for 25 products and standardise web and app interfaces with a design system. Review designs with four POs, developers and QA. Train teams to use AI and agree requirements with working prototypes.',
+    skills: [
+      ['UX & Research', 'User research · Personas · User flows · Information architecture · Wireframing · Usability testing'],
+      ['UI & Visual Design', 'Visual design · Typography · Colour · Iconography · Motion'],
+      ['Design Systems', 'Design tokens · Component libraries · Guidelines · Light and dark modes · Responsive design'],
+      ['Prototyping & Handoff', 'Interactive prototypes · Design QA · Developer handoff · Vibe Design · Vibe Coding'],
+      ['Product Thinking', 'Discovery · Prioritisation · MVPs · KPIs · A/B testing'],
+    ],
+    tools: 'Figma · FigJam / Miro · Jira · Confluence · Notion · Lark',
+    cases: [
+      { title: 'KiotViet Web', body: 'Storefronts and a drag-and-drop page builder for merchants.', result: '10,000+ merchants activated a website.' },
+      { title: 'Weeboo', body: 'Comics, novels and an in-app purchase experience.', result: '200,000+ users.' },
+      { title: 'Salala', body: 'An AI edge computing and sharing economy app.' },
+      { title: 'TuneFM', body: 'An app for audio stories, radio and podcasts.' },
+      { title: 'Đọc Báo 24h', body: 'Round-the-clock news with personalised recommendations.' },
+      { title: 'MetaZone', body: 'A game for building an NFT city in the metaverse.' },
+    ],
+    leadership: [
+      'Lead design teams, review design quality and mentor team members.',
+      'Partner with PMs, POs, developers and QA from discovery to release. Present and defend design decisions with stakeholders.',
+      'Train teams to use AI in their design workflow and validate working prototypes.',
+    ],
+    process: 'Interview users and analyse data, set MVP scope and success metrics, design with the design system, test prototypes with users and developers, then hand off, run QA and measure post-launch outcomes.',
   },
   {
     lang: 'vi', role: 'AI Product Builder · Product Manager', type: 'ai',
