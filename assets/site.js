@@ -217,13 +217,16 @@
     var wItems = wList ? [].slice.call(wList.children) : [];
     wItems.forEach(function (li, i) { li.setAttribute('data-idx', i); });
     function titleOf(li) { var t = li.querySelector('.work-title'); return t ? t.textContent.trim() : ''; }
+    function lastProjectRank(card) {
+      if (card.classList.contains('is-locked')) return 2;
+      return Number(card.hasAttribute('data-list-last'));
+    }
     function sortWorks(mode) {
       var arr = wItems.slice();
       if (mode === 'az' || mode === 'za') arr.sort(function (a, b) { var r = titleOf(a).localeCompare(titleOf(b), 'vi', { sensitivity: 'base' }); return mode === 'az' ? r : -r; });
       else if (mode === 'result') arr.sort(function (a, b) { return (b.querySelector('.work-stat') ? 1 : 0) - (a.querySelector('.work-stat') ? 1 : 0) || a.getAttribute('data-idx') - b.getAttribute('data-idx'); });
       else arr.sort(function (a, b) { return a.getAttribute('data-idx') - b.getAttribute('data-idx'); });
-      // sản phẩm chưa có ảnh luôn nằm cuối
-      arr.sort(function (a, b) { return (a.classList.contains('is-locked') ? 1 : 0) - (b.classList.contains('is-locked') ? 1 : 0); });
+      arr.sort(function (a, b) { return lastProjectRank(a) - lastProjectRank(b); });
       arr.forEach(function (li) { wList.appendChild(li); });
       workLinks = $$('a.work-link');
     }
