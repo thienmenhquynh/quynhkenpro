@@ -1044,7 +1044,7 @@
           .from('.contact-cards a', { autoAlpha: 0, x: 24, stagger: 0.07 }, 0.25);
       }
 
-      gsap.from('.stripe', { scaleX: 0, transformOrigin: 'left center', duration: 0.8, ease: 'power2.inOut', scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true } });
+      gsap.from('.stripe', { scaleX: 0, transformOrigin: 'center', duration: 0.8, ease: 'power2.inOut', scrollTrigger: { trigger: 'footer', start: 'top 95%', once: true } });
     });
   }
 })();
