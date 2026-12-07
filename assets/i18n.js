@@ -702,7 +702,7 @@ window.I18N = (function () {
     'nsd.tvp': 'Real estate marketplace kept at beta scope with Thiên Khôi. Its business analysis team owns operations, and engineering handles maintenance.', 'nsd.tvla': 'App for listing agents taking consignments', 'nsd.tvsa': 'App for showing agents touring buyers',
     'nsd.tvop': 'Central operations admin for the Thien Viet system',
     'nsd.kolhub': 'Connects brands, agencies and creators',
-    'nsd.antory': 'Content social network for communities', 'ns.paused': 'Paused',
+    'nsd.antory': 'A social network for sharing local updates on traffic, weather, services and events.', 'ns.paused': 'Paused',
     'nsd.tv': 'Online real estate marketplace: 4 products sharing one transaction flow', 'nsd.nd': 'Released for Thien Khoi brokers',
     'ns.s1': ' users', 'ns.s2': ' new accounts / 30 days'
   };
@@ -745,7 +745,7 @@ window.I18N = (function () {
   "profile.intro": "15 NetSpace solutions across four domains. Other projects and design case studies remain available under All projects.",
   "profile.solutions": "solutions",
   "profile.ecosystem": "Ecosystem overview",
-  "meta.projDesc": "25 projects and case studies by Quynh Ken, including 15 NetSpace solutions across press & media, events, MCN/KOL and real estate.",
+  "meta.projDesc": "26 projects and case studies by Quynh Ken, including 15 NetSpace solutions across press & media, events, MCN/KOL and real estate.",
   "md.domain": "Press & media · Events · MCN/KOL · Real estate"
 });
 

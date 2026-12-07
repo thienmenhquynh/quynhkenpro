@@ -741,12 +741,13 @@
         // data-rows="3-5,6-8": gom các ảnh (đánh số từ 1) thành một hàng nhiều cột
         var rows = (a.getAttribute('data-rows') || '').split(',').filter(Boolean).map(function (r) { var b = r.split('-'); return [Number(b[0]), Number(b[1] || b[0])]; });
         var ratios = (a.getAttribute('data-image-ratios') || '').split('|');
+        var labels = ((I18N.lang === 'en' && a.dataset.imageLabelsEn) || a.dataset.imageLabels || '').split('|');
         var rowEl = null, rowEnd = 0;
         (a.getAttribute('data-images') || '').split(',').filter(Boolean).forEach(function (f, i) {
           var n = i + 1;
           var img = new Image();
           img.tabIndex = 0; img.setAttribute('role', 'button');
-          img.alt = title + ' — ' + (I18N.lang === 'en' ? 'Image ' : 'Ảnh ') + n;
+          img.alt = title + ' — ' + (labels[i] || (I18N.lang === 'en' ? 'Image ' : 'Ảnh ') + n);
           img.decoding = 'async';
           if (hasStory || i > 1) img.loading = 'lazy';
           if (hasStory) {

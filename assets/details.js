@@ -1,6 +1,28 @@
 /* Product descriptions and source-reported case studies from docs/netspace-products.md.
    Existing personal role descriptions are retained; profile metrics are attributed to NetSpace. */
 window.PRODUCT_DETAILS = {
+  "NS-20": {
+    "vi": {
+      "d": "Antory là mạng xã hội để người dân chia sẻ những gì đang diễn ra quanh mình, từ giao thông, thời tiết đến dịch vụ và sự kiện địa phương. AI kiểm tra bài viết trước khi đăng và cộng đồng cùng giám sát.",
+      "a": "Người dân địa phương: Chia sẻ thông tin hữu ích và theo dõi những cập nhật gần mình.",
+      "f": [
+        "Chia sẻ nhanh: AI giúp viết bài từ thông tin người dùng cung cấp. Bài viết hữu ích được nhận SUGAR.",
+        "Kiểm duyệt cộng đồng: AI kiểm tra bài trước khi đăng. Cộng đồng có thể báo cáo nội dung vi phạm.",
+        "Thông tin gần bạn: Khám phá cập nhật địa phương theo khu vực trên bản đồ.",
+        "Minh bạch nguồn tin: Bài đăng hiển thị người đóng góp và nhãn Được hỗ trợ bởi AI."
+      ]
+    },
+    "en": {
+      "d": "Antory is a community social network where residents share local updates about traffic, weather, services and events. AI checks posts before publication, and the community helps moderate them.",
+      "a": "Local residents: Share useful information and follow updates nearby.",
+      "f": [
+        "Quick sharing: AI drafts posts from details people submit. Helpful posts earn SUGAR.",
+        "Community moderation: AI checks posts before publication. Community members can report violations.",
+        "Nearby updates: Find local information by area on the map.",
+        "Source transparency: Posts show who contributed and carry an AI-assisted label."
+      ]
+    }
+  },
   "pc-race": {
     "vi": {
       "d": "NetRace kết nối ban tổ chức, người chạy và nhiếp ảnh gia qua các bước trước, trong và sau giải. Dữ liệu từ lúc mua vé tiếp tục được dùng để vận hành giải, trả ảnh và xây dựng hồ sơ runner qua nhiều sự kiện.",
