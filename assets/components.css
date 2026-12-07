@@ -994,33 +994,3 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
   .vw-results > section { margin:0; }
   .vw-results.is-sticky { position:sticky; top:var(--story-nav-height); }
 }
-
-.work-media.work-media-library {
-  display:grid;
-  place-content:center;
-  justify-items:center;
-  gap:12px;
-  padding:16px;
-  background:radial-gradient(ellipse at 50% 27%,var(--accent),transparent 75%),var(--card);
-  color:var(--foreground);
-  font:600 clamp(16px,3vw,25px)/1.15 var(--font-heading);
-}
-.work-media-library .ico { width:32px; height:32px; color:var(--primary); }
-
-.project-screen-links {
-  margin:0;
-  padding-inline-start:2rem;
-  list-style:decimal-leading-zero;
-}
-.project-screen-links li::marker { color:var(--muted-foreground); font-variant-numeric:tabular-nums; }
-.project-screen-links a {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  height:100%;
-  padding:12px 16px;
-  color:var(--foreground);
-  font-weight:600;
-}
-.project-screen-links a:is(:hover,:focus-visible) { border-color:var(--primary); color:var(--primary); }
