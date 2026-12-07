@@ -178,15 +178,16 @@ window.PRODUCT_DETAILS = {
         ["<24 giờ", "Mục tiêu triển khai mỗi tòa soạn"],
         ["+50%", "Mục tiêu tăng năng suất biên tập"]
       ],
-      "d": "CMS hội tụ dành cho tòa soạn báo chí và doanh nghiệp nội dung tại Việt Nam.\nSoạn, duyệt và xuất bản trên web, mobile và mạng xã hội từ một hệ thống.\nTừ cùng một bài nguồn, NetSocial tạo nội dung cho mạng xã hội, còn NetStory chuyển bài thành eMagazine.",
+      "d": "NetCMS giúp tòa soạn và đội ngũ nội dung quản lý từ khâu soạn, duyệt đến xuất bản trên một nền tảng.\nTừ một bài nguồn, AI hỗ trợ tạo eMagazine, video và podcast.\nXuất bản đa kênh và tối ưu nội dung để công cụ tìm kiếm AI dễ tìm thấy.",
       "s": [],
       "r": "Đảm nhiệm BA, UI/UX và PO khi đội kỹ thuật có 4–5 người.\nViết tài liệu nghiệp vụ, dựng wireframe và thiết kế giao diện để đưa sản phẩm vào tòa soạn.\nChốt MVP và luồng biên tập với các bên liên quan, sau đó thí điểm tại 2 tòa soạn của NetSpace để hoàn thiện sản phẩm.",
       "a": "Phóng viên: Soạn bài và gửi biên tập.\nBiên tập viên: Góp ý, chỉnh bài và kiểm tra nội dung bằng AI.\nThư ký tòa soạn: Duyệt bài trước khi xuất bản.\nĐội ngũ nội dung doanh nghiệp: Sản xuất và phân phối nội dung đa kênh.",
       "problem": "Tòa soạn cần số hóa quy trình mà vẫn giữ cách viết, duyệt và xuất bản quen thuộc.\nMỗi bài viết còn phải được chuyển sang nhiều định dạng cho web, mobile và mạng xã hội.",
       "f": [
-        "NetAssistant hỗ trợ biên tập viên viết bài và soát chính tả ngay trong trình soạn thảo.",
-        "AI tự động chấm điểm bài viết, đề xuất cách viết lại theo SEO/GEO và gợi ý thẻ phù hợp.",
-        "Phân quyền theo vai trò, tự động tính nhuận bút theo quy định và theo dõi lượt đọc, tương tác sau khi xuất bản."
+        "Tổ chức quy trình biên tập theo vai trò và từng bước duyệt.",
+        "Quản lý nhuận bút và theo dõi KPI xuất bản trong cùng hệ thống.",
+        "Dùng AI để hỗ trợ viết, soát chính tả và tối ưu SEO/GEO.",
+        "Theo dõi rủi ro sao chép để bảo vệ bản quyền nội dung."
       ],
       "roadmap": [
         ["Triển khai nhanh", "Mục tiêu đưa tòa soạn vào hệ thống trong dưới 24 giờ.\nTự động chuyển dữ liệu và hướng tới chuyển đổi không gián đoạn."],
@@ -201,15 +202,16 @@ window.PRODUCT_DETAILS = {
         ["<24 h", "Target onboarding time per newsroom"],
         ["+50%", "Target editorial productivity gain"]
       ],
-      "d": "A converged CMS built for newsrooms and content businesses in Vietnam.\nWrite, review and publish across web, mobile and social channels from one system.\nFrom the same source story, NetSocial creates social content and NetStory turns the article into an eMagazine.",
+      "d": "NetCMS gives newsrooms and content teams one platform to draft, review and publish stories.\nUse AI to turn one source article into an eMagazine, video or podcast.\nPublish across channels and optimise content for discovery through AI search.",
       "s": [],
       "r": "Worked as business analyst, UI/UX designer and product owner on an engineering team of four to five people.\nWrote requirements, built wireframes and designed the interface before rolling it out to newsrooms.\nAgreed the MVP and editorial workflow with stakeholders, then piloted it in two NetSpace newsrooms to refine the product.",
       "a": "Reporters: Draft stories and submit them for review.\nEditors: Review copy and use AI to check articles.\nManaging editors: Approve articles before publication.\nBusiness content teams: Produce and distribute content across channels.",
       "problem": "Newsrooms needed to digitise their work while keeping familiar writing, approval and publishing workflows.\nEach article also needed to be adapted for web, mobile and social media.",
       "f": [
-        "NetAssistant helps editors draft articles and check spelling in the editor.",
-        "AI scores articles, suggests rewrites for SEO and GEO, and recommends relevant tags.",
-        "Manage role-based access, calculate contributor fees using configured rules, and track readership and engagement after publication."
+        "Organise editorial work by role and approval stage.",
+        "Manage contributor fees and track publishing KPIs in one place.",
+        "Use AI to draft copy, check spelling and optimise for SEO and GEO.",
+        "Monitor potential copying to protect content rights."
       ],
       "roadmap": [
         ["Fast rollout", "Target newsroom onboarding in under 24 hours.\nAutomate data migration and aim for a cutover with no downtime."],
