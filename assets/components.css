@@ -933,8 +933,8 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
   gap:clamp(12px,1.6vw,20px);
 }
 .pcards .feat-stage { grid-area:preview; min-width:0; }
-.pcards .feat-stage .br-view { aspect-ratio: 4 / 3; }
-.pcards .feat-stage .fp {
+.pcards .feat-stage-fixed .br-view { aspect-ratio: 4 / 3; }
+.pcards .feat-stage-fixed .fp {
   position:absolute;
   height:100%;
   object-fit:contain;
@@ -974,7 +974,7 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
 .pcards .fi-title { overflow-wrap:anywhere; }
 @media (max-width:760px) {
   .pcards .feat { grid-template-columns:minmax(0,1fr); grid-template-areas:"preview" "features"; }
-  .pcards .feat-stage .br-view { aspect-ratio: 16 / 10; }
+  .pcards .feat-stage-fixed .br-view { aspect-ratio: 16 / 10; }
 }
 @media (max-width:480px) {
   .pcards .fi-title { font-size:14px; line-height:20px; }
