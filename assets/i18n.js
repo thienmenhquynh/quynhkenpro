@@ -28,6 +28,24 @@ window.I18N = (function () {
 
     'nav.about': 'About',
     'nav.projects': 'Projects',
+    'nav.base': 'Base',
+    'base.title': 'Management Base · Quynh Ken',
+    'base.heading': 'Management Base',
+    'base.lead': 'Explore your records in a table and see how they are distributed across groups.',
+    'base.upload': 'Choose CSV file',
+    'base.privacy': 'Data stays in this browser and is cleared when the page reloads.',
+    'base.emptyTitle': 'Open an export from Lark Base',
+    'base.emptyText': 'Choose a CSV file with column names in the first row.',
+    'base.records': 'Total records',
+    'base.visible': 'Matching records',
+    'base.columns': 'Columns',
+    'base.distribution': 'Record distribution',
+    'base.groupBy': 'Group by column',
+    'base.table': 'Records',
+    'base.search': 'Search records',
+    'base.filter': 'Filter by group',
+    'base.previous': 'Previous page',
+    'base.next': 'Next page',
     'nav.exp': 'Experience',
     'nav.skills': 'Skills',
     'nav.contact': 'Contact',
@@ -766,7 +784,7 @@ window.I18N = (function () {
   var lang = 'vi';
 
   var localePrefix = /^\/(en|vn)(?=\/|$)/;
-  var pagePattern = /^\/(?:$|case-study$|designer$|ai-product$|du-an(?:\/[a-z0-9-]+)?$)/;
+  var pagePattern = /^\/(?:$|case-study$|designer$|ai-product$|base$|du-an(?:\/[a-z0-9-]+)?$)/;
 
   function pagePath(pathname) {
     return pathname.replace(localePrefix, '').replace(/\/$/, '').replace(/\/index(?:\.html)?$/, '').replace(/\.html$/, '') || '/';
