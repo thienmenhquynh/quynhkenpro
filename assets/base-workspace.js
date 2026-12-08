@@ -2,7 +2,8 @@
   const view = document.getElementById('base-workspace-view');
   const upload = document.getElementById('base-import-view');
   const demoFlag = document.querySelector('.base-demo-flag');
-  const links = [...document.querySelectorAll('.base-nav a')];
+  const navigation = document.querySelector('.base-nav');
+  const links = [...navigation.querySelectorAll('a')];
   const translate = (vi, en) => document.documentElement.lang === 'en' ? en : vi;
   const number = (value) => value.toLocaleString(document.documentElement.lang);
   const sum = (values) => values.reduce((total, value) => total + value, 0);
@@ -508,6 +509,10 @@
       if (link === page) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    const menuBounds = navigation.getBoundingClientRect();
+    const itemBounds = page.getBoundingClientRect();
+    if (itemBounds.left < menuBounds.left) navigation.scrollLeft -= menuBounds.left - itemBounds.left + 8;
+    if (itemBounds.right > menuBounds.right) navigation.scrollLeft += itemBounds.right - menuBounds.right + 8;
     const isImport = page.hash === '#import';
     upload.hidden = !isImport;
     view.hidden = isImport;
