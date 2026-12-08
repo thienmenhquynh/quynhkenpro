@@ -747,11 +747,12 @@
           var n = i + 1;
           var img = new Image();
           img.tabIndex = 0; img.setAttribute('role', 'button');
-          img.alt = title + ' — ' + (labels[i] || (I18N.lang === 'en' ? 'Image ' : 'Ảnh ') + n);
+          var label = labels[i] || (I18N.lang === 'en' ? 'Image ' : 'Ảnh ') + n;
+          img.alt = title + ' — ' + label;
           img.decoding = 'async';
           if (hasStory || i > 1) img.loading = 'lazy';
           if (hasStory) {
-            var figure = document.createElement('figure'), caption = document.createElement('figcaption');
+            var figure = document.createElement('figure');
             figure.className = 'vw-fig';
             img.dataset.previewNote = 'image-' + n;
             img.addEventListener('error', function () {
@@ -765,10 +766,15 @@
               var size = ratios[i].split('/');
               img.width = Number(size[0]); img.height = Number(size[1]);
             }
-            caption.textContent = img.alt;
             img.src = resolveWorkImage(f);
-            figure.appendChild(img); figure.appendChild(caption);
-            vEl.col.appendChild(figure);
+            if (a.dataset.galleryLayout === 'case-masonry') {
+              appendFeatureImage(figure, img, label);
+            } else {
+              var caption = document.createElement('figcaption');
+              caption.textContent = img.alt;
+              figure.append(img, caption);
+              vEl.col.appendChild(figure);
+            }
             return;
           }
           if (!rowEl) {
