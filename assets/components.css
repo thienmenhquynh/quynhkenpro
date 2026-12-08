@@ -236,56 +236,6 @@ section .cs-meta.cap { padding:24px; }
   box-shadow:1.7cqi 0 #f4c66f,3.4cqi 0 #79d7be;
 }
 .work-thumb-preview > img { object-fit:contain; }
-
-.work-thumb-branded {
-  --thumb-window-left:49.5cqi;
-  --thumb-window-top:16.8cqi;
-  --thumb-window-width:50.5cqi;
-  --thumb-window-height:46cqi;
-  container-type:inline-size;
-  isolation:isolate;
-}
-.work-thumb-branded[data-thumb-window="phone"] {
-  --thumb-window-left:57.8cqi;
-  --thumb-window-top:10.5cqi;
-  --thumb-window-width:32cqi;
-  --thumb-window-height:64cqi;
-}
-.work-thumb-branded[data-thumb-window="buddha"] {
-  --thumb-window-left:48cqi;
-  --thumb-window-top:18.9cqi;
-  --thumb-window-width:52cqi;
-  --thumb-window-height:34cqi;
-}
-.work-thumb-branded::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(134deg,var(--thumb-brand),var(--thumb-highlight));
-  mix-blend-mode:color;
-  mask:
-    linear-gradient(#000 0 0),
-    linear-gradient(#000 0 0) left var(--thumb-window-left) top var(--thumb-window-top) /
-      var(--thumb-window-width) var(--thumb-window-height) no-repeat;
-  mask-composite:exclude;
-}
-.work-thumb-branded::before {
-  content:"";
-  position:absolute;
-  z-index:1;
-  inset:auto 0 0;
-  height:.85cqi;
-  pointer-events:none;
-  background:linear-gradient(90deg,var(--thumb-brand),var(--thumb-highlight));
-}
-.work-thumb-branded.work-thumb-frame::after { mask:none; }
-.work-thumb-branded :is(.work-thumb-preview,.work-code,.work-hover) { z-index:2; }
-.work-link:is(:hover,:focus-visible,:active) .work-thumb-branded > img { transform:none; }
-@media (forced-colors:active) {
-  .work-thumb-branded::before,.work-thumb-branded::after { display:none; }
-}
-
 .work-link:is(:hover,:focus-visible,:active) .work-thumb-frame img { transform:none; }
 .work-link:hover .work-media,.work-link:focus-visible .work-media { box-shadow:var(--elevation-media); border-color:var(--edge-raised); }
 .work-link:hover .work-media img,.work-link:focus-visible .work-media img { transform:scale(1.015); }
