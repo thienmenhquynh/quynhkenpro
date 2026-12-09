@@ -66,7 +66,7 @@ window.I18N = (function () {
     'hero.role': 'Product Manager · Product Owner',
     'hero.lead2': 'I started by designing financial products, payment gateways and entertainment at VCCorp and Funtap, then moved into product management at KiotViet and NetSpace. My research focus is AI, AR and Web3.',
     'hero.ctaProjects': 'View projects',
-    'hero.cv': 'Download CV',
+    'hero.cv': 'Download CV (PDF)',
     'hero.cvHref': '/assets/Hoang-Xuan-Quynh-CV-EN.pdf', 'hero.cvFile': 'Hoang-Xuan-Quynh-CV-EN.pdf',
     'stat.years': '10+ yrs',
     'stat.yearsL': 'In digital products',
