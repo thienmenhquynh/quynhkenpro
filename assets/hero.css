@@ -91,6 +91,8 @@
   .hero .hello { margin-bottom:16px; font-size:12px; }
   .hero .hero-role { margin-top:16px; font-size:14px; line-height:22px; }
   .hero .lead-strong { margin:16px 0 20px; font-size:15px; line-height:26px; }
+  .hero .btn-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .hero .btn-row > .btn { min-inline-size:0; padding-inline:var(--space-2); text-align:center; }
   .hero .splits { margin-top:24px; gap:12px; padding-top:16px; }
   .hero .splits .num { font-size:24px; line-height:30px; }
   .hero .split p { font-size:11px; line-height:16px; }
