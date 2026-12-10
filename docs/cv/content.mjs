@@ -10,7 +10,7 @@ export const vi = {
     languages: 'Ngôn ngữ', extra: 'Hoạt động khác', experience: 'Kinh nghiệm làm việc',
     previous: 'Kinh nghiệm trước đó', portfolio: 'Sản phẩm tiêu biểu tại NetSpace',
     leadership: 'Lãnh đạo & vận hành', method: 'Vibe Design trong thực tế',
-    selectedDesign: 'Case study thiết kế', domains: 'Danh mục 25 sản phẩm · 4 mảng', process: 'Cách tôi làm việc',
+    selectedDesign: 'Case study thiết kế', aiProjects: 'Dự án tích hợp AI', domains: 'Danh mục 25 sản phẩm · 4 mảng', process: 'Cách tôi làm việc',
   },
   education: [
     ['Arena Multimedia', '2010 – 2012 · Chuyên gia Nghệ thuật Đa phương tiện · Thủ khoa khóa II'],
@@ -42,7 +42,7 @@ export const vi = {
     {
       title: 'KiotViet · Product Design Lead (KMS), kiêm PO',
       date: '11/2022 – 02/2025',
-      body: 'Dẫn dắt thiết kế UX/UI và Design System cho Storefront và Page Builder KMS2, nền tảng B2B SaaS giúp chủ shop tự dựng website thương mại điện tử không cần code. Đồng sở hữu backlog cùng Product Executive, phụ trách phạm vi, ưu tiên, user story và acceptance criteria.',
+      body: 'Dẫn dắt thiết kế UX/UI và Design System cho Storefront và Page Builder KMS2, nền tảng B2B SaaS giúp chủ shop tự dựng website thương mại điện tử không cần code. Đồng sở hữu backlog với Product Executive, chốt phạm vi, ưu tiên tính năng, user story và tiêu chí nghiệm thu.',
       result: 'KMS2 có 10.000+ chủ shop kích hoạt website và đạt KPI sau 3 tháng.',
     },
     {
@@ -116,7 +116,7 @@ export const en = {
     languages: 'Languages', extra: 'Additional activities', experience: 'Work experience',
     previous: 'Previous experience', portfolio: 'Selected NetSpace products',
     leadership: 'Leadership & operations', method: 'Vibe Design in practice',
-    selectedDesign: 'Design case studies', domains: '25 products across four areas', process: 'How I work',
+    selectedDesign: 'Design case studies', aiProjects: 'AI-powered projects', domains: '25 products across four areas', process: 'How I work',
   },
   education: [
     ['Arena Multimedia', '2010 – 2012 · Multimedia Arts Specialist · Valedictorian, Class II'],
@@ -148,7 +148,7 @@ export const en = {
     {
       title: 'KiotViet · Product Design Lead (KMS), also PO',
       date: '11/2022 – 02/2025',
-      body: 'Led UX/UI and design system work for Storefront and Page Builder KMS2, a B2B SaaS platform that lets merchants build e-commerce sites without code. Co-owned the backlog with the Product Executive, including scope, priorities, user stories and acceptance criteria.',
+      body: 'Led UX/UI and design system work for Storefront and Page Builder KMS2, a B2B SaaS platform that lets merchants build e-commerce sites without code. Co-owned the backlog with the Product Executive, defining scope, feature priorities, user stories and acceptance criteria.',
       result: '10,000+ shop owners activated a website with KMS2, which hit its KPI in three months.',
     },
     {
@@ -232,7 +232,7 @@ export const profiles = [
     file: 'Hoang-Xuan-Quynh-CV-Designer.pdf', path: '/designer',
     summary: 'Hơn 10 năm thiết kế sản phẩm số, từ fintech, game và SaaS đến truyền thông và bất động sản. Từng dẫn dắt đội thiết kế tại KiotViet. Hiện định hướng UX cho danh mục 25 sản phẩm tại NetSpace, chuẩn hóa giao diện bằng Design System và dùng AI để dựng prototype chạy được trước khi bàn giao cho Dev.',
     stats: [['10+', 'Năm thiết kế sản phẩm'], ['200K+', 'Người dùng Weeboo'], ['10K+', 'Chủ shop kích hoạt website'], ['25', 'Sản phẩm định hướng UX']],
-    current: 'Định hướng UX/UI cho 25 sản phẩm và chuẩn hóa trải nghiệm web, mobile bằng Design System. Với NetRace, thiết kế dịch vụ kết nối hành trình đăng ký, check-in và tìm ảnh sau giải giữa vận động viên, ban tổ chức và nhiếp ảnh gia. Định hướng luồng biên tập, duyệt và xuất bản trong NetCMS, tích hợp NetStory để tạo e-magazine bằng AI. Review cùng 4 PO, Dev và QA, đào tạo đội ngũ dựng prototype nhanh bằng AI.',
+    current: 'Dẫn dắt UX/UI cho 25 sản phẩm và chuẩn hóa giao diện web, mobile bằng Design System. Với NetRace, định phạm vi pilot và thiết kế trải nghiệm nền tảng đa bên cho vận động viên, ban tổ chức và nhiếp ảnh gia, từ web bán vé đến cổng check-in NetRace OS và luồng tìm ảnh. Phối hợp 4 PO, Dev và QA để review thiết kế và chốt yêu cầu bằng prototype.',
     currentResult: 'NetRace Photo hoàn thiện trong 1 sprint và xử lý 30.000+ ảnh qua 3 giải. Marketplace Nhadat247 đạt 3.000+ tài khoản mới trong 30 ngày.',
     skills: [
       ['UX & Research', 'User research · Persona · User flow · Information architecture · Wireframe · Usability test'],
@@ -241,7 +241,8 @@ export const profiles = [
       ['Design System', 'Design token · Component library · Guideline · Light/Dark · Responsive web · Mobile UI'],
       ['Sản phẩm B2B & AI', 'B2B SaaS · Enterprise software · Marketplace · Admin portal · AI workflows'],
       ['Prototype & Handoff', 'Interactive prototype · Design QA · Dev handoff · Vibe Design · Vibe Coding'],
-      ['Product thinking', 'Discovery · Prioritization · MVP · KPI · A/B test'],
+      ['Product thinking', 'Discovery · Prioritization · MVP · KPI · A/B test · Data-informed decisions'],
+      ['Lãnh đạo thiết kế', 'Design critique · Mentoring · Phối hợp PO và kỹ thuật'],
     ],
     tools: 'Figma · FigJam / Miro · Jira · Confluence · Notion · Lark',
     cases: [
@@ -253,11 +254,12 @@ export const profiles = [
       { title: 'MetaZone', body: 'Game xây thành phố NFT trong metaverse.' },
     ],
     leadership: [
-      'Dẫn dắt đội thiết kế, review chất lượng và hướng dẫn thành viên.',
-      'Làm việc với PM, PO, Dev và QA từ discovery đến phát hành. Trình bày và bảo vệ quyết định thiết kế với các bên liên quan.',
+      'Dẫn dắt các buổi đánh giá thiết kế (design critique) và hướng dẫn designer trong đội.',
+      'Phối hợp PM, PO, Dev và QA từ discovery đến phát hành. Giải thích quyết định thiết kế dựa trên nhu cầu người dùng và ưu tiên sản phẩm.',
       'Đào tạo đội ngũ áp dụng AI vào quy trình thiết kế và kiểm chứng prototype.',
     ],
-    process: 'Phỏng vấn người dùng và dùng dữ liệu để xác định điểm cần cải thiện trong hành trình khách hàng. Với NetRace, vận dụng thiết kế dịch vụ và tư duy hệ thống để kết nối đăng ký, check-in và tìm ảnh sau giải. Sau đó xác định phạm vi MVP, kiểm thử prototype, bàn giao và đo trải nghiệm khách hàng (CX) sau phát hành.',
+    aiProjects: 'NetRace Photo dùng AI nhận diện khuôn mặt và hỗ trợ tìm ảnh theo BIB. NetCMS tích hợp NetStory để tòa soạn tạo e-magazine bằng AI ngay trong quy trình biên tập, duyệt bài và xuất bản.',
+    process: 'Phỏng vấn người dùng và phân tích dữ liệu để tìm vướng mắc. Dùng FigJam cho hành trình khách hàng, user flow và kiến trúc UX, rồi kiểm thử prototype trên Figma. Áp dụng thiết kế dịch vụ và tư duy hệ thống, theo dõi KPI trải nghiệm khách hàng (CX) sau phát hành.',
   },
   {
     lang: 'en', role: 'Product Manager · Product Owner', type: 'product',
@@ -279,7 +281,7 @@ export const profiles = [
     file: 'Hoang-Xuan-Quynh-CV-Designer-EN.pdf', path: '/en/designer',
     summary: 'I have spent over 10 years designing digital products across fintech, games, SaaS, media and real estate. I led the design team at KiotViet. At NetSpace, I lead UX direction for 25 products, standardise interfaces with a design system and use AI to build working prototypes before handoff.',
     stats: [['10+', 'Years in product design'], ['200K+', 'Weeboo users'], ['10K+', 'Merchants activated a website'], ['25', 'Products with UX direction']],
-    current: 'Lead UX/UI direction for 25 products and use a design system for consistent web and mobile experiences. Apply service design to the NetRace customer journey across registration, check-in and post-race photo search for runners, organisers and photographers. Define editing, approval and publishing workflows in NetCMS, integrating NetStory for AI-generated e-magazines. Review designs with four POs, developers and QA, and train teams in rapid AI-assisted prototyping.',
+    current: 'Lead UX/UI for 25 products and standardise web and mobile interfaces with a design system. Scope the NetRace pilot and design its multi-sided platform for runners, organisers and photographers across the ticketing website, NetRace OS check-in portal and photo search. Review designs with four product owners, engineering and QA, and agree requirements through prototypes.',
     currentResult: 'NetRace Photo was built in one sprint and processed 30,000+ photos across three races. The Nhadat247 marketplace reached 3,000+ new accounts in 30 days.',
     skills: [
       ['UX & Research', 'User research · Personas · User flows · Information architecture · Wireframing · Usability testing'],
@@ -288,7 +290,8 @@ export const profiles = [
       ['Design Systems', 'Design tokens · Component libraries · Guidelines · Light and dark modes · Responsive web · Mobile UI'],
       ['B2B & AI Product Design', 'B2B SaaS · Enterprise software · Marketplace · Admin portals · AI workflows'],
       ['Prototyping & Handoff', 'Interactive prototypes · Design QA · Developer handoff · Vibe Design · Vibe Coding'],
-      ['Product Thinking', 'Discovery · Prioritisation · MVPs · KPIs · A/B testing'],
+      ['Product Thinking', 'Discovery · Prioritisation · MVPs · KPIs · A/B testing · Data-informed decisions'],
+      ['Design leadership', 'Design critique · Mentoring · Product and engineering collaboration'],
     ],
     tools: 'Figma · FigJam / Miro · Jira · Confluence · Notion · Lark',
     cases: [
@@ -300,11 +303,12 @@ export const profiles = [
       { title: 'MetaZone', body: 'A game for building an NFT city in the metaverse.' },
     ],
     leadership: [
-      'Lead design teams, review design quality and mentor team members.',
-      'Partner with PMs, POs, developers and QA from discovery to release. Present and defend design decisions with stakeholders.',
+      'Lead design critiques and mentor designers on the team.',
+      'Partner with PMs, POs, engineering and QA from discovery to release. Explain design decisions against user needs and product priorities.',
       'Train teams to use AI in their design workflow and validate working prototypes.',
     ],
-    process: 'Use research and data to identify friction along the customer journey. For NetRace, apply service design and systems thinking to connect registration, check-in and post-race photo search. Set MVP scope, test prototypes, hand off to development and measure customer experience (CX) after launch.',
+    aiProjects: 'NetRace Photo uses AI face matching and bib search. NetStory brings AI-generated e-magazines into the NetCMS editorial workflow.',
+    process: 'Use interviews and data to find friction. Map customer journeys, user flows and UX architecture in FigJam. Wireframe and test prototypes in Figma. Apply service design and systems thinking, then track customer experience (CX) KPIs after launch.',
   },
   {
     lang: 'vi', role: 'AI Product Builder · Product Manager', type: 'ai',

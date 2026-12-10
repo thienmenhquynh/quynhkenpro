@@ -60,7 +60,7 @@ function entry({ title, date, link: href, detail, body, result }) {
 }
 
 const entries = data => data.map(entry).join('');
-const section = (title, body) => `<section class="cv-section"><h2>${esc(title)}</h2>${body}</section>`;
+const section = (title, body, className = '') => `<section class="cv-section${className ? ' ' + className : ''}"><h2>${esc(title)}</h2>${body}</section>`;
 const cards = data => '<div class="cards">' + entries(data) + '</div>';
 
 function content(locale, profile) {
@@ -85,13 +85,15 @@ function content(locale, profile) {
       `<div class="metric"><strong>${esc(number)}</strong>${esc(label)}</div>`).join('')}</div>
   </header>`;
   const history = design ? locale.history : product ? locale.history.slice(0, 1) : [];
-  const currentSection = section(labels.experience, current + entries(history));
+  const currentSection = section(labels.experience, current + entries(history), design ? 'cv-experience' : '');
   const portfolio = section(labels.portfolio, product
     ? entries(['race', 'photo', 'kol', 'realty'].map(key => locale.products[key]))
     : productCards);
   const pageOne = intro + currentSection + (design ? leadership : portfolio);
   const pageTwo = design
-    ? section(labels.selectedDesign, cards(profile.cases)) + portfolio + section(labels.process, '<p>' + esc(profile.process) + '</p>')
+    ? section(labels.selectedDesign, cards(profile.cases)) + portfolio +
+      section(labels.aiProjects, '<p>' + esc(profile.aiProjects) + '</p>') +
+      section(labels.process, '<p>' + esc(profile.process) + '</p>')
     : (profile.type === 'ai' ? section(labels.method, entries(locale.aiMethod)) : '') +
       leadership + (profile.type === 'product' ? section(labels.domains, cards(locale.domains.map(([title, body]) => ({title, body})))) : '') + previous;
   return [pageOne, pageTwo];

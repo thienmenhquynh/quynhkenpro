@@ -103,6 +103,9 @@ h1, h2, h3 { margin: 0; font-family: var(--font-heading); font-weight: 600; }
 .entry h3 { font-size: 10.25pt; line-height: 1.27; }
 .entry-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35mm 2.5mm; }
 .entry-meta p { color: var(--muted-foreground); font-size: 8pt; }
+.cv-experience .entry-meta { display: block; }
+.cv-experience .entry-meta h3, .cv-experience .entry-meta p { display: inline; }
+.cv-experience .entry-meta p { margin-inline-start: 2mm; white-space: nowrap; }
 .entry-body { margin-top: .55mm; }
 .entry-result { margin-top: .5mm; color: var(--primary); font-weight: 700; }
 .notes { display: grid; gap: 1.2mm; margin: 0; padding-left: 4mm; }
