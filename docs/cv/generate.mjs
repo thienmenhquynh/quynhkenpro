@@ -70,11 +70,13 @@ function content(locale, profile) {
   const leadership = section(labels.leadership, '<ul class="notes">' +
     (profile.leadership || locale.leadership).map(note => '<li>' + esc(note) + '</li>').join('') + '</ul>');
   const product = profile.type === 'product';
-  const previous = section(labels.previous, entries(product ? locale.history.slice(1) : locale.history));
+  const design = profile.type === 'design';
+  const previous = design ? '' : section(labels.previous, entries(product ? locale.history.slice(1) : locale.history));
   const current = entry({
     title: profile.type === 'design' ? 'NetSpace · Product Manager · Product Design' : 'NetSpace · Product Manager',
     date: locale.present,
     body: profile.current,
+    result: profile.currentResult,
   });
   const intro = `<header class="hero">
     <h1>${esc(locale.name)}</h1><p class="alias">${esc(locale.alias)}</p>
@@ -82,12 +84,12 @@ function content(locale, profile) {
     <div class="metrics">${profile.stats.map(([number, label]) =>
       `<div class="metric"><strong>${esc(number)}</strong>${esc(label)}</div>`).join('')}</div>
   </header>`;
-  const currentSection = section(labels.experience, current + (product ? entry(locale.history[0]) : ''));
+  const history = design ? locale.history : product ? locale.history.slice(0, 1) : [];
+  const currentSection = section(labels.experience, current + entries(history));
   const portfolio = section(labels.portfolio, product
     ? entries(['race', 'photo', 'kol', 'realty'].map(key => locale.products[key]))
     : productCards);
-  const design = profile.type === 'design';
-  const pageOne = intro + currentSection + (design ? previous + leadership : portfolio);
+  const pageOne = intro + currentSection + (design ? leadership : portfolio);
   const pageTwo = design
     ? section(labels.selectedDesign, cards(profile.cases)) + portfolio + section(labels.process, '<p>' + esc(profile.process) + '</p>')
     : (profile.type === 'ai' ? section(labels.method, entries(locale.aiMethod)) : '') +

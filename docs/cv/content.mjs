@@ -20,7 +20,7 @@ export const vi = {
   ],
   languages: [
     ['Tiếng Việt', 'Bản ngữ'],
-    ['Tiếng Anh', 'Đọc, viết tài liệu tốt (PRD, user story). Từng làm việc với khách hàng Nhật Bản và Canada.'],
+    ['Tiếng Anh', 'Đọc và viết tài liệu sản phẩm (PRD, user story). Từng làm dự án cho khách hàng Nhật Bản và Canada.'],
   ],
   extra: [
     ['Thẻ Căn Cước Thú Cưng', 'Sản phẩm pet-tech tự xây và vận hành.'],
@@ -42,13 +42,13 @@ export const vi = {
     {
       title: 'KiotViet · Product Design Lead (KMS), kiêm PO',
       date: '11/2022 – 02/2025',
-      body: 'Dẫn dắt đội thiết kế cho Storefront, Design System và Page Builder KMS2, công cụ no-code để chủ shop tự dựng website bán hàng. Đồng sở hữu backlog cùng Product Executive, phụ trách phạm vi, ưu tiên, user story và acceptance criteria.',
+      body: 'Dẫn dắt thiết kế UX/UI và Design System cho Storefront và Page Builder KMS2, nền tảng B2B SaaS giúp chủ shop tự dựng website thương mại điện tử không cần code. Đồng sở hữu backlog cùng Product Executive, phụ trách phạm vi, ưu tiên, user story và acceptance criteria.',
       result: 'KMS2 có 10.000+ chủ shop kích hoạt website và đạt KPI sau 3 tháng.',
     },
     {
       title: 'Product Designer · Freelance, từ xa',
       date: '10/2021 – 11/2022',
-      body: 'Thiết kế end-to-end hệ thống quản lý nhân sự (HRM) và sàn bất động sản cho khách hàng Nhật Bản và Canada.',
+      body: 'Thiết kế end-to-end phần mềm quản lý nhân sự doanh nghiệp (HRM) và marketplace bất động sản cho khách hàng Nhật Bản và Canada.',
     },
     {
       title: 'Funtap · Product Designer',
@@ -126,7 +126,7 @@ export const en = {
   ],
   languages: [
     ['Vietnamese', 'Native'],
-    ['English', 'Strong reading and writing (PRDs, user stories). Worked with clients in Japan and Canada.'],
+    ['English', 'Read and write product documentation (PRDs and user stories). Worked on projects for clients in Japan and Canada.'],
   ],
   extra: [
     ['Pet ID Card', 'A pet-tech product I built and run.'],
@@ -148,13 +148,13 @@ export const en = {
     {
       title: 'KiotViet · Product Design Lead (KMS), also PO',
       date: '11/2022 – 02/2025',
-      body: 'Led the design team for Storefront, the Design System and Page Builder KMS2, a no-code website builder for shop owners. Co-owned the backlog with the Product Executive, including scope, priorities, user stories and acceptance criteria.',
+      body: 'Led UX/UI and design system work for Storefront and Page Builder KMS2, a B2B SaaS platform that lets merchants build e-commerce sites without code. Co-owned the backlog with the Product Executive, including scope, priorities, user stories and acceptance criteria.',
       result: '10,000+ shop owners activated a website with KMS2, which hit its KPI in three months.',
     },
     {
       title: 'Product Designer · Freelance, remote',
       date: '10/2021 – 11/2022',
-      body: 'Designed an HR management system and a real estate marketplace end to end for clients in Japan and Canada.',
+      body: 'Designed enterprise HR management software (HRM) and a real estate marketplace end to end for clients in Japan and Canada.',
     },
     {
       title: 'Funtap · Product Designer',
@@ -232,11 +232,14 @@ export const profiles = [
     file: 'Hoang-Xuan-Quynh-CV-Designer.pdf', path: '/designer',
     summary: 'Hơn 10 năm thiết kế sản phẩm số, từ fintech, game và SaaS đến truyền thông và bất động sản. Từng dẫn dắt đội thiết kế tại KiotViet. Hiện định hướng UX cho danh mục 25 sản phẩm tại NetSpace, chuẩn hóa giao diện bằng Design System và dùng AI để dựng prototype chạy được trước khi bàn giao cho Dev.',
     stats: [['10+', 'Năm thiết kế sản phẩm'], ['200K+', 'Người dùng Weeboo'], ['10K+', 'Chủ shop kích hoạt website'], ['25', 'Sản phẩm định hướng UX']],
-    current: 'Định hướng UX/UI cho 25 sản phẩm. Chuẩn hóa giao diện web và app bằng Design System. Review thiết kế cùng 4 PO, Dev và QA, đào tạo đội ngũ dùng AI và chốt yêu cầu bằng prototype chạy được.',
+    current: 'Định hướng UX/UI cho 25 sản phẩm và chuẩn hóa trải nghiệm web, mobile bằng Design System. Với NetRace, thiết kế dịch vụ kết nối hành trình đăng ký, check-in và tìm ảnh sau giải giữa vận động viên, ban tổ chức và nhiếp ảnh gia. Định hướng luồng biên tập, duyệt và xuất bản trong NetCMS, tích hợp NetStory để tạo e-magazine bằng AI. Review cùng 4 PO, Dev và QA, đào tạo đội ngũ dựng prototype nhanh bằng AI.',
+    currentResult: 'NetRace Photo hoàn thiện trong 1 sprint và xử lý 30.000+ ảnh qua 3 giải. Marketplace Nhadat247 đạt 3.000+ tài khoản mới trong 30 ngày.',
     skills: [
       ['UX & Research', 'User research · Persona · User flow · Information architecture · Wireframe · Usability test'],
+      ['Trải nghiệm khách hàng (CX)', 'Hành trình khách hàng (Customer Journey) · Thiết kế dịch vụ (Service Design) · Tư duy hệ thống (Systems Thinking)'],
       ['UI & Visual', 'Visual design · Typography · Color · Iconography · Motion'],
-      ['Design System', 'Design token · Component library · Guideline · Light/Dark · Responsive'],
+      ['Design System', 'Design token · Component library · Guideline · Light/Dark · Responsive web · Mobile UI'],
+      ['Sản phẩm B2B & AI', 'B2B SaaS · Enterprise software · Marketplace · Admin portal · AI workflows'],
       ['Prototype & Handoff', 'Interactive prototype · Design QA · Dev handoff · Vibe Design · Vibe Coding'],
       ['Product thinking', 'Discovery · Prioritization · MVP · KPI · A/B test'],
     ],
@@ -254,7 +257,7 @@ export const profiles = [
       'Làm việc với PM, PO, Dev và QA từ discovery đến phát hành. Trình bày và bảo vệ quyết định thiết kế với các bên liên quan.',
       'Đào tạo đội ngũ áp dụng AI vào quy trình thiết kế và kiểm chứng prototype.',
     ],
-    process: 'Phỏng vấn người dùng và phân tích dữ liệu → định phạm vi MVP và chỉ số → thiết kế theo Design System → kiểm thử prototype cùng người dùng và Dev → handoff, QA và đo sau phát hành.',
+    process: 'Phỏng vấn người dùng và dùng dữ liệu để xác định điểm cần cải thiện trong hành trình khách hàng. Với NetRace, vận dụng thiết kế dịch vụ và tư duy hệ thống để kết nối đăng ký, check-in và tìm ảnh sau giải. Sau đó xác định phạm vi MVP, kiểm thử prototype, bàn giao và đo trải nghiệm khách hàng (CX) sau phát hành.',
   },
   {
     lang: 'en', role: 'Product Manager · Product Owner', type: 'product',
@@ -276,11 +279,14 @@ export const profiles = [
     file: 'Hoang-Xuan-Quynh-CV-Designer-EN.pdf', path: '/en/designer',
     summary: 'I have spent over 10 years designing digital products across fintech, games, SaaS, media and real estate. I led the design team at KiotViet. At NetSpace, I lead UX direction for 25 products, standardise interfaces with a design system and use AI to build working prototypes before handoff.',
     stats: [['10+', 'Years in product design'], ['200K+', 'Weeboo users'], ['10K+', 'Merchants activated a website'], ['25', 'Products with UX direction']],
-    current: 'Lead UX/UI direction for 25 products and standardise web and app interfaces with a design system. Review designs with four POs, developers and QA. Train teams to use AI and agree requirements with working prototypes.',
+    current: 'Lead UX/UI direction for 25 products and use a design system for consistent web and mobile experiences. Apply service design to the NetRace customer journey across registration, check-in and post-race photo search for runners, organisers and photographers. Define editing, approval and publishing workflows in NetCMS, integrating NetStory for AI-generated e-magazines. Review designs with four POs, developers and QA, and train teams in rapid AI-assisted prototyping.',
+    currentResult: 'NetRace Photo was built in one sprint and processed 30,000+ photos across three races. The Nhadat247 marketplace reached 3,000+ new accounts in 30 days.',
     skills: [
       ['UX & Research', 'User research · Personas · User flows · Information architecture · Wireframing · Usability testing'],
+      ['Customer Experience (CX)', 'Customer Journey · Service Design · Systems Thinking'],
       ['UI & Visual Design', 'Visual design · Typography · Colour · Iconography · Motion'],
-      ['Design Systems', 'Design tokens · Component libraries · Guidelines · Light and dark modes · Responsive design'],
+      ['Design Systems', 'Design tokens · Component libraries · Guidelines · Light and dark modes · Responsive web · Mobile UI'],
+      ['B2B & AI Product Design', 'B2B SaaS · Enterprise software · Marketplace · Admin portals · AI workflows'],
       ['Prototyping & Handoff', 'Interactive prototypes · Design QA · Developer handoff · Vibe Design · Vibe Coding'],
       ['Product Thinking', 'Discovery · Prioritisation · MVPs · KPIs · A/B testing'],
     ],
@@ -298,7 +304,7 @@ export const profiles = [
       'Partner with PMs, POs, developers and QA from discovery to release. Present and defend design decisions with stakeholders.',
       'Train teams to use AI in their design workflow and validate working prototypes.',
     ],
-    process: 'Interview users and analyse data, set MVP scope and success metrics, design with the design system, test prototypes with users and developers, then hand off, run QA and measure post-launch outcomes.',
+    process: 'Use research and data to identify friction along the customer journey. For NetRace, apply service design and systems thinking to connect registration, check-in and post-race photo search. Set MVP scope, test prototypes, hand off to development and measure customer experience (CX) after launch.',
   },
   {
     lang: 'vi', role: 'AI Product Builder · Product Manager', type: 'ai',
