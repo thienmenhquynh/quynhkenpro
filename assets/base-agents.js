@@ -1,0 +1,403 @@
+(() => {
+  const roles = [
+    { id: 'pm', name: 'PM / PO', short: 'PM', label: ['Brief & phạm vi', 'Brief & scope'], task: ['Chốt mục tiêu, người dùng và MVP', 'Define goals, users and MVP scope'] },
+    { id: 'ux', name: 'UX / UI', short: 'UX', label: ['Luồng & wireframe', 'Flows & wireframes'], task: ['Thiết kế luồng và màn hình', 'Design flows and screens'] },
+    { id: 'tech', name: 'Tech Lead', short: 'TL', label: ['Bàn giao dev', 'Developer handoff'], task: ['Viết yêu cầu và tiêu chí nghiệm thu', 'Write requirements and acceptance criteria'] },
+    { id: 'qa', name: 'QA', short: 'QA', label: ['Kịch bản kiểm thử', 'Test scenarios'], task: ['Rà rủi ro và kiểm thử', 'Review risks and test coverage'] },
+  ];
+  const t = (vi, en) => document.documentElement.lang === 'en' ? en : vi;
+  const storageKey = 'qk-product-agents-v1';
+  let state = { room: [], chats: {}, outputs: {}, brief: '', keyMode: false, next: 0 };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey));
+    if (Array.isArray(saved?.room) && saved.chats && saved.outputs && Number.isInteger(saved.next)) {
+      state = saved;
+    }
+  } catch {
+    // The room can run with in-memory state when browser storage is unavailable.
+  }
+  let apiKey = '';
+  let selected = 'room';
+  const drafts = {};
+  let screenIndex = 0;
+  let active = null;
+  let status = '';
+  let refresh = () => {};
+  const save = () => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      // Retain the current working copy in memory.
+    }
+  };
+
+  function el(tag, value = '', classes = '') {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    node.className = classes;
+    return node;
+  }
+
+  function button(label, callback, classes = 'btn btn-secondary') {
+    const node = el('button', label, classes);
+    node.type = 'button';
+    node.addEventListener('click', callback);
+    return node;
+  }
+
+  function avatar(role) {
+    const badge = el('span', role?.short || t('BẠN', 'YOU'), 'agent-avatar');
+    badge.dataset.role = role?.id || 'user';
+    badge.setAttribute('aria-hidden', 'true');
+    return badge;
+  }
+
+  function demo(role, message, room) {
+    const feature = message.split('\n')[0].slice(0, 180);
+    const example = t('duyệt đề xuất tính năng', 'approve feature requests');
+    const isExample = feature.toLowerCase().includes(example);
+    const screens = [
+      {
+        title: isExample ? t('Danh sách đề xuất', 'Feature requests') : t('Danh sách và tìm kiếm', 'List and search'),
+        description: t('Màn hình vào luồng chính. Hiển thị trạng thái và người phụ trách.', 'Entry point to the primary flow. Show status and owner.'),
+        fields: [t('Tìm kiếm', 'Search'), t('Trạng thái', 'Status'), t('Người phụ trách', 'Assignee')],
+        actions: [t('Tạo mới', 'Create'), t('Xem chi tiết', 'View details')],
+      },
+      {
+        title: isExample ? t('Duyệt đề xuất', 'Review request') : t('Chi tiết và xác nhận', 'Details and confirmation'),
+        description: t('Xem nội dung, chỉnh sửa và xác nhận. Giữ dữ liệu khi lưu lỗi.', 'Review, edit and confirm. Preserve the input if saving fails.'),
+        fields: [t('Tiêu đề', 'Title'), t('Mô tả', 'Description'), t('Ghi chú quyết định', 'Decision note')],
+        actions: [isExample ? t('Duyệt', 'Approve') : t('Xác nhận', 'Confirm'), t('Quay lại', 'Back')],
+      },
+    ];
+    const answers = {
+      pm: [t('Mình đề xuất chốt luồng chính và tiêu chí thành công của MVP trước.', 'I suggest agreeing on the primary flow and MVP success criteria first.'),
+        t('## Brief tính năng\n' + feature + '\n\n- Người dùng giả định: người tạo và người xử lý công việc.\n- MVP: tạo bản ghi, xem chi tiết, cập nhật trạng thái.\n- Chỉ số đề xuất: tỷ lệ hoàn thành luồng và thời gian xử lý.\n- Cần chốt: ai được thay đổi trạng thái và khi nào.',
+          '## Feature brief\n' + feature + '\n\n- Assumed users: requesters and operators.\n- MVP: create, view and update a record.\n- Proposed metrics: flow completion and processing time.\n- To decide: who can update a status and when.')],
+      ux: [t('Mình chuyển brief của PM thành hai màn hình và bổ sung các trạng thái lỗi.', 'I turned the PM brief into two screens and added error states.'),
+        t('## Luồng UI\n- Vào danh sách, tìm hoặc tạo bản ghi, mở chi tiết rồi xác nhận.\n- Trạng thái rỗng: hiển thị hành động tạo mới.\n- Đang lưu: chặn gửi lặp. Khi lỗi, giữ nội dung và cho thử lại.',
+          '## UI flow\n- Open the list, find or create a record, inspect its details and confirm.\n- Empty state: offer a create action.\n- While saving: prevent duplicate submits. On error, keep input and offer a retry.')],
+      tech: [t('Mình dùng luồng UI để viết dữ liệu cần lưu và tiêu chí nghiệm thu.', 'I used the UI flow to draft data fields and acceptance criteria.'),
+        t('## Bàn giao dev\n- Dữ liệu đề xuất: ID, tiêu đề, mô tả, trạng thái, người phụ trách và thời điểm cập nhật.\n- Tiêu chí: tạo thành công thì bản ghi xuất hiện trong danh sách. Người đủ quyền mới được đổi trạng thái.\n- Xử lý gửi lặp và cập nhật đồng thời.\n- Cần xác nhận ma trận quyền trước khi triển khai.',
+          '## Developer handoff\n- Proposed data: ID, title, description, status, assignee and updated time.\n- Criteria: successful creation appears in the list. Only authorised users can change status.\n- Handle repeat submissions and concurrent edits.\n- Confirm the permissions matrix before implementation.')],
+      qa: [t('Mình rà nghiệm thu và đánh dấu những ca cần PM hoặc Tech Lead xác nhận.', 'I reviewed the handoff and flagged cases for the PM or Tech Lead.'),
+        t('## Kiểm thử\n- Tạo bản ghi hợp lệ và xác nhận xuất hiện trong danh sách.\n- Kiểm thử quyền xem và đổi trạng thái.\n- Mô phỏng mất kết nối khi lưu và gửi hai lần liên tiếp.\n- Duyệt lại ma trận quyền trước khi chốt phát hành.',
+          '## QA scenarios\n- Create a valid record and verify it appears in the list.\n- Test visibility and permission to change status.\n- Simulate a connection failure while saving and duplicate submissions.\n- Review the permissions matrix before release sign-off.')],
+    };
+    const [reply, artifact] = answers[role.id];
+    return room
+      ? { reply, artifact, screens: role.id === 'ux' ? screens : [] }
+      : { reply: t('Gợi ý mẫu cho “', 'Sample guidance for “') + feature + '”\n\n' + reply + '\n\n' + artifact };
+  }
+
+  async function ask(role, message, mode, context, run) {
+    if (!run.key) return demo(role, message, mode === 'room');
+    const response = await fetch('/api/product-agent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + run.key },
+      body: JSON.stringify({ role: role.id, mode, message, context: context.slice(0, 10000), language: t('vi', 'en') }),
+      signal: run.controller.signal,
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || 'provider');
+    return body;
+  }
+
+  const documentContext = () => roles.filter((role) => state.outputs[role.id]).map((role) =>
+    role.name + '\n' + state.outputs[role.id].artifact.slice(0, 2800)).join('\n\n');
+  const completed = () => roles.every((role) => Boolean(state.outputs[role.id]));
+
+  function messageList(channel) {
+    if (channel === 'room') return state.room;
+    return state.chats[channel] ||= [];
+  }
+
+  function publish(list, message) {
+    list.push(message);
+    if (list.length > 50) list.shift();
+    save();
+  }
+
+  function download(text, suffix) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'product-agent-' + suffix + '.md';
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function updateStatus(error) {
+    const errors = {
+      key: t('API key không hợp lệ hoặc không có quyền dùng model.', 'The API key is invalid or cannot use this model.'),
+      limit: t('OpenAI báo đã chạm hạn mức. Kiểm tra quota rồi thử tiếp.', 'OpenAI reported a limit. Check your quota and retry.'),
+      timeout: t('Agent phản hồi quá lâu. Hãy thử lại.', 'The agent timed out. Try again.'),
+      response: t('Agent chưa trả đủ đầu ra. Hãy chạy lại lượt này.', 'The agent returned an incomplete draft. Retry this turn.'),
+    };
+    status = error.name === 'AbortError' ? t('Đã dừng lượt đang chạy.', 'The current run was stopped.')
+      : errors[error.message] || t('Chưa nhận được phản hồi. Hãy thử lại.', 'No response received. Try again.');
+  }
+
+  async function runRoom() {
+    if (active || !state.brief || completed()) return;
+    if (state.keyMode && !apiKey) {
+      status = t('Nhập lại API key để tiếp tục vòng AI.', 'Enter your API key again to resume the AI run.');
+      refresh();
+      return;
+    }
+    const run = { key: state.keyMode ? apiKey : '', controller: new AbortController(), channel: 'room', role: roles[state.next]?.id };
+    active = run;
+    let successful = false;
+    let stopped = false;
+    try {
+      for (; state.next < roles.length;) {
+        if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
+        const role = roles[state.next];
+        run.role = role.id;
+        status = role.name + t(' đang soạn bản nháp…', ' is drafting…');
+        refresh();
+        const result = await ask(role, state.brief, 'room', documentContext(), run);
+        if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
+        state.outputs[role.id] = { artifact: result.artifact, screens: result.screens || [] };
+        state.next += 1;
+        publish(state.room, { role: role.id, text: result.reply, target: roles[state.next]?.name || t('Bạn', 'You') });
+        if (!run.key) await new Promise((resolve) => setTimeout(resolve, 180));
+      }
+      successful = completed();
+    } catch (error) {
+      stopped = error.name === 'AbortError';
+      updateStatus(error);
+    } finally {
+      active = null;
+      if (successful && !stopped) status = t('Bản nháp đã sẵn sàng để bạn duyệt.', 'The draft is ready for your review.');
+      refresh();
+    }
+  }
+
+  async function direct(role, message, list) {
+    const run = { key: apiKey, controller: new AbortController(), channel: role.id, role: role.id };
+    active = run;
+    status = role.name + t(' đang trả lời…', ' is responding…');
+    refresh();
+    try {
+      const context = [
+        state.brief && ('Brief: ' + state.brief),
+        documentContext().slice(0, 5000),
+        list.slice(-5, -1).map((item) => item.role + ': ' + item.text).join('\n').slice(-1800),
+      ].filter(Boolean).join('\n\n');
+      const result = await ask(role, message, 'direct', context, run);
+      if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
+      publish(list, { role: role.id, text: [result.reply, result.artifact].filter(Boolean).join('\n\n') });
+      status = '';
+    } catch (error) {
+      updateStatus(error);
+    } finally {
+      active = null;
+      refresh();
+    }
+  }
+
+  window.renderProductAgents = () => {
+    const shell = el('div', '', 'agents-workspace');
+    const tabs = el('div', '', 'agent-channels');
+    const stages = el('ol', '', 'agent-stages');
+    const transcript = el('div', '', 'agent-transcript');
+    transcript.setAttribute('role', 'log');
+    transcript.setAttribute('aria-label', t('Tin nhắn', 'Messages'));
+    transcript.tabIndex = 0;
+    const context = el('div', '', 'agent-thread-heading');
+    const connector = el('details', '', 'agent-connector');
+    const mode = el('summary');
+    const key = el('input');
+    key.type = 'password';
+    key.autocomplete = 'off';
+    key.autocapitalize = 'off';
+    key.spellcheck = false;
+    key.placeholder = 'sk-…';
+    key.value = apiKey;
+    key.setAttribute('aria-label', 'OpenAI API key');
+    key.addEventListener('input', () => { apiKey = key.value.trim(); updateMode(); });
+    const clearKey = button(t('Xóa key', 'Clear key'), () => {
+      key.value = '';
+      apiKey = '';
+      updateMode();
+    });
+    const updateMode = () => {
+      mode.textContent = apiKey ? t('OpenAI · đã nhập key', 'OpenAI · key entered') : t('Chế độ mẫu · Kết nối AI', 'Sample mode · Connect AI');
+      clearKey.disabled = !apiKey;
+    };
+    updateMode();
+    const disclosure = el('p', t(
+      'Dùng API key của bạn để gửi brief và ngữ cảnh tới OpenAI qua máy chủ của Base. Key chỉ dùng trong phiên trang này. Nếu để trống, Base dùng nội dung mẫu.',
+      'Use your API key to send the brief and context to OpenAI through the Base server. The key is held only for this page session. Leave blank for sample responses.'
+    ), 'base-muted');
+    const credentials = el('div', '', 'agent-credentials');
+    credentials.append(key, clearKey);
+    connector.append(mode, disclosure, credentials);
+    const outcomes = el('aside', '', 'agent-outcomes');
+    const form = el('form', '', 'agent-compose');
+    const input = el('textarea');
+    input.rows = 3;
+    input.maxLength = 3000;
+    input.required = true;
+    input.value = drafts[selected] || '';
+    input.addEventListener('input', () => { drafts[selected] = input.value; });
+    const formActions = el('div', '', 'agent-compose-actions');
+    const notice = el('span', '', 'base-muted');
+    notice.setAttribute('role', 'status');
+    const send = el('button', '', 'btn btn-primary');
+    send.type = 'submit';
+    const sample = button(t('Dùng brief mẫu', 'Use sample brief'), () => {
+      input.value = t(
+        'Duyệt đề xuất tính năng cho đội Product. PM tạo đề xuất, PO xem lý do và ưu tiên, sau đó duyệt hoặc yêu cầu bổ sung. MVP cần danh sách, chi tiết và lịch sử quyết định.',
+        'Approve feature requests within the Product team. PMs create a request, POs review rationale and priority, then approve or ask for more context. MVP needs a list, details and decision history.'
+      );
+      drafts[selected] = input.value;
+      input.focus();
+    });
+    const stop = button(t('Dừng', 'Stop'), () => active?.controller.abort());
+    const resume = button(t('Tiếp tục vòng', 'Resume round'), () => { void runRoom(); });
+    formActions.append(sample, resume, stop, send);
+    form.append(input, formActions, notice);
+
+    const channels = [{ id: 'room', name: t('Phòng Agent', 'Agent room'), task: [t('Trao đổi chung theo lượt', 'Sequential team discussion')] }, ...roles];
+    channels.forEach((channel) => {
+      const tab = button(channel.name, () => {
+        selected = channel.id;
+        input.value = drafts[selected] || '';
+        refresh();
+      }, 'agent-channel');
+      tab.dataset.channel = channel.id;
+      if (channel.id !== 'room') tab.prepend(avatar(channel));
+      tabs.append(tab);
+    });
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', t('Kênh trao đổi', 'Conversation channels'));
+
+    function renderMessage(message) {
+      const role = roles.find((item) => item.id === message.role);
+      const entry = el('article', '', 'agent-message');
+      const detail = el('div');
+      const byline = el('div', '', 'agent-byline');
+      byline.append(el('strong', role?.name || t('Bạn', 'You')));
+      if (message.target) byline.append(el('span', '→ ' + message.target));
+      detail.append(byline, el('p', message.text));
+      entry.append(avatar(role), detail);
+      return entry;
+    }
+
+    function wireframe(screens) {
+      const section = el('section', '', 'agent-wireframes');
+      section.append(el('h4', t('Xem wireframe', 'Wireframe preview')));
+      const picker = el('div', '', 'agent-screen-picker');
+      const screen = screens[Math.min(screenIndex, screens.length - 1)];
+      screens.forEach((item, index) => {
+        const choice = button(String(index + 1), () => {
+          screenIndex = index;
+          renderOutcomes();
+        }, 'agent-screen-option');
+        choice.setAttribute('aria-label', item.title);
+        choice.setAttribute('aria-pressed', String(item === screen));
+        picker.append(choice);
+      });
+      const mock = el('div', '', 'agent-wireframe');
+      mock.append(el('strong', screen.title), el('p', screen.description));
+      screen.fields.forEach((field) => mock.append(el('div', field, 'agent-wire-field')));
+      const actions = el('div', '', 'agent-wire-actions');
+      screen.actions.forEach((action) => actions.append(el('span', action)));
+      mock.append(actions);
+      section.append(picker, mock);
+      return section;
+    }
+
+    function renderOutcomes() {
+      outcomes.replaceChildren(el('h3', t('Đầu ra tính năng', 'Feature outputs')));
+      if (!state.brief) {
+        outcomes.append(el('p', t('Gửi brief trong phòng để có tài liệu và wireframe.', 'Send a brief in the room to get documents and wireframes.'), 'base-muted'));
+        return;
+      }
+      outcomes.append(el('p', state.keyMode ? t('Bản nháp AI · Cần duyệt', 'AI draft · Review required') : t('Bản nháp minh họa', 'Sample draft'), 'base-muted'));
+      const details = el('div', '', 'agent-artifacts');
+      roles.forEach((role) => {
+        const output = state.outputs[role.id];
+        if (!output) return;
+        const artifact = el('details');
+        artifact.append(el('summary', t(...role.label)), el('pre', output.artifact));
+        details.append(artifact);
+      });
+      outcomes.append(details);
+      if (state.outputs.ux?.screens?.length) outcomes.append(wireframe(state.outputs.ux.screens));
+      if (completed()) {
+        outcomes.append(button(t('Tải bàn giao (.md)', 'Download handoff (.md)'), () => {
+          const title = state.keyMode ? t('Bản nháp AI', 'AI draft') : t('Bản nháp minh họa', 'Sample draft');
+          const sections = roles.map((role) => '## ' + t(...role.label) + '\n\n' + state.outputs[role.id].artifact);
+          const screens = state.outputs.ux.screens.map((screen) => [
+            '### ' + screen.title,
+            screen.description,
+            '- ' + t('Trường', 'Fields') + ' · ' + screen.fields.join(', '),
+            '- ' + t('Hành động', 'Actions') + ' · ' + screen.actions.join(', '),
+          ].join('\n'));
+          if (screens.length) sections.push('## ' + t('Màn hình', 'Screens') + '\n\n' + screens.join('\n\n'));
+          download('# ' + title + '\n\n' + state.brief + '\n\n' + sections.join('\n\n'), 'handoff');
+        }));
+      }
+    }
+
+    refresh = () => {
+      const room = selected === 'room';
+      const channel = channels.find((item) => item.id === selected);
+      for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab.dataset.channel === selected));
+      context.replaceChildren(el('h3', channel.name), el('p', room ? channel.task[0] : t(...channel.task), 'base-muted'));
+      const messages = messageList(selected);
+      transcript.replaceChildren(...messages.map(renderMessage));
+      if (!messages.length) transcript.append(el('p', room ? t('Gửi brief để PM/PO, UX/UI, Tech Lead và QA trao đổi theo lượt.', 'Send a brief for PM/PO, UX/UI, Tech Lead and QA to work through in turn.')
+        : t('Hỏi riêng agent này về một quyết định hoặc đầu ra cần làm rõ.', 'Ask this agent directly about a decision or an output.'), 'agent-empty base-muted'));
+      transcript.scrollTop = transcript.scrollHeight;
+      input.placeholder = room ? t('Mô tả tính năng, người dùng và mục tiêu…', 'Describe the feature, users and goal…')
+        : t('Nhắn riêng cho ', 'Message ') + channel.name + '…';
+      input.setAttribute('aria-label', input.placeholder);
+      send.textContent = room ? t('Chạy vòng trao đổi', 'Start discussion') : t('Gửi', 'Send');
+      send.disabled = Boolean(active);
+      sample.hidden = !room || Boolean(active);
+      stop.hidden = !active || active.channel !== selected;
+      resume.hidden = !room || Boolean(active) || !state.brief || completed();
+      notice.textContent = status;
+      stages.replaceChildren(...roles.map((role, index) => {
+        const stage = el('li');
+        stage.dataset.state = active?.channel === 'room' && active.role === role.id ? 'running'
+          : state.outputs[role.id] ? 'done' : 'waiting';
+        const label = el('span');
+        label.append(el('strong', role.name), el('small', t(...role.label)));
+        stage.append(el('span', String(index + 1), 'agent-stage-number'), label);
+        if (stage.dataset.state === 'running') stage.setAttribute('aria-current', 'step');
+        return stage;
+      }));
+      renderOutcomes();
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message || active) return;
+      const list = messageList(selected);
+      publish(list, { role: 'user', text: message });
+      input.value = '';
+      delete drafts[selected];
+      if (selected !== 'room') {
+        void direct(roles.find((role) => role.id === selected), message, list);
+        return;
+      }
+      Object.assign(state, { brief: message, outputs: {}, next: 0, keyMode: Boolean(apiKey) });
+      screenIndex = 0;
+      save();
+      void runRoom();
+    });
+    const thread = el('section', '', 'agent-thread');
+    thread.append(context, transcript, form);
+    const columns = el('div', '', 'agent-columns');
+    columns.append(thread, outcomes);
+    shell.append(connector, stages, tabs, columns);
+    refresh();
+    return shell;
+  };
+})();

@@ -545,7 +545,7 @@
     return grid('workspace-content', controls, grid('workspace-tools', filters), content);
   }
 
-  const views = { overview, tasks: taskView, goals, sprints: sprintView, products: productView, roadmap: roadmapView };
+  const views = { overview, agents: window.renderProductAgents, tasks: taskView, goals, sprints: sprintView, products: productView, roadmap: roadmapView };
   function route() {
     const [requested, query] = location.hash.slice(1).split('?');
     const page = links.find((link) => link.hash === '#' + requested) || links[0];
@@ -560,7 +560,7 @@
     const isImport = page.hash === '#import';
     upload.hidden = !isImport;
     view.hidden = isImport;
-    demoFlag.hidden = isImport;
+    demoFlag.hidden = isImport || page.hash === '#agents';
     if (!isImport) {
       const title = el('h2', page.textContent, 'workspace-title');
       title.id = 'base-view-title';
