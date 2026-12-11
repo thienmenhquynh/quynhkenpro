@@ -321,17 +321,45 @@
     const credentials = el('div', '', 'agent-credentials');
     credentials.append(key, clearKey);
     connector.append(mode, disclosure, credentials);
-    const handoff = el('details', '', 'agent-handoff');
-    handoff.append(el('summary', t('Tiến độ và đầu ra', 'Progress and outputs')));
-    const outcomes = el('section', '', 'agent-outcomes');
-    handoff.append(stages, outcomes);
+    const handoff = el('dialog', '', 'agent-handoff');
+    const handoffTitle = el('h3', t('Tiến độ và đầu ra', 'Progress and outputs'));
+    handoffTitle.id = 'agent-handoff-title';
+    handoff.setAttribute('aria-labelledby', handoffTitle.id);
+    const progress = el('span', '', 'agent-progress-count');
+    const showHandoff = button(t('Tiến độ và đầu ra', 'Progress and outputs'), () => handoff.showModal(), 'btn btn-secondary agent-handoff-trigger');
+    showHandoff.setAttribute('aria-haspopup', 'dialog');
+    showHandoff.append(progress);
+    const closeHandoff = button(t('Đóng', 'Close'), () => handoff.close());
+    const handoffHeader = el('header', '', 'agent-handoff-header');
+    handoffHeader.append(handoffTitle, closeHandoff);
+    const outcomes = el('div', '', 'agent-outcomes');
+    const handoffBody = el('div', '', 'agent-handoff-body');
+    handoffBody.append(stages, outcomes);
+    handoff.append(handoffHeader, handoffBody);
+    handoff.addEventListener('close', () => showHandoff.focus({ preventScroll: true }));
+    let renderedChannel = '';
+    const scrollPositions = {};
+    let pinToLatest = false;
+    const nearLatest = () => transcript.scrollHeight - transcript.clientHeight - transcript.scrollTop < 32;
+    const latest = button(t('Tin nhắn mới nhất ↓', 'Latest messages ↓'), () => {
+      transcript.scrollTop = transcript.scrollHeight;
+      transcript.focus({ preventScroll: true });
+    }, 'btn btn-secondary agent-latest');
+    transcript.addEventListener('scroll', () => { latest.hidden = nearLatest(); });
+    const timeline = el('div', '', 'agent-timeline');
+    timeline.append(transcript, latest);
     const form = el('form', '', 'agent-compose');
     const input = el('textarea');
-    input.rows = 2;
+    input.rows = 1;
     input.maxLength = 3000;
     input.required = true;
     input.value = drafts[selected] || '';
+    function fitComposer() {
+      input.style.blockSize = 'auto';
+      input.style.blockSize = Math.min(input.scrollHeight + 2, 96) + 'px';
+    }
     input.addEventListener('input', () => {
+      fitComposer();
       drafts[selected] = input.value;
       if (selected === 'room') mentions.open = input.value === '@';
     });
@@ -350,6 +378,7 @@
       exampleButtons.append(button(example.name, () => {
         input.value = example.brief;
         drafts.room = input.value;
+        fitComposer();
         input.focus();
       }));
     });
@@ -366,6 +395,7 @@
         input.value = ('@' + role.id + ' ' + question).slice(0, input.maxLength);
         drafts.room = input.value;
         mentions.open = false;
+        fitComposer();
         input.focus();
         input.setSelectionRange(input.value.length, input.value.length);
       }));
@@ -393,7 +423,10 @@
         input.value = drafts[selected] || '';
         mentions.open = presets.open = false;
         refresh();
-        context.querySelector('h3')?.focus();
+        context.querySelector('h3')?.focus({ preventScroll: true });
+        const bounds = shell.getBoundingClientRect();
+        const navBottom = document.querySelector('#nav')?.getBoundingClientRect().bottom || 0;
+        if (bounds.bottom > window.innerHeight || bounds.top < navBottom) shell.scrollIntoView({ block: 'start' });
       }, 'agent-channel');
       tab.dataset.channel = channel.id;
       tab.setAttribute('aria-label', channel.name);
@@ -406,6 +439,27 @@
     tabs.setAttribute('aria-label', t('Kênh trao đổi', 'Conversation channels'));
     sidebar.append(el('h3', t('Đoạn chat', 'Chats')), tabs, connector);
 
+    function renderReply(text) {
+      const body = el('div');
+      let list;
+      for (const line of text.split('\n')) {
+        const bullet = /^[-*] (.+)$/.exec(line);
+        if (bullet) {
+          if (!list) {
+            list = el('ul');
+            body.append(list);
+          }
+          list.append(el('li', bullet[1]));
+          continue;
+        }
+        list = null;
+        if (!line.trim()) continue;
+        const heading = /^#{1,6} (.+)$/.exec(line);
+        body.append(heading ? el('strong', heading[1], 'agent-message-heading') : el('p', line));
+      }
+      return body;
+    }
+
     function renderMessage(message) {
       const role = steps.find((item) => item.id === message.role);
       const entry = el('article', '', 'agent-message');
@@ -415,7 +469,7 @@
       byline.append(el('strong', role?.name || t('Bạn', 'You')));
       if (message.role === 'review') byline.append(el('span', t('Phản hồi QA', 'QA follow-up')));
       if (message.target) byline.append(el('span', '→ ' + message.target));
-      detail.append(byline, el('p', message.text));
+      detail.append(byline, role ? renderReply(message.text) : el('p', message.text));
       if (message.time) {
         const date = new Date(message.time);
         const time = el('time', date.toLocaleTimeString(t('vi-VN', 'en'), { hour: '2-digit', minute: '2-digit' }));
@@ -450,7 +504,12 @@
       return section;
     }
 
+    let renderedArtifacts = '';
     function renderOutcomes() {
+      const signature = JSON.stringify([state.brief, state.keyMode, state.outputs, screenIndex]);
+      if (signature === renderedArtifacts) return;
+      renderedArtifacts = signature;
+      const openArtifacts = new Set([...outcomes.querySelectorAll('details[open]')].map((item) => item.dataset.role));
       outcomes.replaceChildren(el('h3', t('Đầu ra tính năng', 'Feature outputs')));
       if (!state.brief) {
         outcomes.append(el('p', t('Gửi brief trong phòng để có tài liệu và wireframe.', 'Send a brief in the room to get documents and wireframes.'), 'base-muted'));
@@ -462,6 +521,8 @@
         const output = state.outputs[role.id];
         if (!output) return;
         const artifact = el('details');
+        artifact.dataset.role = role.id;
+        artifact.open = openArtifacts.has(role.id);
         artifact.append(el('summary', t(...role.label)), el('pre', output.artifact));
         details.append(artifact);
       });
@@ -493,11 +554,18 @@
         tab.setAttribute('aria-pressed', String(item.id === selected));
         tab.querySelector('small').textContent = messages?.at(-1)?.text || t(...item.task);
       }
-      const name = el('h3', channel.name);
-      name.tabIndex = -1;
-      const heading = el('div');
-      heading.append(name, el('p', t(...channel.task), 'base-muted'));
-      context.replaceChildren(back, avatar(channel), heading);
+      const switched = renderedChannel !== selected;
+      if (switched) {
+        if (renderedChannel) scrollPositions[renderedChannel] = transcript.scrollTop;
+        const name = el('h3', channel.name);
+        name.tabIndex = -1;
+        const heading = el('div', '', 'agent-heading-label');
+        heading.append(name, el('p', t(...channel.task), 'base-muted'));
+        context.replaceChildren(back, avatar(channel), heading, showHandoff);
+        renderedChannel = selected;
+      }
+      const follow = pinToLatest || (!switched && nearLatest());
+      const top = switched ? scrollPositions[selected] : transcript.scrollTop;
       const messages = messageList(selected);
       transcript.replaceChildren(...messages.map(renderMessage));
       if (!messages.length) transcript.append(el('p', room ? t('Gõ @ để hỏi một agent hoặc chọn Chạy vòng trao đổi để gửi brief cho cả nhóm.', 'Type @ to ask one agent or choose Start discussion to send a brief to the team.')
@@ -508,13 +576,19 @@
         pending.classList.add('agent-message-pending');
         transcript.append(pending);
       }
-      transcript.scrollTop = transcript.scrollHeight;
-      input.placeholder = room ? t('Nhắn trong phòng… (PM/PO trả lời mặc định)', 'Message the room… (PM/PO replies by default)')
-        : t('Nhắn riêng cho ', 'Message ') + channel.name + '…';
-      input.setAttribute('aria-label', input.placeholder);
+      transcript.scrollTop = follow || top === undefined ? transcript.scrollHeight : top;
+      latest.hidden = nearLatest();
+      pinToLatest = false;
+      input.placeholder = t('Nhập tin nhắn…', 'Write a message…');
+      input.setAttribute('aria-label', room ? t('Nhắn trong phòng (PM/PO trả lời mặc định)', 'Message the room (PM/PO replies by default)')
+        : t('Nhắn riêng cho ', 'Message ') + channel.name);
       send.disabled = runRound.disabled = Boolean(active);
       mentions.hidden = presets.hidden = runRound.hidden = !room;
-      handoff.hidden = !room;
+      showHandoff.hidden = !room;
+      const total = roomSteps().length;
+      const done = roomSteps().filter((role) => state.outputs[role.id]).length;
+      progress.textContent = state.brief ? done + '/' + total : '';
+      progress.hidden = !state.brief;
       stop.hidden = !active || active.channel !== selected;
       resume.hidden = !room || Boolean(active) || !state.brief || completed();
       notice.textContent = statusChannel === selected ? status : '';
@@ -532,6 +606,7 @@
         return stage;
       }));
       renderOutcomes();
+      fitComposer();
     };
 
     form.addEventListener('submit', (event) => {
@@ -546,6 +621,7 @@
         statusChannel = selected;
         status = t('Nhập câu hỏi sau tên agent.', 'Enter a question after the agent name.');
         notice.textContent = status;
+        fitComposer();
         input.focus();
         return;
       }
@@ -555,19 +631,35 @@
       input.value = '';
       delete drafts[selected];
       mentions.open = presets.open = false;
+      pinToLatest = true;
+      fitComposer();
       if (!automation) {
+        input.focus({ preventScroll: true });
         void direct(role, question, list, selected);
         return;
       }
-      handoff.open = true;
       Object.assign(state, { brief: message, outputs: {}, next: 0, keyMode: Boolean(apiKey), reviewEnabled: true });
       screenIndex = 0;
       save();
       void runRoom();
     });
-    const thread = el('section', '', 'agent-thread');
-    thread.append(context, handoff, transcript, form);
-    shell.append(sidebar, thread);
+    const thread = el('div', '', 'agent-thread');
+    thread.append(context, timeline, form);
+    shell.append(sidebar, thread, handoff);
+    function fitWorkspace() {
+      if (!shell.isConnected) return;
+      const top = Math.round(shell.getBoundingClientRect().top + window.scrollY);
+      shell.style.setProperty('--agent-workspace-top', top + 'px');
+    }
+    requestAnimationFrame(() => {
+      if (!shell.isConnected) return;
+      fitWorkspace();
+      const observer = new ResizeObserver(() => {
+        if (shell.isConnected) fitWorkspace();
+        else observer.disconnect();
+      });
+      observer.observe(shell);
+    });
     refresh();
     return shell;
   };
