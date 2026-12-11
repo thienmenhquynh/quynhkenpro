@@ -14,6 +14,9 @@
   border-radius: var(--radius-xl);
   background: var(--card);
 }
+.agents-workspace[data-details-open="true"] {
+  grid-template-columns: minmax(176px, 220px) minmax(0, 1fr) clamp(272px, 26cqw, 360px);
+}
 .agent-sidebar { min-width: 0; min-height: 0; padding: 12px 10px; overflow-y: auto; border-inline-end: 1px solid var(--border); }
 .agent-sidebar h3 { margin: 0 8px 8px; }
 .agents-workspace [hidden] { display: none !important; }
@@ -126,6 +129,11 @@
   min-width: 44px;
   padding: 0;
 }
+.agent-header-icon[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+}
 .agent-header-icon svg { width: 19px; height: 19px; }
 .agent-header-icon[data-key-entered="true"]::after {
   content: '';
@@ -161,6 +169,20 @@
   background: var(--card);
 }
 .agent-handoff-header h3 { margin: 0; }
+.agent-chat-detail {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-inline-start: 1px solid var(--border);
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+  background: var(--card);
+}
+.agent-chat-detail .agent-handoff-header { position: static; }
+.agent-detail-back { display: none; }
+.agent-details-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .agent-chat-info { display: flex; gap: 10px; padding: 14px; border-bottom: 1px solid var(--border); }
 .agent-chat-info p { margin: 3px 0 0; font-size: 13px; }
 .agent-chat-documents { padding: 0 14px 14px; }
@@ -168,11 +190,13 @@
 .agent-chat-documents .btn { margin-top: 8px; }
 .agent-handoff-body {
   display: grid;
-  grid-template-columns: minmax(170px, .7fr) minmax(0, 1.3fr);
-  gap: 14px;
+  gap: 12px;
   padding: 14px;
+  border-bottom: 1px solid var(--border);
 }
-.agent-handoff .agent-stages { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.agent-detail-progress summary { cursor: pointer; font-weight: 600; }
+.agent-detail-progress .agent-stages { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+.agent-chat-detail :is(p, summary, strong) { overflow-wrap: anywhere; }
 .agent-outcomes { min-width: 0; }
 .agent-timeline { position: relative; min-height: 0; }
 .agent-transcript {
@@ -279,8 +303,19 @@
 .agent-wire-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .agent-wire-actions span { padding: 4px 8px; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-foreground); }
 
+@container (630px < width <= 900px) {
+  .agents-workspace[data-details-open="true"] { grid-template-columns: minmax(0, 1fr) minmax(252px, 40%); }
+  .agents-workspace[data-details-open="true"] .agent-sidebar { display: none; }
+}
+
 @container (max-width: 630px) {
-  .agents-workspace { grid-template-columns: minmax(0, 1fr); }
+  .agents-workspace, .agents-workspace[data-details-open="true"] { grid-template-columns: minmax(0, 1fr); }
+  .agents-workspace[data-details-open="true"] .agent-sidebar,
+  .agents-workspace[data-details-open="true"] .agent-thread { display: none; }
+  .agents-workspace[data-details-open="true"] .agent-chat-detail {
+    border-inline-start: 0;
+    border-radius: inherit;
+  }
   .agents-workspace[data-conversation-open="false"] { block-size: auto; }
   .agent-sidebar { border-inline-end: 0; }
   .agents-workspace[data-conversation-open="true"] .agent-sidebar,
@@ -291,9 +326,23 @@
   .agent-thread-heading .agent-avatar { display: none; }
   .agent-bubble { max-width: 88%; }
 }
-@media (max-width: 540px) {
-  .agent-handoff-body { grid-template-columns: minmax(0, 1fr); }
-  .agent-handoff .agent-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 650px) {
+  body:has(.agents-workspace[data-details-open="true"]) :is(#nav, footer),
+  .base-main:has(.agents-workspace[data-details-open="true"]) :is(.base-heading, .base-nav, .workspace-title) {
+    display: none;
+  }
+  .base-main.wrap:has(.agents-workspace[data-details-open="true"]) { padding: 0; }
+  .base-main:has(.agents-workspace[data-details-open="true"]) .base-layout { gap: 0; }
+  .agents-workspace[data-details-open="true"] {
+    block-size: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .agent-chat-detail .agent-handoff-header { justify-content: flex-start; }
+  .agent-detail-close { order: -1; }
+  .agent-detail-close svg { display: none; }
+  .agent-detail-back { display: inline; font-size: 20px; }
 }
 
 .agent-stages li[data-state="running"] { background: var(--accent); }
