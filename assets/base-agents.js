@@ -364,17 +364,66 @@
     closeDetail.append(detailBackIcon);
     const detailHeader = el('header', '', 'agent-handoff-header');
     detailHeader.append(detailTitle, closeDetail);
-    const detailScroll = el('div', '', 'agent-details-scroll');
+    const detailTabs = el('div', '', 'agent-detail-tabs');
+    detailTabs.setAttribute('role', 'tablist');
+    detailTabs.setAttribute('aria-label', detailTitle.textContent);
+
+    const detailSections = [
+      ['info', t('Thông tin', 'Info')],
+      ['documents', t('Tài liệu', 'Documents')],
+      ['wireframes', 'Wireframe'],
+    ].map(([id, label], index) => {
+      const tab = button(label, () => selectDetailTab(index), 'agent-detail-tab');
+      tab.id = 'agent-detail-tab-' + id;
+      tab.setAttribute('role', 'tab');
+      const panel = el('div', '', 'agent-details-scroll');
+      panel.id = 'agent-detail-panel-' + id;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      tab.setAttribute('aria-controls', panel.id);
+      return { tab, panel };
+    });
+    function selectDetailTab(index, focus = false) {
+      detailSections.forEach(({ tab, panel }, position) => {
+        const current = position === index;
+        tab.setAttribute('aria-selected', String(current));
+        tab.tabIndex = current ? 0 : -1;
+        panel.hidden = !current;
+        if (current && panel.dataset.resetScroll) {
+          panel.scrollTop = 0;
+          delete panel.dataset.resetScroll;
+        }
+      });
+      if (focus) detailSections[index].tab.focus({ preventScroll: true });
+    }
+    detailTabs.append(...detailSections.map(({ tab }) => tab));
+    detailTabs.addEventListener('keydown', (event) => {
+      const index = detailSections.findIndex(({ tab }) => tab === event.target);
+      if (index < 0) return;
+      const size = detailSections.length;
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % size;
+      else if (event.key === 'ArrowLeft') next = (index + size - 1) % size;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = size - 1;
+      else return;
+      event.preventDefault();
+      selectDetailTab(next, true);
+    });
+
+    const [infoSection, documentSection, wireframeSection] = detailSections.map(({ panel }) => panel);
     const chatInfo = el('div', '', 'agent-chat-info');
     const progressPanel = el('details', '', 'agent-detail-progress');
+    progressPanel.open = true;
     const progressTitle = el('summary');
     progressPanel.append(progressTitle, stages);
+    infoSection.append(chatInfo, progressPanel);
     const outcomes = el('div', '', 'agent-outcomes');
-    const handoffBody = el('div', '', 'agent-handoff-body');
-    handoffBody.append(progressPanel, outcomes);
     const chatDocuments = el('div', '', 'agent-chat-documents');
-    detailScroll.append(chatInfo, handoffBody, chatDocuments);
-    handoff.append(detailHeader, detailScroll);
+    documentSection.append(outcomes, chatDocuments);
+    handoff.append(detailHeader, detailTabs, ...detailSections.map(({ panel }) => panel));
+    selectDetailTab(0);
     let beforeDetails;
     function toggleDetails(open) {
       const position = transcript.clientHeight ? { top: transcript.scrollTop, latest: nearLatest() } : beforeDetails;
@@ -544,15 +593,14 @@
 
     function wireframe(screens) {
       const section = el('section', '', 'agent-wireframes');
-      section.append(el('h4', t('Xem wireframe', 'Wireframe preview')));
       const picker = el('div', '', 'agent-screen-picker');
       const screen = screens[Math.min(screenIndex, screens.length - 1)];
       screens.forEach((item, index) => {
-        const choice = button(String(index + 1), () => {
+        const choice = button(item.title, () => {
           screenIndex = index;
-          renderOutcomes();
+          renderWireframes(true);
+          wireframeSection.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
         }, 'agent-screen-option');
-        choice.setAttribute('aria-label', item.title);
         choice.setAttribute('aria-pressed', String(item === screen));
         picker.append(choice);
       });
@@ -564,6 +612,18 @@
       mock.append(actions);
       section.append(picker, mock);
       return section;
+    }
+
+    let renderedWireframes = '';
+    function renderWireframes(room) {
+      const screens = room ? state.outputs.ux?.screens : null;
+      const version = JSON.stringify([room, screens, screenIndex]);
+      if (version === renderedWireframes) return;
+      renderedWireframes = version;
+      wireframeSection.replaceChildren(screens?.length ? wireframe(screens) : el('p', room
+        ? t('Chưa có wireframe. Chạy vòng trao đổi để UX/UI tạo màn hình mẫu.', 'No wireframes yet. Start a discussion to generate previews.')
+        : t('Bạn có thể xem wireframe do UX/UI tạo trong Phòng Agent.', 'Open the Agent room to view wireframes generated by UX/UI.'),
+      'base-muted agent-detail-empty'));
     }
 
     let detailsVersion = '';
@@ -599,7 +659,7 @@
 
     let renderedArtifacts = '';
     function renderOutcomes() {
-      const signature = JSON.stringify([state.brief, state.keyMode, state.outputs, screenIndex]);
+      const signature = JSON.stringify([state.brief, state.keyMode, state.outputs]);
       if (signature === renderedArtifacts) return;
       renderedArtifacts = signature;
       const openArtifacts = new Set([...outcomes.querySelectorAll('details[open]')].map((item) => item.dataset.role));
@@ -620,9 +680,8 @@
         details.append(artifact);
       });
       outcomes.append(details);
-      if (state.outputs.ux?.screens?.length) outcomes.append(wireframe(state.outputs.ux.screens));
       if (completed()) {
-        outcomes.append(button(t('Tải bàn giao (.md)', 'Download handoff (.md)'), () => {
+        outcomes.insertBefore(button(t('Tải bàn giao (.md)', 'Download handoff (.md)'), () => {
           const title = state.keyMode ? t('Bản nháp AI', 'AI draft') : t('Bản nháp minh họa', 'Sample draft');
           const sections = roomSteps().map((role) => '## ' + t(...role.label) + '\n\n' + state.outputs[role.id].artifact);
           const screens = state.outputs.ux.screens.map((screen) => [
@@ -633,7 +692,7 @@
           ].join('\n'));
           if (screens.length) sections.push('## ' + t('Màn hình', 'Screens') + '\n\n' + screens.join('\n\n'));
           download('# ' + title + '\n\n' + state.brief + '\n\n' + sections.join('\n\n'), 'handoff');
-        }));
+        }), details);
       }
     }
 
@@ -649,7 +708,9 @@
       }
       const switched = renderedChannel !== selected;
       if (switched) {
-        detailScroll.scrollTop = 0;
+        detailSections.forEach(({ panel }) => { panel.dataset.resetScroll = 'true'; });
+        selectDetailTab(0);
+        progressPanel.open = true;
         if (renderedChannel) scrollPositions[renderedChannel] = transcript.scrollTop;
         const name = el('h3', channel.name);
         name.tabIndex = -1;
@@ -680,7 +741,7 @@
         : t('Nhắn riêng cho ', 'Message ') + channel.name);
       send.disabled = runRound.disabled = Boolean(active);
       mentions.hidden = presets.hidden = runRound.hidden = !room;
-      handoffBody.hidden = !room || !state.brief;
+      progressPanel.hidden = outcomes.hidden = !room || !state.brief;
       stop.hidden = !active || active.channel !== selected;
       resume.hidden = !room || Boolean(active) || !state.brief || completed();
       notice.textContent = statusChannel === selected ? status : '';
@@ -700,6 +761,7 @@
         return stage;
       }));
       renderOutcomes();
+      renderWireframes(room);
       renderChatDetails(channel, messages);
       fitComposer();
     };
