@@ -10,6 +10,10 @@
   const states = ['new', 'ongoing', 'ready', 'done'];
   const colors = { new: 'var(--chart-3)', ongoing: 'var(--chart-4)', ready: 'var(--chart-5)', done: 'var(--chart-1)' };
   const divisions = ['development', 'product'];
+  const priorities = ['P1', 'P2', 'P3'];
+  const openTask = (row) => row.status !== 'done';
+  const matchesStatus = (value, status) => !value || (value === 'open' ? status !== 'done' : status === value);
+  const searchKey = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd');
   const statusName = (key) => ({
     new: translate('Chưa bắt đầu', 'Not started'),
     ongoing: translate('Đang thực hiện', 'In progress'),
@@ -51,7 +55,7 @@
     owner: (epic.owner + k - 1) % 6 + 1,
     points: [3, 5, 8][(i + j + k) % 3],
     status: i === 3 ? (j === 0 ? 'done' : 'ready') : states[i === 5 ? 0 : Math.min(3, (i + j + k) % 5)],
-    priority: ['P1', 'P2', 'P3'][(i + j) % 3],
+    priority: priorities[(i + j) % 3],
     start: epic.start + j + k,
     end: epic.end,
     bug: i < 5 && j === 1 && k === 2,
@@ -225,11 +229,12 @@
     return toolbar;
   }
 
-  function filterControl(label, choices, onChange) {
+  function filterControl(label, choices, onChange, selected = '') {
     const field = el('label', label, 'workspace-field');
     const select = el('select');
     select.setAttribute('aria-label', label);
     select.append(...choices.map(([key, title]) => new Option(title, key)));
+    select.value = selected;
     select.addEventListener('change', () => onChange(select.value));
     field.append(select);
     return field;
@@ -273,6 +278,7 @@
   }
 
   function storyStatus(rows) {
+    if (!rows.length) return 'new';
     if (rows.every((row) => row.status === 'done')) return 'done';
     if (rows.every((row) => row.status === 'new')) return 'new';
     if (rows.every((row) => row.status === 'done' || row.status === 'ready')) return 'ready';
@@ -299,12 +305,26 @@
           row.append(el('span', memberName(owner)), el('strong', number(score)));
           ranking.append(row);
         });
+      const actions = el('ul', '', 'workspace-actions');
+      [
+        [translate('Việc P1 chưa đóng', 'Open P1 tasks'), rows.filter((row) => openTask(row) && row.priority === 'P1').length, { status: 'open', priority: 'P1' }],
+        [translate('Bug đang mở', 'Open bugs'), bugs.filter(openTask).length, { view: 'bugs', status: 'open' }],
+        [translate('Việc sẵn sàng demo', 'Tasks ready for demo'), rows.filter((row) => row.status === 'ready').length, { status: 'ready' }],
+      ].forEach(([label, count, options]) => {
+        const item = el('li');
+        const link = el('a', label);
+        link.href = '#tasks?' + new URLSearchParams(division ? { ...options, team: division } : options);
+        link.append(el('strong', number(count)));
+        item.append(link);
+        actions.append(item);
+      });
       const countSeries = [[translate('Số bug', 'Bugs'), 'var(--chart-2)']];
       const pointSeries = [[translate('Điểm', 'Points'), 'var(--chart-1)']];
       const storyDonut = (entries) => donut(states.map((state) => [
         statusName(state), colors[state], entries.filter(([, items]) => storyStatus(items) === state).length,
       ]));
       content.replaceChildren(
+        panel(translate('Cần theo dõi trong sprint', 'Sprint follow-up'), actions),
         grid('workspace-kpis',
           metric('User stories', storiesInSprint.length),
           metric(translate('User story phát triển', 'Development stories'), storyProgress(storiesFor('development')), storiesFor('development').length || undefined),
@@ -316,7 +336,7 @@
           panel(translate('Xếp hạng theo điểm hoàn thành', 'Ranking by completed points'), ranking),
           panel('Sprint Demo', grid('workspace-demo-date', el('strong', formatDate(11)), el('span', translate('Ngày demo minh họa', 'Sample demo date')))),
           panel(translate('Theo dõi bug', 'Bug tracker'), legend([
-            [translate('Bug mở', 'Open bugs'), 'var(--chart-2)', bugs.filter((row) => row.status !== 'done').length],
+            [translate('Bug mở', 'Open bugs'), 'var(--chart-2)', bugs.filter(openTask).length],
             [translate('Bug mở lại từ 2 lần', 'Reopened at least twice'), 'var(--chart-4)', bugs.filter((row) => row.reopened >= 2).length],
             [translate('Chưa phân công', 'Unassigned'), 'var(--chart-3)', bugs.filter((row) => !row.owner).length],
           ]))),
@@ -354,15 +374,17 @@
         panel(translate('Công việc theo Epic', 'Tasks by epic'), bars(byEpic.map(([id, rows]) => [id, [rows.length]]), countSeries))));
   }
 
-  function taskView() {
+  function taskView(params) {
     const canvas = el('div', '', 'workspace-content');
-    let mode = 'active';
-    let status = '';
     let term = '';
     const choices = [
       ['active', translate('Sprint hiện tại', 'Active sprint')], ['stories', 'User stories'], ['gantt', 'Gantt'],
       ['bugs', 'Bugs'], ['kanban', 'Kanban'], ['chronic', translate('Bug tái phát', 'Chronic bugs')], ['backlog', 'Backlog'],
     ];
+    let mode = choices.some(([key]) => key === params.get('view')) ? params.get('view') : 'active';
+    let status = [...states, 'open'].includes(params.get('status')) ? params.get('status') : '';
+    let priority = priorities.includes(params.get('priority')) ? params.get('priority') : '';
+    let team = divisions.includes(params.get('team')) ? params.get('team') : '';
     const headers = [
       translate('Công việc', 'Task'), translate('Điểm', 'Points'), translate('Phụ trách', 'Assignee'), 'ID',
       translate('Ưu tiên', 'Priority'), translate('Trạng thái', 'Status'), 'Epic', translate('Bắt đầu', 'Start'), translate('Kết thúc', 'End'),
@@ -370,13 +392,35 @@
     const taskTitle = (row) => row.bug ? translate('Sửa lỗi khi kiểm thử', 'Fix issue found in testing') : translate(...row.title);
     const taskRows = (rows) => rows.map((row) =>
       [taskTitle(row), row.points, memberName(row.owner), row.id, row.priority, chip(row.status), row.epic.id, formatDate(row.start), formatDate(row.end)]);
+    function updateView() {
+      const options = new URLSearchParams();
+      if (mode !== 'active') options.set('view', mode);
+      if (status) options.set('status', status);
+      if (priority) options.set('priority', priority);
+      if (team) options.set('team', team);
+      history.replaceState(history.state, '', '#tasks' + (options.size ? '?' + options : ''));
+      render();
+    }
     function render() {
       const source = mode === 'backlog' ? tasks.filter((row) => row.epic.start >= 14) : active;
-      const rows = source.filter((row) =>
-        (!status || row.status === status) &&
-        (mode !== 'bugs' || row.bug) && (mode !== 'chronic' || row.reopened >= 2) &&
-        [row.id, row.epic.id, taskTitle(row), memberName(row.owner), translate(...row.epic.title), translate(...stories[row.story])]
-          .some((field) => field.toLocaleLowerCase(document.documentElement.lang).includes(term)));
+      const matches = (row) => (!priority || row.priority === priority) &&
+        (!term || [row.id, row.epic.id, taskTitle(row), memberName(row.owner), translate(...row.epic.title),
+          translate(...stories[row.story]), products.find((product) => product.code === row.epic.product)?.name || '']
+          .some((field) => searchKey(field).includes(term)));
+      const teamTasks = source.filter((row) => !team || row.epic.division === team);
+      const rows = teamTasks.filter((row) => matchesStatus(status, row.status) &&
+        (mode !== 'bugs' || row.bug) && (mode !== 'chronic' || row.reopened >= 2) && matches(row));
+      if (mode === 'stories') {
+        const storiesByEpic = groupBy(storyGroups(teamTasks)
+          .filter(([, items]) => matchesStatus(status, storyStatus(items)) && items.some(matches)),
+        ([, items]) => items[0].epic);
+        canvas.replaceChildren(...(storiesByEpic.length ? storiesByEpic.map(([epic, entries]) =>
+          group(epic.id + ' · ' + translate(...epic.title), entries.length, table(
+            ['User story', translate('Công việc', 'Tasks'), translate('Điểm', 'Points'), translate('Trạng thái', 'Status')],
+            entries.map(([, items]) => [translate(...stories[items[0].story]), items.length, pointTotal(items), chip(storyStatus(items))])
+          ))) : [empty()]));
+        return;
+      }
       if (mode === 'gantt') {
         canvas.replaceChildren(timeline(rows.map((row) => ({ ...row, title: row.id + ' · ' + taskTitle(row) })), 0, 14, 3));
         return;
@@ -400,33 +444,33 @@
           ...groupBy(entries, (row) => row.epic.id).map(([id, workItems]) => {
             const storiesForEpic = storyGroups(workItems);
             const label = id + ' · ' + translate(...workItems[0].epic.title);
-            const content = mode === 'stories'
-              ? table(['User story', translate('Công việc', 'Tasks'), translate('Điểm', 'Points'), translate('Trạng thái', 'Status')],
-                storiesForEpic.map(([, items]) => [translate(...stories[items[0].story]), items.length, pointTotal(items), chip(storyStatus(items))]))
-              : grid('workspace-nested', ...storiesForEpic.map(([, items]) =>
-                group(translate(...stories[items[0].story]), items.length, table(headers, taskRows(items)))));
+            const content = grid('workspace-nested', ...storiesForEpic.map(([, items]) =>
+              group(translate(...stories[items[0].story]), items.length, table(headers, taskRows(items)))));
             return group(label, workItems.length, content);
           })))) : [empty()]));
     }
     const input = el('input');
     input.type = 'search';
-    input.placeholder = translate('Tên, Epic hoặc người phụ trách', 'Title, epic, or assignee');
+    input.placeholder = translate('Tên, mã, sản phẩm, người phụ trách', 'Title, ID, product, or assignee');
     input.addEventListener('input', () => {
-      term = input.value.trim().toLocaleLowerCase(document.documentElement.lang);
+      term = searchKey(input.value.trim());
       render();
     });
     const search = el('label', translate('Tìm công việc', 'Find tasks'), 'workspace-field');
     search.append(input);
-    const filter = filterControl(translate('Trạng thái', 'Status'), [['', translate('Tất cả trạng thái', 'All statuses')], ...states.map((state) => [state, statusName(state)])], (value) => {
-      status = value;
-      render();
-    });
-    const options = sectionControls(choices, mode, (value) => {
-      mode = value;
-      render();
-    });
+    const statusFilter = filterControl(translate('Trạng thái', 'Status'),
+      [['', translate('Tất cả trạng thái', 'All statuses')], ['open', translate('Chưa đóng', 'Open')], ...states.map((state) => [state, statusName(state)])],
+      (value) => { status = value; updateView(); }, status);
+    const priorityFilter = filterControl(translate('Ưu tiên', 'Priority'),
+      [['', translate('Tất cả mức ưu tiên', 'All priorities')], ...priorities.map((key) => [key, key])],
+      (value) => { priority = value; updateView(); }, priority);
+    const teamFilter = filterControl(translate('Nhóm', 'Team'),
+      [['', translate('Tất cả nhóm', 'All teams')], ...divisions.map((key) => [key, divisionName(key)])],
+      (value) => { team = value; updateView(); }, team);
+    const options = sectionControls(choices, mode, (value) => { mode = value; updateView(); });
     render();
-    return grid('workspace-content', options, grid('workspace-tools', search, filter), canvas);
+    return grid('workspace-content', options, grid('workspace-tools', search, statusFilter, priorityFilter, teamFilter), canvas);
+
   }
 
   function sprintView() {
@@ -503,7 +547,7 @@
 
   const views = { overview, tasks: taskView, goals, sprints: sprintView, products: productView, roadmap: roadmapView };
   function route() {
-    const requested = location.hash.slice(1);
+    const [requested, query] = location.hash.slice(1).split('?');
     const page = links.find((link) => link.hash === '#' + requested) || links[0];
     links.forEach((link) => {
       if (link === page) link.setAttribute('aria-current', 'page');
@@ -520,10 +564,17 @@
     if (!isImport) {
       const title = el('h2', page.textContent, 'workspace-title');
       title.id = 'base-view-title';
-      view.replaceChildren(title, views[page.hash.slice(1)]());
+      view.replaceChildren(title, views[page.hash.slice(1)](new URLSearchParams(query)));
     }
   }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => {
+    route();
+    const heading = document.getElementById(upload.hidden ? 'base-view-title' : 'base-import-title');
+    const offset = navigation.getBoundingClientRect().bottom;
+    if (heading && heading.getBoundingClientRect().top < offset) {
+      heading.scrollIntoView({ block: 'start' });
+    }
+  });
   document.addEventListener('langchange', route);
   route();
 })();

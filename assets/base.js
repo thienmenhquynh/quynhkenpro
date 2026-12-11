@@ -12,6 +12,7 @@
     en: { all: 'All groups', blank: '(Blank)', empty: 'No records to display.', column: 'Column', page: 'Page', error: 'Unable to read the CSV. Check the header and the number of fields in each record.' },
   };
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'vi';
+  const searchKey = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd');
   let dataset;
   let page = 0;
   let fileRequest = 0;
@@ -22,7 +23,7 @@
     const input = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
     const separators = new Map([[',', 0], [';', 0], ['\t', 0]]);
     let quoted = false;
-    for (const char of input.trimStart()) {
+    for (const char of input.replace(/^\n+/, '')) {
       if (char === '"') quoted = !quoted;
       if (quoted) continue;
       if (char === '\n') break;
@@ -84,12 +85,12 @@
   function renderRecords() {
     const lang = language();
     const t = words[lang];
-    const query = search.value.trim().toLocaleLowerCase(lang);
+    const query = searchKey(search.value.trim());
     const groupIndex = Number(group.value);
     const activeGroup = filter.value;
     const matches = dataset.rows.filter((row) =>
       (!activeGroup || row[groupIndex].trim() === groups[Number(activeGroup)][0])
-      && (!query || row.some((cell) => cell.toLocaleLowerCase(lang).includes(query)))
+      && (!query || row.some((cell) => searchKey(cell).includes(query)))
     );
     const pages = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.min(page, pages - 1);
@@ -115,7 +116,7 @@
     });
   }
 
-  function renderGroups(activeGroup = '') {
+  function renderGroups(selectedGroup = null) {
     const lang = language();
     const t = words[lang];
     const index = Number(group.value);
@@ -130,7 +131,8 @@
     options.append(new Option(t.all, ''));
     groups.forEach(([label], position) => options.append(new Option(label || t.blank, position)));
     filter.replaceChildren(options);
-    filter.value = activeGroup;
+    const selectedIndex = groups.findIndex(([label]) => label === selectedGroup);
+    filter.value = selectedIndex < 0 ? '' : String(selectedIndex);
     const bars = groups.slice(0, 8).map(([label, count], position) => {
       const item = element('li');
       const button = element('button');
@@ -182,7 +184,11 @@
     file.value = '';
     let parsed;
     try {
-      parsed = parseCsv(await selected.text());
+      const bytes = new Uint8Array(await selected.arrayBuffer());
+      let encoding = 'utf-8';
+      if (bytes[0] === 0xff && bytes[1] === 0xfe) encoding = 'utf-16le';
+      if (bytes[0] === 0xfe && bytes[1] === 0xff) encoding = 'utf-16be';
+      parsed = parseCsv(new TextDecoder(encoding, { fatal: true }).decode(bytes));
     } catch {
       if (request !== fileRequest) return;
       fileError = true;
@@ -192,7 +198,7 @@
     if (request !== fileRequest) return;
     dataset = parsed;
     fileError = false;
-    get('status').textContent = '';
+    get('status').textContent = selected.name;
     search.value = '';
     page = 0;
     renderHeaders();
@@ -222,10 +228,6 @@
     if (!dataset) return;
     const selection = filter.value ? groups[Number(filter.value)][0] : null;
     renderHeaders();
-    renderGroups();
-    if (selection !== null) {
-      filter.value = String(groups.findIndex(([label]) => label === selection));
-      renderRecords();
-    }
+    renderGroups(selection);
   });
 })();

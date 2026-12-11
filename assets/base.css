@@ -20,7 +20,7 @@
 .base-muted { color: var(--muted-foreground); }
 #base-file-help, #base-status { margin-block: 12px; font-size: .9rem; }
 #base-status:empty { margin: 0; }
-#base-status { color: var(--foreground); }
+#base-status { color: var(--foreground); overflow-wrap: anywhere; }
 
 .base-empty,
 .base-panel {
@@ -181,6 +181,8 @@
 .base-workspace { container-type: inline-size; }
 .base-workspace > section { padding: 0; }
 
+.workspace-title, #base-import-title { scroll-margin-top: calc(var(--nav-height) + 86px); }
+
 .workspace-title {
   margin: 0 0 14px;
   font: 600 clamp(20px, 2.3vw, 28px)/1.28 var(--font-heading);
@@ -194,6 +196,7 @@
 .workspace-content, .workspace-nested { grid-template-columns: minmax(0, 1fr); }
 .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 12px; }
 .workspace-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workspace-panel + .workspace-kpis { margin-top: 12px; }
 .workspace-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 
 .workspace-panel,
@@ -265,6 +268,33 @@
 .workspace-ranking li { padding: 3px 0 3px 4px; }
 .workspace-ranking li + li { border-top: 1px solid var(--border); }
 .workspace-ranking strong { float: right; font-variant-numeric: tabular-nums; }
+
+.workspace-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.workspace-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--foreground);
+  text-decoration: none;
+}
+.workspace-actions a:hover,
+.workspace-actions a:focus-visible { background: var(--accent); color: var(--accent-foreground); }
+.workspace-actions strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+@container (max-width: 500px) {
+  .workspace-actions { grid-template-columns: minmax(0, 1fr); }
+}
 
 .workspace-tools, .workspace-switch { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
 .workspace-tools { margin-bottom: 6px; }
