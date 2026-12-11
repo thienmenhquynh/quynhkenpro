@@ -285,7 +285,7 @@
     return 'ongoing';
   }
 
-  function overview() {
+  function overview(_params, filters) {
     const workspace = el('div');
     const content = el('div');
     function render(division) {
@@ -354,7 +354,9 @@
           panel(translate('User story sản phẩm', 'Product story status'), storyDonut(storiesFor('product')))),
       );
     }
-    workspace.append(grid('workspace-tools', filterControl(translate('Nhóm', 'Team'), [['', translate('Tất cả nhóm', 'All teams')], ...divisions.map((key) => [key, divisionName(key)])], render)), content);
+    filters.append(filterControl(translate('Nhóm', 'Team'),
+      [['', translate('Tất cả nhóm', 'All teams')], ...divisions.map((key) => [key, divisionName(key)])], render));
+    workspace.append(content);
     render('');
     return workspace;
   }
@@ -374,7 +376,7 @@
         panel(translate('Công việc theo Epic', 'Tasks by epic'), bars(byEpic.map(([id, rows]) => [id, [rows.length]]), countSeries))));
   }
 
-  function taskView(params) {
+  function taskView(params, filters) {
     const canvas = el('div', '', 'workspace-content');
     let term = '';
     const choices = [
@@ -469,7 +471,8 @@
       (value) => { team = value; updateView(); }, team);
     const options = sectionControls(choices, mode, (value) => { mode = value; updateView(); });
     render();
-    return grid('workspace-content', options, grid('workspace-tools', search, statusFilter, priorityFilter, teamFilter), canvas);
+    filters.append(search, statusFilter, priorityFilter, teamFilter);
+    return grid('workspace-content', options, canvas);
 
   }
 
@@ -490,7 +493,7 @@
     return grid('workspace-content', sectionControls([['grid', translate('Bảng', 'Grid')], ['gantt', 'Gantt']], 'grid', render), content);
   }
 
-  function productView() {
+  function productView(_params, filters) {
     const content = el('div', '', 'workspace-content');
     const render = (code) => {
       const rows = products.filter((product) => !code || product.code === code);
@@ -505,11 +508,12 @@
         })))));
     };
     render('');
-    return grid('workspace-content', grid('workspace-tools',
-      filterControl(translate('Sản phẩm', 'Product'), [['', translate('Tất cả sản phẩm', 'All products')], ...products.map((row) => [row.code, row.name])], render)), content);
+    filters.append(filterControl(translate('Sản phẩm', 'Product'),
+      [['', translate('Tất cả sản phẩm', 'All products')], ...products.map((row) => [row.code, row.name])], render));
+    return content;
   }
 
-  function roadmapView() {
+  function roadmapView(_params, filters) {
     const content = el('div', '', 'workspace-content');
     let mode = 'active';
     let product = '';
@@ -537,12 +541,13 @@
       mode = value;
       render();
     });
-    const filters = filterControl(translate('Sản phẩm', 'Product'), [['', translate('Tất cả sản phẩm', 'All products')], ...products.map((row) => [row.code, row.name])], (value) => {
-      product = value;
-      render();
-    });
+    filters.append(filterControl(translate('Sản phẩm', 'Product'),
+      [['', translate('Tất cả sản phẩm', 'All products')], ...products.map((row) => [row.code, row.name])], (value) => {
+        product = value;
+        render();
+      }));
     render();
-    return grid('workspace-content', controls, grid('workspace-tools', filters), content);
+    return grid('workspace-content', controls, content);
   }
 
   const views = { overview, agents: window.renderProductAgents, tasks: taskView, goals, sprints: sprintView, products: productView, roadmap: roadmapView };
@@ -564,7 +569,9 @@
     if (!isImport) {
       const title = el('h2', page.textContent, 'workspace-title');
       title.id = 'base-view-title';
-      view.replaceChildren(title, views[page.hash.slice(1)](new URLSearchParams(query)));
+      const filters = el('div', '', 'workspace-tools');
+      const content = views[page.hash.slice(1)](new URLSearchParams(query), filters);
+      view.replaceChildren(filters.childElementCount ? grid('workspace-view-head', title, filters) : title, content);
     }
   }
   window.addEventListener('hashchange', () => {

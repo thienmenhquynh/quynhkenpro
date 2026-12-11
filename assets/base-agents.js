@@ -153,7 +153,7 @@
     const [reply, artifact] = answers[role.id];
     return room
       ? { reply, artifact, screens: role.id === 'ux' ? screens : [] }
-      : { reply: t('Gợi ý mẫu cho “', 'Sample guidance for “') + feature + '”\n\n' + reply + '\n\n' + artifact };
+      : { reply: t('Gợi ý mẫu cho “', 'Sample guidance for “') + feature + '”\n\n' + reply, artifact };
   }
 
   async function ask(role, message, mode, context, run) {
@@ -267,7 +267,7 @@
       const result = await ask(role, message, 'direct', context, run);
       if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
       publish(list, { role: role.id, text: [result.reply, result.artifact].filter(Boolean).join('\n\n'),
-        target: channel === 'room' ? t('Bạn', 'You') : '' });
+        artifact: result.artifact || '', target: channel === 'room' ? t('Bạn', 'You') : '' });
       status = '';
     } catch (error) {
       updateStatus(error);
@@ -293,8 +293,33 @@
     transcript.setAttribute('aria-label', t('Tin nhắn', 'Messages'));
     transcript.tabIndex = 0;
     const context = el('div', '', 'agent-thread-heading');
-    const connector = el('details', '', 'agent-connector');
-    const mode = el('summary');
+    function dialogControl(id, title, icon) {
+      const dialog = el('dialog', '', 'agent-handoff');
+      const heading = el('h3', title);
+      heading.id = id;
+      dialog.setAttribute('aria-labelledby', id);
+      const trigger = button('', () => dialog.showModal(), 'btn btn-secondary agent-header-icon');
+      trigger.title = title;
+      trigger.setAttribute('aria-label', title);
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('aria-hidden', 'true');
+      const use = document.createElementNS(svg.namespaceURI, 'use');
+      use.setAttribute('href', '#' + icon);
+      svg.append(use);
+      trigger.append(svg);
+      const close = button(t('Đóng', 'Close'), () => dialog.close());
+      const header = el('header', '', 'agent-handoff-header');
+      header.append(heading, close);
+      dialog.append(header);
+      dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+      return { dialog, trigger };
+    }
+
+    const settings = dialogControl('agent-settings-title', t('Cài đặt AI', 'AI settings'), 'i-agent-settings');
+    settings.dialog.classList.add('agent-settings');
+    const connector = el('div', '', 'agent-connector');
+    const mode = el('p', '', 'agent-ai-mode');
     const key = el('input');
     key.type = 'password';
     key.autocomplete = 'off';
@@ -310,7 +335,8 @@
       updateMode();
     });
     const updateMode = () => {
-      mode.textContent = apiKey ? t('OpenAI · đã nhập key', 'OpenAI · key entered') : t('Chế độ mẫu · Kết nối AI', 'Sample mode · Connect AI');
+      mode.textContent = apiKey ? t('OpenAI · đã nhập API key', 'OpenAI · API key entered') : t('Đang dùng chế độ mẫu', 'Sample mode');
+      settings.trigger.dataset.keyEntered = String(Boolean(apiKey));
       clearKey.disabled = !apiKey;
     };
     updateMode();
@@ -319,24 +345,20 @@
       'Use your API key to send the brief and context to OpenAI through the Base server. The key is held only for this page session. Leave blank for sample responses.'
     ), 'base-muted');
     const credentials = el('div', '', 'agent-credentials');
-    credentials.append(key, clearKey);
+    const keyLabel = el('label', 'OpenAI API key', 'workspace-field');
+    keyLabel.append(key);
+    credentials.replaceChildren(keyLabel, clearKey);
     connector.append(mode, disclosure, credentials);
-    const handoff = el('dialog', '', 'agent-handoff');
-    const handoffTitle = el('h3', t('Tiến độ và đầu ra', 'Progress and outputs'));
-    handoffTitle.id = 'agent-handoff-title';
-    handoff.setAttribute('aria-labelledby', handoffTitle.id);
-    const progress = el('span', '', 'agent-progress-count');
-    const showHandoff = button(t('Tiến độ và đầu ra', 'Progress and outputs'), () => handoff.showModal(), 'btn btn-secondary agent-handoff-trigger');
-    showHandoff.setAttribute('aria-haspopup', 'dialog');
-    showHandoff.append(progress);
-    const closeHandoff = button(t('Đóng', 'Close'), () => handoff.close());
-    const handoffHeader = el('header', '', 'agent-handoff-header');
-    handoffHeader.append(handoffTitle, closeHandoff);
+    settings.dialog.append(connector);
+    const detailsControl = dialogControl('agent-handoff-title', t('Chi tiết chat', 'Chat details'), 'i-agent-info');
+    const handoff = detailsControl.dialog;
+    const showHandoff = detailsControl.trigger;
+    const chatInfo = el('div', '', 'agent-chat-info');
     const outcomes = el('div', '', 'agent-outcomes');
     const handoffBody = el('div', '', 'agent-handoff-body');
     handoffBody.append(stages, outcomes);
-    handoff.append(handoffHeader, handoffBody);
-    handoff.addEventListener('close', () => showHandoff.focus({ preventScroll: true }));
+    const chatDocuments = el('div', '', 'agent-chat-documents');
+    handoff.append(chatInfo, handoffBody, chatDocuments);
     let renderedChannel = '';
     const scrollPositions = {};
     let pinToLatest = false;
@@ -437,7 +459,7 @@
     });
     tabs.setAttribute('role', 'group');
     tabs.setAttribute('aria-label', t('Kênh trao đổi', 'Conversation channels'));
-    sidebar.append(el('h3', t('Đoạn chat', 'Chats')), tabs, connector);
+    sidebar.append(el('h3', t('Đoạn chat', 'Chats')), tabs);
 
     function renderReply(text) {
       const body = el('div');
@@ -504,6 +526,30 @@
       return section;
     }
 
+    let detailsVersion = '';
+    function renderChatDetails(channel, messages) {
+      const documents = messages.filter((item) => item.artifact);
+      const last = messages.at(-1)?.time;
+      const version = JSON.stringify([channel.id, messages.length, last, documents]);
+      if (version === detailsVersion) return;
+      detailsVersion = version;
+      const meta = el('p', String(messages.length) + t(' tin nhắn', ' messages'), 'base-muted');
+      if (last) meta.append(' · ' + new Date(last).toLocaleString(t('vi-VN', 'en'), { dateStyle: 'medium', timeStyle: 'short' }));
+      chatInfo.replaceChildren(avatar(channel), el('div'));
+      chatInfo.lastChild.append(el('strong', channel.name), el('p', t(...channel.task)), meta);
+      const list = el('div', '', 'agent-artifacts');
+      chatDocuments.replaceChildren(el('h4', t('Tài liệu trong chat', 'Chat documents')), list);
+      if (!documents.length) list.append(el('p', t('Chưa có tài liệu trong cuộc trò chuyện này.', 'This conversation has no documents yet.'), 'base-muted'));
+      documents.forEach((message, index) => {
+        const author = roles.find((role) => role.id === message.role);
+        const title = /^#{1,6} (.+)/m.exec(message.artifact)?.[1] || t('Tài liệu', 'Document') + ' ' + (index + 1);
+        const item = el('details');
+        item.append(el('summary', [title, author?.name].filter(Boolean).join(' · ')), el('pre', message.artifact),
+          button(t('Tải tài liệu (.md)', 'Download document (.md)'), () => download(message.artifact, 'chat-' + (index + 1))));
+        list.append(item);
+      });
+    }
+
     let renderedArtifacts = '';
     function renderOutcomes() {
       const signature = JSON.stringify([state.brief, state.keyMode, state.outputs, screenIndex]);
@@ -561,7 +607,7 @@
         name.tabIndex = -1;
         const heading = el('div', '', 'agent-heading-label');
         heading.append(name, el('p', t(...channel.task), 'base-muted'));
-        context.replaceChildren(back, avatar(channel), heading, showHandoff);
+        context.replaceChildren(back, avatar(channel), heading, showHandoff, settings.trigger);
         renderedChannel = selected;
       }
       const follow = pinToLatest || (!switched && nearLatest());
@@ -584,11 +630,7 @@
         : t('Nhắn riêng cho ', 'Message ') + channel.name);
       send.disabled = runRound.disabled = Boolean(active);
       mentions.hidden = presets.hidden = runRound.hidden = !room;
-      showHandoff.hidden = !room;
-      const total = roomSteps().length;
-      const done = roomSteps().filter((role) => state.outputs[role.id]).length;
-      progress.textContent = state.brief ? done + '/' + total : '';
-      progress.hidden = !state.brief;
+      handoffBody.hidden = !room || !state.brief;
       stop.hidden = !active || active.channel !== selected;
       resume.hidden = !room || Boolean(active) || !state.brief || completed();
       notice.textContent = statusChannel === selected ? status : '';
@@ -606,6 +648,7 @@
         return stage;
       }));
       renderOutcomes();
+      renderChatDetails(channel, messages);
       fitComposer();
     };
 
@@ -645,7 +688,7 @@
     });
     const thread = el('div', '', 'agent-thread');
     thread.append(context, timeline, form);
-    shell.append(sidebar, thread, handoff);
+    shell.append(sidebar, thread, handoff, settings.dialog);
     function fitWorkspace() {
       if (!shell.isConnected) return;
       const top = Math.round(shell.getBoundingClientRect().top + window.scrollY);

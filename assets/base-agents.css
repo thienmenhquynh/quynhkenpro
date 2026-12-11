@@ -16,17 +16,13 @@
 }
 .agent-sidebar { min-width: 0; min-height: 0; padding: 12px 10px; overflow-y: auto; border-inline-end: 1px solid var(--border); }
 .agent-sidebar h3 { margin: 0 8px 8px; }
-.agent-sidebar .agent-connector { margin-top: 12px; }
 .agents-workspace [hidden] { display: none !important; }
-.agent-connector {
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--muted);
-}
-.agent-connector summary, .agent-artifacts summary { cursor: pointer; font-weight: 600; }
-.agent-connector p { margin: 8px 0; font-size: 13px; }
-.agent-credentials { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.agent-connector { padding: 14px; }
+.agent-artifacts summary { cursor: pointer; font-weight: 600; }
+.agent-connector p { margin: 0 0 10px; font-size: 14px; }
+.agent-ai-mode { font-weight: 600; }
+.agent-credentials { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); }
+.agent-credentials .workspace-field { flex: 1 1 210px; }
 .agent-credentials input, .agent-compose textarea {
   min-width: 0;
   padding: 10px 12px;
@@ -36,7 +32,6 @@
   color: var(--foreground);
   font: inherit;
 }
-.agent-credentials input { flex: 1 1 200px; }
 
 .agent-stages {
   display: grid;
@@ -125,13 +120,21 @@
 .agent-thread-heading p, .agent-outcomes > p { margin: 3px 0 0; font-size: 13px; }
 .agent-heading-label { flex: 1; min-width: 0; }
 .agent-heading-label p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.agent-handoff-trigger { flex: none; gap: 5px; }
-.agent-progress-count {
-  padding: 2px 5px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--accent-foreground);
-  font-size: 11px;
+.agent-header-icon {
+  position: relative;
+  flex: 0 0 44px;
+  min-width: 44px;
+  padding: 0;
+}
+.agent-header-icon svg { width: 19px; height: 19px; }
+.agent-header-icon[data-key-entered="true"]::after {
+  content: '';
+  position: absolute;
+  inset: 6px 6px auto auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
 }
 .agent-handoff {
   width: min(740px, calc(100% - 24px));
@@ -143,6 +146,7 @@
   background: var(--card);
   color: var(--foreground);
 }
+.agent-settings { max-width: 490px; }
 .agent-handoff::backdrop { background: rgb(0 0 0 / .55); }
 .agent-handoff-header {
   position: sticky;
@@ -157,6 +161,11 @@
   background: var(--card);
 }
 .agent-handoff-header h3 { margin: 0; }
+.agent-chat-info { display: flex; gap: 10px; padding: 14px; border-bottom: 1px solid var(--border); }
+.agent-chat-info p { margin: 3px 0 0; font-size: 13px; }
+.agent-chat-documents { padding: 0 14px 14px; }
+.agent-chat-documents h4 { margin: 14px 0 8px; }
+.agent-chat-documents .btn { margin-top: 8px; }
 .agent-handoff-body {
   display: grid;
   grid-template-columns: minmax(170px, .7fr) minmax(0, 1.3fr);
@@ -280,7 +289,6 @@
   .agent-thread-heading, .agent-transcript, .agent-compose { padding-inline: 8px; }
   .agent-thread-heading { gap: 6px; }
   .agent-thread-heading .agent-avatar { display: none; }
-  .agent-handoff-trigger { white-space: normal; line-height: 1.2; font-size: 12px; padding-inline: 6px; }
   .agent-bubble { max-width: 88%; }
 }
 @media (max-width: 540px) {
