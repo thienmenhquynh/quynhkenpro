@@ -61,10 +61,12 @@
   }
   let apiKey = '';
   let selected = 'room';
+  let conversationOpen = false;
   const drafts = {};
   let screenIndex = 0;
   let active = null;
   let status = '';
+  let statusChannel = '';
   let refresh = () => {};
   const save = () => {
     try {
@@ -179,7 +181,7 @@
   }
 
   function publish(list, message) {
-    list.push(message);
+    list.push({ ...message, time: Date.now() });
     if (list.length > 50) list.shift();
     save();
   }
@@ -207,12 +209,14 @@
   async function runRoom() {
     if (active || !state.brief || completed()) return;
     if (state.keyMode && !apiKey) {
+      statusChannel = 'room';
       status = t('Nhập lại API key để tiếp tục vòng AI.', 'Enter your API key again to resume the AI run.');
       refresh();
       return;
     }
-    const run = { key: state.keyMode ? apiKey : '', controller: new AbortController(), channel: 'room', role: roomSteps()[state.next]?.id };
+    const run = { key: state.keyMode ? apiKey : '', controller: new AbortController(), channel: 'room', workflow: true, role: roomSteps()[state.next]?.id };
     active = run;
+    statusChannel = 'room';
     let successful = false;
     let stopped = false;
     try {
@@ -248,9 +252,10 @@
     }
   }
 
-  async function direct(role, message, list) {
-    const run = { key: apiKey, controller: new AbortController(), channel: role.id, role: role.id };
+  async function direct(role, message, list, channel) {
+    const run = { key: apiKey, controller: new AbortController(), channel, role: role.id };
     active = run;
+    statusChannel = channel;
     status = role.name + t(' đang trả lời…', ' is responding…');
     refresh();
     try {
@@ -261,7 +266,8 @@
       ].filter(Boolean).join('\n\n');
       const result = await ask(role, message, 'direct', context, run);
       if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
-      publish(list, { role: role.id, text: [result.reply, result.artifact].filter(Boolean).join('\n\n') });
+      publish(list, { role: role.id, text: [result.reply, result.artifact].filter(Boolean).join('\n\n'),
+        target: channel === 'room' ? t('Bạn', 'You') : '' });
       status = '';
     } catch (error) {
       updateStatus(error);
@@ -273,7 +279,14 @@
 
   window.renderProductAgents = () => {
     const shell = el('div', '', 'agents-workspace');
+    const sidebar = el('aside', '', 'agent-sidebar');
     const tabs = el('div', '', 'agent-channels');
+    const back = button('←', () => {
+      conversationOpen = false;
+      refresh();
+      tabs.querySelector('[aria-pressed="true"]')?.focus();
+    }, 'btn btn-secondary agent-back');
+    back.setAttribute('aria-label', t('Danh sách chat', 'Chat list'));
     const stages = el('ol', '', 'agent-stages');
     const transcript = el('div', '', 'agent-transcript');
     transcript.setAttribute('role', 'log');
@@ -308,19 +321,28 @@
     const credentials = el('div', '', 'agent-credentials');
     credentials.append(key, clearKey);
     connector.append(mode, disclosure, credentials);
-    const outcomes = el('aside', '', 'agent-outcomes');
+    const handoff = el('details', '', 'agent-handoff');
+    handoff.append(el('summary', t('Tiến độ và đầu ra', 'Progress and outputs')));
+    const outcomes = el('section', '', 'agent-outcomes');
+    handoff.append(stages, outcomes);
     const form = el('form', '', 'agent-compose');
     const input = el('textarea');
-    input.rows = 3;
+    input.rows = 2;
     input.maxLength = 3000;
     input.required = true;
     input.value = drafts[selected] || '';
-    input.addEventListener('input', () => { drafts[selected] = input.value; });
+    input.addEventListener('input', () => {
+      drafts[selected] = input.value;
+      if (selected === 'room') mentions.open = input.value === '@';
+    });
     const formActions = el('div', '', 'agent-compose-actions');
     const notice = el('span', '', 'base-muted');
     notice.setAttribute('role', 'status');
     const send = el('button', '', 'btn btn-primary');
     send.type = 'submit';
+    send.textContent = t('Gửi', 'Send');
+    const runRound = el('button', t('Chạy vòng trao đổi', 'Start discussion'), 'btn btn-secondary');
+    runRound.type = 'submit';
     const sample = el('div', '', 'agent-examples');
     const exampleButtons = el('div', '', 'agent-example-buttons');
     sample.append(el('strong', t('Thử với đề bài mẫu', 'Try an example')), exampleButtons);
@@ -333,32 +355,73 @@
     });
     const stop = button(t('Dừng', 'Stop'), () => active?.controller.abort());
     const resume = button(t('Tiếp tục vòng', 'Resume round'), () => { void runRoom(); });
-    formActions.append(resume, stop, send);
-    form.append(sample, input, formActions, notice);
+    const tools = el('div', '', 'agent-compose-tools');
+    const mentions = el('details', '', 'agent-mentions');
+    mentions.append(el('summary', '@'));
+    mentions.firstChild.setAttribute('aria-label', t('Gọi một agent', 'Mention an agent'));
+    const choices = el('div', '', 'agent-mention-menu');
+    roles.forEach((role) => {
+      choices.append(button(role.name, () => {
+        const question = input.value.trim().replace(/^@(?:pm|ux|tech|qa)?(?:\s+|$)/i, '');
+        input.value = ('@' + role.id + ' ' + question).slice(0, input.maxLength);
+        drafts.room = input.value;
+        mentions.open = false;
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }));
+    });
+    mentions.append(choices);
+    const presets = el('details', '', 'agent-presets');
+    presets.append(el('summary', t('Đề bài mẫu', 'Example briefs')), sample);
+    exampleButtons.addEventListener('click', () => { presets.open = false; });
+    tools.append(mentions, presets, runRound, resume, stop);
+    const composeRow = el('div', '', 'agent-compose-row');
+    composeRow.append(input, send);
+    formActions.append(tools, notice);
+    form.append(composeRow, formActions);
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+      event.preventDefault();
+      if (!active) form.requestSubmit(send);
+    });
 
-    const channels = [{ id: 'room', name: t('Phòng Agent', 'Agent room'), task: [t('Trao đổi chung theo lượt', 'Sequential team discussion')] }, ...roles];
+    const channels = [{ id: 'room', name: t('Phòng Agent', 'Agent room'), short: t('NHÓM', 'TEAM'), task: [t('PM/PO, UX/UI, Tech Lead và QA', 'PM/PO, UX/UI, Tech Lead and QA')] }, ...roles];
     channels.forEach((channel) => {
-      const tab = button(channel.name, () => {
+      const tab = button('', () => {
         selected = channel.id;
+        conversationOpen = true;
         input.value = drafts[selected] || '';
+        mentions.open = presets.open = false;
         refresh();
+        context.querySelector('h3')?.focus();
       }, 'agent-channel');
       tab.dataset.channel = channel.id;
-      if (channel.id !== 'room') tab.prepend(avatar(channel));
+      tab.setAttribute('aria-label', channel.name);
+      const label = el('span', '', 'agent-channel-label');
+      label.append(el('strong', channel.name), el('small', '', 'agent-channel-preview'));
+      tab.append(avatar(channel), label);
       tabs.append(tab);
     });
     tabs.setAttribute('role', 'group');
     tabs.setAttribute('aria-label', t('Kênh trao đổi', 'Conversation channels'));
+    sidebar.append(el('h3', t('Đoạn chat', 'Chats')), tabs, connector);
 
     function renderMessage(message) {
       const role = steps.find((item) => item.id === message.role);
       const entry = el('article', '', 'agent-message');
-      const detail = el('div');
+      entry.dataset.author = message.role;
+      const detail = el('div', '', 'agent-bubble');
       const byline = el('div', '', 'agent-byline');
       byline.append(el('strong', role?.name || t('Bạn', 'You')));
       if (message.role === 'review') byline.append(el('span', t('Phản hồi QA', 'QA follow-up')));
       if (message.target) byline.append(el('span', '→ ' + message.target));
       detail.append(byline, el('p', message.text));
+      if (message.time) {
+        const date = new Date(message.time);
+        const time = el('time', date.toLocaleTimeString(t('vi-VN', 'en'), { hour: '2-digit', minute: '2-digit' }));
+        time.dateTime = date.toISOString();
+        detail.append(time);
+      }
       entry.append(avatar(role), detail);
       return entry;
     }
@@ -423,11 +486,21 @@
     refresh = () => {
       const room = selected === 'room';
       const channel = channels.find((item) => item.id === selected);
-      for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab.dataset.channel === selected));
-      context.replaceChildren(el('h3', channel.name), el('p', room ? channel.task[0] : t(...channel.task), 'base-muted'));
+      shell.dataset.conversationOpen = String(conversationOpen);
+      for (const tab of tabs.children) {
+        const item = channels.find(({ id }) => id === tab.dataset.channel);
+        const messages = item.id === 'room' ? state.room : state.chats[item.id];
+        tab.setAttribute('aria-pressed', String(item.id === selected));
+        tab.querySelector('small').textContent = messages?.at(-1)?.text || t(...item.task);
+      }
+      const name = el('h3', channel.name);
+      name.tabIndex = -1;
+      const heading = el('div');
+      heading.append(name, el('p', t(...channel.task), 'base-muted'));
+      context.replaceChildren(back, avatar(channel), heading);
       const messages = messageList(selected);
       transcript.replaceChildren(...messages.map(renderMessage));
-      if (!messages.length) transcript.append(el('p', room ? t('Gửi brief để PM/PO, UX/UI, Tech Lead và QA trao đổi theo lượt.', 'Send a brief for PM/PO, UX/UI, Tech Lead and QA to work through in turn.')
+      if (!messages.length) transcript.append(el('p', room ? t('Gõ @ để hỏi một agent hoặc chọn Chạy vòng trao đổi để gửi brief cho cả nhóm.', 'Type @ to ask one agent or choose Start discussion to send a brief to the team.')
         : t('Hỏi riêng agent này về một quyết định hoặc đầu ra cần làm rõ.', 'Ask this agent directly about a decision or an output.'), 'agent-empty base-muted'));
       if (active?.channel === selected) {
         const speaker = steps.find((role) => role.id === active.role);
@@ -436,19 +509,19 @@
         transcript.append(pending);
       }
       transcript.scrollTop = transcript.scrollHeight;
-      input.placeholder = room ? t('Mô tả tính năng, người dùng và mục tiêu…', 'Describe the feature, users and goal…')
+      input.placeholder = room ? t('Nhắn trong phòng… (PM/PO trả lời mặc định)', 'Message the room… (PM/PO replies by default)')
         : t('Nhắn riêng cho ', 'Message ') + channel.name + '…';
       input.setAttribute('aria-label', input.placeholder);
-      send.textContent = room ? t('Chạy vòng trao đổi', 'Start discussion') : t('Gửi', 'Send');
-      send.disabled = Boolean(active);
-      sample.hidden = !room || Boolean(active);
+      send.disabled = runRound.disabled = Boolean(active);
+      mentions.hidden = presets.hidden = runRound.hidden = !room;
+      handoff.hidden = !room;
       stop.hidden = !active || active.channel !== selected;
       resume.hidden = !room || Boolean(active) || !state.brief || completed();
-      notice.textContent = status;
+      notice.textContent = statusChannel === selected ? status : '';
       stages.hidden = !room;
       stages.replaceChildren(...roomSteps().map((role, index) => {
         const stage = el('li');
-        stage.dataset.state = active?.channel === 'room' && active.role === role.id ? 'running'
+        stage.dataset.state = active?.workflow && active.role === role.id ? 'running'
           : state.outputs[role.id] ? 'done' : 'waiting';
         const label = el('span');
         label.append(el('strong', role.name), el('small', t(...role.label)));
@@ -465,24 +538,36 @@
       event.preventDefault();
       const message = input.value.trim();
       if (!message || active) return;
-      const list = messageList(selected);
-      publish(list, { role: 'user', text: message });
-      input.value = '';
-      delete drafts[selected];
-      if (selected !== 'room') {
-        void direct(roles.find((role) => role.id === selected), message, list);
+      const room = selected === 'room';
+      const automation = room && event.submitter === runRound;
+      const mention = room && !automation && /^@(pm|ux|tech|qa)(?=\s|$)/i.exec(message);
+      const question = mention ? message.slice(mention[0].length).trim() : message;
+      if (!question) {
+        statusChannel = selected;
+        status = t('Nhập câu hỏi sau tên agent.', 'Enter a question after the agent name.');
+        notice.textContent = status;
+        input.focus();
         return;
       }
+      const role = automation ? null : roles.find((item) => item.id === (room ? mention?.[1]?.toLowerCase() || 'pm' : selected));
+      const list = messageList(selected);
+      publish(list, { role: 'user', text: message, target: automation ? t('Cả nhóm', 'Team') : room ? role.name : '' });
+      input.value = '';
+      delete drafts[selected];
+      mentions.open = presets.open = false;
+      if (!automation) {
+        void direct(role, question, list, selected);
+        return;
+      }
+      handoff.open = true;
       Object.assign(state, { brief: message, outputs: {}, next: 0, keyMode: Boolean(apiKey), reviewEnabled: true });
       screenIndex = 0;
       save();
       void runRoom();
     });
     const thread = el('section', '', 'agent-thread');
-    thread.append(context, transcript, form);
-    const columns = el('div', '', 'agent-columns');
-    columns.append(thread, outcomes);
-    shell.append(connector, stages, tabs, columns);
+    thread.append(context, handoff, transcript, form);
+    shell.append(sidebar, thread);
     refresh();
     return shell;
   };
