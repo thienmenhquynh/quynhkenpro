@@ -6,6 +6,49 @@
     { id: 'qa', name: 'QA', short: 'QA', label: ['Kịch bản kiểm thử', 'Test scenarios'], task: ['Rà rủi ro và kiểm thử', 'Review risks and test coverage'] },
   ];
   const t = (vi, en) => document.documentElement.lang === 'en' ? en : vi;
+  const review = { ...roles[0], id: 'review', label: ['Chốt sau rà soát', 'Decision after review'] };
+  const steps = [...roles, review];
+  const examples = () => [
+    {
+      name: t('Duyệt đề xuất tính năng', 'Feature request approval'),
+      brief: t('Duyệt đề xuất tính năng. PM gửi đề xuất, PO duyệt hoặc yêu cầu bổ sung. MVP có danh sách, chi tiết và lịch sử quyết định.',
+        'Approve feature requests. PMs submit requests and POs approve them or ask for more context. MVP includes a list, details and a decision history.'),
+    },
+    {
+      name: t('Nhắc hạn tin Nhà Đất 247', 'Nhadat247 listing expiry'),
+      brief: t('Nhắc môi giới khi tin Nhà Đất 247 sắp hết hạn. Cho xem ngày hết hạn và gia hạn thủ công. MVP chỉ thông báo trong app, không tự gia hạn và không gửi SMS.',
+        'Remind brokers when a Nhadat247 listing is about to expire. Show the expiry date and offer manual renewal. MVP uses in-app alerts only, without automatic renewal or SMS.'),
+      scope: t('Cảnh báo trong app trước 3 ngày là mốc đề xuất. Đo tỷ lệ môi giới gia hạn trước khi tin hết hạn.',
+        'Propose an in-app reminder three days before expiry. Measure the share of brokers who renew before expiry.'),
+      screens: [
+        [t('Tin sắp hết hạn', 'Expiring listings'), t('Ngày hết hạn', 'Expiry date'), t('Xem tin', 'View listing')],
+        [t('Xác nhận gia hạn', 'Confirm renewal'), t('Ngày hết hạn mới', 'New expiry date'), t('Gia hạn', 'Renew')],
+      ],
+      rule: t('Dùng ID tin và ngày hết hạn làm khóa chống nhắc trùng. Kiểm tra quyền với chủ tin khi gia hạn.',
+        'Deduplicate alerts by listing ID and expiry date. Check listing ownership when renewing.'),
+      risk: t('Tin đã gia hạn sau khi thông báo được lên lịch. Cần hủy lượt nhắc cũ và cập nhật ngày hết hạn mới.',
+        'A listing may be renewed after an alert is scheduled. Cancel the old alert and update the expiry date.'),
+      decision: t('Giữ gia hạn thủ công và kiểm tra lại trạng thái tin trước khi gửi nhắc. PO cần xác nhận mốc 3 ngày.',
+        'Keep manual renewal and recheck listing state before sending an alert. The PO needs to confirm the three-day lead time.'),
+    },
+    {
+      name: t('Điểm danh QR NetRace', 'NetRace QR check-in'),
+      brief: t('Cho tình nguyện viên NetRace quét QR để điểm danh runner khi nhận bib. MVP có màn quét và tra cứu theo số bib khi QR không đọc được. Mỗi bib chỉ điểm danh một lần.',
+        'Let NetRace volunteers scan a QR code at bib pickup. MVP includes a scanner and bib-number lookup if the QR cannot be read. Each bib can be checked in once.'),
+      scope: t('Ưu tiên quét QR tại quầy, tra số bib khi QR không đọc được. Đo thời gian trung vị mỗi lượt điểm danh.',
+        'Prioritize QR scanning at the desk with bib lookup as a fallback. Measure median check-in time.'),
+      screens: [
+        [t('Quét QR runner', 'Scan runner QR'), t('Kết quả quét', 'Scan result'), t('Tra số bib', 'Find bib number')],
+        [t('Xác nhận nhận bib', 'Confirm bib pickup'), t('Số bib và runner', 'Bib number and runner'), t('Điểm danh', 'Check in')],
+      ],
+      rule: t('Ghi điểm danh duy nhất theo sự kiện và số bib. Cả quét QR lẫn tra số bib dùng cùng một thao tác ghi.',
+        'Store one check-in per event and bib number. Scans and manual lookup use the same write operation.'),
+      risk: t('Hai quầy quét cùng một bib. Chỉ một quầy được ghi thành công, quầy còn lại thấy giờ đã điểm danh.',
+        'Two desks scan the same bib. One write succeeds and the other desk sees the existing check-in time.'),
+      decision: t('Chấp nhận tra số bib làm phương án dự phòng. Khi mất mạng, hiển thị lỗi và giữ runner để thử lại.',
+        'Accept bib lookup as the fallback. On connection loss, show an error and keep the runner selected for retry.'),
+    },
+  ];
   const storageKey = 'qk-product-agents-v1';
   let state = { room: [], chats: {}, outputs: {}, brief: '', keyMode: false, next: 0 };
   try {
@@ -54,6 +97,27 @@
 
   function demo(role, message, room) {
     const feature = message.split('\n')[0].slice(0, 180);
+    const preset = examples().find((item) => item.brief === feature);
+    if (preset?.screens && role.id !== 'review') {
+      const screens = preset.screens.map(([title, field, action]) => ({
+        title, description: t('Màn hình trong luồng MVP', 'Screen in the MVP flow'), fields: [field], actions: [action],
+      }));
+      const drafts = {
+        pm: preset.scope,
+        ux: t('Từ phạm vi PM, mình đề xuất luồng ', 'Based on PM scope, I propose ') + screens.map((screen) => screen.title).join(' → ') + t('. Tech Lead kiểm tra điều kiện xác nhận.', '. Tech Lead, check the confirmation conditions.'),
+        tech: preset.rule,
+        qa: preset.risk,
+      };
+      const reply = drafts[role.id];
+      return { reply, artifact: '## ' + t(...role.label) + '\n\n' + reply, screens: role.id === 'ux' ? screens : [] };
+    }
+    if (role.id === 'review') {
+      const reply = preset?.decision || t(
+        'Tiếp thu lưu ý của QA: đưa xử lý gửi trùng và mất kết nối vào nghiệm thu. Ma trận quyền cần PO xác nhận trước khi triển khai.',
+        'Accept QA feedback: add duplicate submissions and connection loss to acceptance criteria. The PO must confirm the permissions matrix before implementation.'
+      );
+      return { reply, artifact: '## ' + t(...review.label) + '\n\n' + reply, screens: [] };
+    }
     const example = t('duyệt đề xuất tính năng', 'approve feature requests');
     const isExample = feature.toLowerCase().includes(example);
     const screens = [
@@ -95,7 +159,7 @@
     const response = await fetch('/api/product-agent', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + run.key },
-      body: JSON.stringify({ role: role.id, mode, message, context: context.slice(0, 10000), language: t('vi', 'en') }),
+      body: JSON.stringify({ role: role.id === 'review' ? 'pm' : role.id, mode: role.id === 'review' ? 'review' : mode, message, context: context.slice(0, 10000), language: t('vi', 'en') }),
       signal: run.controller.signal,
     });
     const body = await response.json().catch(() => ({}));
@@ -104,8 +168,10 @@
   }
 
   const documentContext = () => roles.filter((role) => state.outputs[role.id]).map((role) =>
-    role.name + '\n' + state.outputs[role.id].artifact.slice(0, 2800)).join('\n\n');
-  const completed = () => roles.every((role) => Boolean(state.outputs[role.id]));
+    role.name + '\n' + state.outputs[role.id].artifact.slice(0, 2300)).join('\n\n');
+  // Runs saved before the review step keep their original completion state.
+  const roomSteps = () => state.reviewEnabled || !state.brief ? steps : roles;
+  const completed = () => roomSteps().every((role) => Boolean(state.outputs[role.id]));
 
   function messageList(channel) {
     if (channel === 'room') return state.room;
@@ -145,23 +211,31 @@
       refresh();
       return;
     }
-    const run = { key: state.keyMode ? apiKey : '', controller: new AbortController(), channel: 'room', role: roles[state.next]?.id };
+    const run = { key: state.keyMode ? apiKey : '', controller: new AbortController(), channel: 'room', role: roomSteps()[state.next]?.id };
     active = run;
     let successful = false;
     let stopped = false;
     try {
-      for (; state.next < roles.length;) {
+      for (; state.next < roomSteps().length;) {
         if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
-        const role = roles[state.next];
+        const role = roomSteps()[state.next];
         run.role = role.id;
         status = role.name + t(' đang soạn bản nháp…', ' is drafting…');
         refresh();
+        if (!run.key && run.channel === 'room') await new Promise((resolve, reject) => {
+          const signal = run.controller.signal;
+          const cancel = () => { clearTimeout(timer); reject(new DOMException('Stopped', 'AbortError')); };
+          const timer = setTimeout(() => {
+            signal.removeEventListener('abort', cancel);
+            resolve();
+          }, 950);
+          signal.addEventListener('abort', cancel, { once: true });
+        });
         const result = await ask(role, state.brief, 'room', documentContext(), run);
         if (run.controller.signal.aborted) throw new DOMException('Stopped', 'AbortError');
         state.outputs[role.id] = { artifact: result.artifact, screens: result.screens || [] };
         state.next += 1;
-        publish(state.room, { role: role.id, text: result.reply, target: roles[state.next]?.name || t('Bạn', 'You') });
-        if (!run.key) await new Promise((resolve) => setTimeout(resolve, 180));
+        publish(state.room, { role: role.id, text: result.reply, target: roomSteps()[state.next]?.name || t('Bạn', 'You') });
       }
       successful = completed();
     } catch (error) {
@@ -247,18 +321,20 @@
     notice.setAttribute('role', 'status');
     const send = el('button', '', 'btn btn-primary');
     send.type = 'submit';
-    const sample = button(t('Dùng brief mẫu', 'Use sample brief'), () => {
-      input.value = t(
-        'Duyệt đề xuất tính năng cho đội Product. PM tạo đề xuất, PO xem lý do và ưu tiên, sau đó duyệt hoặc yêu cầu bổ sung. MVP cần danh sách, chi tiết và lịch sử quyết định.',
-        'Approve feature requests within the Product team. PMs create a request, POs review rationale and priority, then approve or ask for more context. MVP needs a list, details and decision history.'
-      );
-      drafts[selected] = input.value;
-      input.focus();
+    const sample = el('div', '', 'agent-examples');
+    const exampleButtons = el('div', '', 'agent-example-buttons');
+    sample.append(el('strong', t('Thử với đề bài mẫu', 'Try an example')), exampleButtons);
+    examples().forEach((example) => {
+      exampleButtons.append(button(example.name, () => {
+        input.value = example.brief;
+        drafts.room = input.value;
+        input.focus();
+      }));
     });
     const stop = button(t('Dừng', 'Stop'), () => active?.controller.abort());
     const resume = button(t('Tiếp tục vòng', 'Resume round'), () => { void runRoom(); });
-    formActions.append(sample, resume, stop, send);
-    form.append(input, formActions, notice);
+    formActions.append(resume, stop, send);
+    form.append(sample, input, formActions, notice);
 
     const channels = [{ id: 'room', name: t('Phòng Agent', 'Agent room'), task: [t('Trao đổi chung theo lượt', 'Sequential team discussion')] }, ...roles];
     channels.forEach((channel) => {
@@ -275,11 +351,12 @@
     tabs.setAttribute('aria-label', t('Kênh trao đổi', 'Conversation channels'));
 
     function renderMessage(message) {
-      const role = roles.find((item) => item.id === message.role);
+      const role = steps.find((item) => item.id === message.role);
       const entry = el('article', '', 'agent-message');
       const detail = el('div');
       const byline = el('div', '', 'agent-byline');
       byline.append(el('strong', role?.name || t('Bạn', 'You')));
+      if (message.role === 'review') byline.append(el('span', t('Phản hồi QA', 'QA follow-up')));
       if (message.target) byline.append(el('span', '→ ' + message.target));
       detail.append(byline, el('p', message.text));
       entry.append(avatar(role), detail);
@@ -318,7 +395,7 @@
       }
       outcomes.append(el('p', state.keyMode ? t('Bản nháp AI · Cần duyệt', 'AI draft · Review required') : t('Bản nháp minh họa', 'Sample draft'), 'base-muted'));
       const details = el('div', '', 'agent-artifacts');
-      roles.forEach((role) => {
+      roomSteps().forEach((role) => {
         const output = state.outputs[role.id];
         if (!output) return;
         const artifact = el('details');
@@ -330,7 +407,7 @@
       if (completed()) {
         outcomes.append(button(t('Tải bàn giao (.md)', 'Download handoff (.md)'), () => {
           const title = state.keyMode ? t('Bản nháp AI', 'AI draft') : t('Bản nháp minh họa', 'Sample draft');
-          const sections = roles.map((role) => '## ' + t(...role.label) + '\n\n' + state.outputs[role.id].artifact);
+          const sections = roomSteps().map((role) => '## ' + t(...role.label) + '\n\n' + state.outputs[role.id].artifact);
           const screens = state.outputs.ux.screens.map((screen) => [
             '### ' + screen.title,
             screen.description,
@@ -352,6 +429,12 @@
       transcript.replaceChildren(...messages.map(renderMessage));
       if (!messages.length) transcript.append(el('p', room ? t('Gửi brief để PM/PO, UX/UI, Tech Lead và QA trao đổi theo lượt.', 'Send a brief for PM/PO, UX/UI, Tech Lead and QA to work through in turn.')
         : t('Hỏi riêng agent này về một quyết định hoặc đầu ra cần làm rõ.', 'Ask this agent directly about a decision or an output.'), 'agent-empty base-muted'));
+      if (active?.channel === selected) {
+        const speaker = steps.find((role) => role.id === active.role);
+        const pending = renderMessage({ role: speaker.id, text: t('Đang xử lý…', 'Working…') });
+        pending.classList.add('agent-message-pending');
+        transcript.append(pending);
+      }
       transcript.scrollTop = transcript.scrollHeight;
       input.placeholder = room ? t('Mô tả tính năng, người dùng và mục tiêu…', 'Describe the feature, users and goal…')
         : t('Nhắn riêng cho ', 'Message ') + channel.name + '…';
@@ -362,13 +445,16 @@
       stop.hidden = !active || active.channel !== selected;
       resume.hidden = !room || Boolean(active) || !state.brief || completed();
       notice.textContent = status;
-      stages.replaceChildren(...roles.map((role, index) => {
+      stages.hidden = !room;
+      stages.replaceChildren(...roomSteps().map((role, index) => {
         const stage = el('li');
         stage.dataset.state = active?.channel === 'room' && active.role === role.id ? 'running'
           : state.outputs[role.id] ? 'done' : 'waiting';
         const label = el('span');
         label.append(el('strong', role.name), el('small', t(...role.label)));
-        stage.append(el('span', String(index + 1), 'agent-stage-number'), label);
+        const stateLabel = { running: t('Đang xử lý', 'Working'), done: t('Đã xong', 'Done'), waiting: t('Đang chờ', 'Waiting') };
+        label.append(el('small', stateLabel[stage.dataset.state], 'agent-stage-status'));
+        stage.append(el('span', stage.dataset.state === 'done' ? '✓' : String(index + 1), 'agent-stage-number'), label);
         if (stage.dataset.state === 'running') stage.setAttribute('aria-current', 'step');
         return stage;
       }));
@@ -387,7 +473,7 @@
         void direct(roles.find((role) => role.id === selected), message, list);
         return;
       }
-      Object.assign(state, { brief: message, outputs: {}, next: 0, keyMode: Boolean(apiKey) });
+      Object.assign(state, { brief: message, outputs: {}, next: 0, keyMode: Boolean(apiKey), reviewEnabled: true });
       screenIndex = 0;
       save();
       void runRoom();

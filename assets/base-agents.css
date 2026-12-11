@@ -26,7 +26,7 @@
 
 .agent-stages {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -172,3 +172,11 @@
   .agent-thread, .agent-outcomes { padding: var(--space-3); }
   .agent-transcript { max-height: 360px; }
 }
+
+.agent-stages li[data-state="running"] { background: var(--accent); }
+.agent-stages li[data-state="running"] .agent-stage-status { color: var(--accent-foreground); }
+.agent-stages li[data-state="done"] .agent-stage-status { color: var(--foreground); }
+.agent-example-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.agent-example-buttons .btn { padding-inline: 12px; font-size: 13px; }
+.agent-message-pending { border-inline-start: 2px solid var(--primary); }
+.agent-message-pending p { color: var(--muted-foreground); }

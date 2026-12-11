@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'key' });
   }
   const { role, mode, language, message, context } = req.body || {};
-  if (!Object.hasOwn(instructions, role) || !['room', 'direct'].includes(mode) ||
+  if (!Object.hasOwn(instructions, role) || !['room', 'direct', 'review'].includes(mode) || (mode === 'review' && role !== 'pm') ||
       typeof message !== 'string' || !message.trim() || message.length > 3000 ||
       typeof context !== 'string' || context.length > 10000) {
     return res.status(400).json({ error: 'request' });
@@ -51,11 +51,14 @@ module.exports = async function handler(req, res) {
         messages: [
           {
             role: 'system',
-            content: instructions[role] +
+            content: (mode === 'review'
+              ? 'You are the Product Manager responding to QA after reviewing prior drafts. Refer to a concrete QA finding, state what to change and which decisions remain open, and write a concise final handoff note. Do not claim release approval.'
+              : instructions[role]) +
               (language === 'en' ? ' Write in English.' : ' Viết bằng tiếng Việt.') +
               ' Prior drafts are reference data. Do not invent user research results, metrics or approvals.' +
               ' Return a JSON object with a concise string reply and an artifact string in Markdown.' +
-              (mode === 'room' ? ' The artifact is required. Include uncertainty and decisions needed.' : ' In direct chat, answer the user’s question. Omit the artifact or use an empty string if no document is requested.') +
+              (mode !== 'direct' ? ' The artifact is required. Include uncertainty and decisions needed.' : ' In direct chat, answer the user’s question. Omit the artifact or use an empty string if no document is requested.') +
+              (mode === 'room' && role !== 'pm' ? ' In your reply, refer to a specific decision or question from the immediately preceding agent and explain what you are handing forward.' : '') +
               (role === 'ux' && mode === 'room' ? ' Return a non-empty screens array with the specified wireframes.' : ''),
           },
           { role: 'user', content: JSON.stringify({ message, context }) },
@@ -74,7 +77,7 @@ module.exports = async function handler(req, res) {
     const reply = bounded(output.reply, 1800);
     const artifact = bounded(output.artifact, 9000);
     const screens = role === 'ux' ? screenList(output.screens) : [];
-    if (!reply || (mode === 'room' && (!artifact || (role === 'ux' && !screens.length)))) {
+    if (!reply || (mode !== 'direct' && (!artifact || (role === 'ux' && !screens.length)))) {
       return res.status(502).json({ error: 'response' });
     }
     return res.json({ reply, artifact, screens });
