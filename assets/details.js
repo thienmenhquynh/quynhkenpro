@@ -345,6 +345,68 @@ window.PRODUCT_DETAILS = {
       "r": ""
     }
   },
+  "CS-07": {
+    "vi": {
+      "d": "Guglu Homes is a real estate marketplace for Canada: buyers and renters search listings as a list, split view or map, open a detailed listing page, and ask the Guglu AI assistant in plain language. A Services area covers photography, chefs and home services.",
+      "s": [],
+      "r": "",
+      "a": "Home buyers, renters and people looking for home services in Canada.",
+      "f": [
+        "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
+        "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
+        "Split view: Browse listing cards side by side with the map.",
+        "Map search: Price pins with layers for education, shopping, food, transport, healthcare and more.",
+        "Listing detail: Photo gallery, price, estimated monthly mortgage, property and building details, rooms and contacts.",
+        "Advanced filters: Listed-since date and features such as garage, driveway, loft or penthouse.",
+        "Guglu AI assistant: Ask to buy, rent or find a service in your own words, with suggested questions to start from.",
+        "Rentals: A dedicated Rent view with monthly prices.",
+        "Home services: Photography, chefs and home services with starting prices by city.",
+        "Mobile experience: Bottom navigation, a card feed and a full-screen assistant on phones."
+      ],
+      "fi": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "en": {
+      "d": "Guglu Homes is a real estate marketplace for Canada: buyers and renters search listings as a list, split view or map, open a detailed listing page, and ask the Guglu AI assistant in plain language. A Services area covers photography, chefs and home services.",
+      "s": [],
+      "r": "",
+      "a": "Home buyers, renters and people looking for home services in Canada.",
+      "f": [
+        "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
+        "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
+        "Split view: Browse listing cards side by side with the map.",
+        "Map search: Price pins with layers for education, shopping, food, transport, healthcare and more.",
+        "Listing detail: Photo gallery, price, estimated monthly mortgage, property and building details, rooms and contacts.",
+        "Advanced filters: Listed-since date and features such as garage, driveway, loft or penthouse.",
+        "Guglu AI assistant: Ask to buy, rent or find a service in your own words, with suggested questions to start from.",
+        "Rentals: A dedicated Rent view with monthly prices.",
+        "Home services: Photography, chefs and home services with starting prices by city.",
+        "Mobile experience: Bottom navigation, a card feed and a full-screen assistant on phones."
+      ],
+      "fi": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
   "NS-05": {
     "vi": {
       "d": "Chuyển một bài nguồn thành bài đăng mạng xã hội, video ngắn hoặc podcast ngay trong cùng một quy trình.\nAI hỗ trợ viết kịch bản, lồng tiếng và dựng bản đầu.\nBiên tập viên duyệt nội dung, chỉnh sửa và quyết định bản đăng.",

@@ -997,3 +997,13 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
   .vw-results > section { margin:0; }
   .vw-results.is-sticky { position:sticky; top:var(--story-nav-height); }
 }
+
+/* Gallery pairing wide desktop screens (2 per row) with tall phone screens (3 per row) */
+.vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; columns:auto; align-items:start; }
+.vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] > .vw-fig { margin:0; grid-column:span 3; }
+.vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] > .vw-fig:has(> img[width="780"]) { grid-column:span 2; }
+@media (max-width:640px) {
+  .vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] { gap:8px; }
+  .vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] > .vw-fig { grid-column:1 / -1; }
+  .vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] > .vw-fig:has(> img[width="780"]) { grid-column:span 3; }
+}
