@@ -350,7 +350,7 @@ window.PRODUCT_DETAILS = {
       "d": "Guglu Homes is a real estate marketplace for Canada: buyers and renters search listings as a list, split view or map, open a detailed listing page, and ask the Guglu AI assistant in plain language. A Services area covers photography, chefs and home services.",
       "s": [],
       "r": "",
-      "a": "Home buyers, renters and people looking for home services in Canada.",
+      "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
       "f": [
         "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
         "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
@@ -380,7 +380,7 @@ window.PRODUCT_DETAILS = {
       "d": "Guglu Homes is a real estate marketplace for Canada: buyers and renters search listings as a list, split view or map, open a detailed listing page, and ask the Guglu AI assistant in plain language. A Services area covers photography, chefs and home services.",
       "s": [],
       "r": "",
-      "a": "Home buyers, renters and people looking for home services in Canada.",
+      "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
       "f": [
         "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
         "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
