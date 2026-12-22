@@ -347,65 +347,123 @@ window.PRODUCT_DETAILS = {
   },
   "CS-07": {
     "vi": {
-      "d": "Guglu Homes is a real estate marketplace for Canada: buyers and renters search listings as a list, split view or map, open a detailed listing page, and ask the Guglu AI assistant in plain language. A Services area covers photography, chefs and home services.",
+      "highlights": [
+            [
+                  "3",
+                  "Ways to browse: list, split view and map"
+            ],
+            [
+                  "3",
+                  "Areas in one app: Buy, Rent and Services"
+            ]
+      ],
+      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.",
       "s": [],
       "r": "",
       "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
+      "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
       "f": [
-        "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
-        "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
-        "Split view: Browse listing cards side by side with the map.",
-        "Map search: Price pins with layers for education, shopping, food, transport, healthcare and more.",
-        "Listing detail: Photo gallery, price, estimated monthly mortgage, property and building details, rooms and contacts.",
-        "Advanced filters: Listed-since date and features such as garage, driveway, loft or penthouse.",
-        "Guglu AI assistant: Ask to buy, rent or find a service in your own words, with suggested questions to start from.",
-        "Rentals: A dedicated Rent view with monthly prices.",
-        "Home services: Photography, chefs and home services with starting prices by city.",
-        "Mobile experience: Bottom navigation, a card feed and a full-screen assistant on phones."
+            "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
+            "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
+            "Split view: Browse listing cards side by side with the map.",
+            "Map search: Price pins with layers for education, shopping, food, transport, healthcare and more.",
+            "Listing detail: Photo gallery, price, estimated monthly mortgage, property and building details, rooms and contacts.",
+            "Advanced filters: Listed-since date and features such as garage, driveway, loft or penthouse.",
+            "Guglu AI assistant: Ask to buy, rent or find a service in your own words, with suggested questions to start from.",
+            "Rentals: A dedicated Rent view with monthly prices.",
+            "Home services: Photography, chefs and home services with starting prices by city.",
+            "Mobile experience: Bottom navigation, a card feed and a full-screen assistant on phones."
       ],
       "fi": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        6,
-        7,
-        8,
-        9,
-        10
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+      ],
+      "cases": [
+            {
+                  "name": "Buying a home",
+                  "text": "Start from featured homes or search by city, narrow with filters, compare in split view, then open the listing for details, rooms and agent contacts."
+            },
+            {
+                  "name": "Renting a home",
+                  "text": "Switch to the Rent view to browse monthly rentals with the same filters, map and listing details."
+            },
+            {
+                  "name": "Asking the AI assistant",
+                  "text": "Describe the home you want in plain language and let Guglu AI help narrow the results instead of setting every filter by hand."
+            },
+            {
+                  "name": "Preparing a home for sale",
+                  "text": "Open Services to book photography, drone shots, twilight shoots and floor plans from providers listed by city."
+            }
       ]
-    },
+},
     "en": {
-      "d": "Guglu Homes is a real estate marketplace for Canada: buyers and renters search listings as a list, split view or map, open a detailed listing page, and ask the Guglu AI assistant in plain language. A Services area covers photography, chefs and home services.",
+      "highlights": [
+            [
+                  "3",
+                  "Ways to browse: list, split view and map"
+            ],
+            [
+                  "3",
+                  "Areas in one app: Buy, Rent and Services"
+            ]
+      ],
+      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.",
       "s": [],
       "r": "",
       "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
+      "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
       "f": [
-        "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
-        "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
-        "Split view: Browse listing cards side by side with the map.",
-        "Map search: Price pins with layers for education, shopping, food, transport, healthcare and more.",
-        "Listing detail: Photo gallery, price, estimated monthly mortgage, property and building details, rooms and contacts.",
-        "Advanced filters: Listed-since date and features such as garage, driveway, loft or penthouse.",
-        "Guglu AI assistant: Ask to buy, rent or find a service in your own words, with suggested questions to start from.",
-        "Rentals: A dedicated Rent view with monthly prices.",
-        "Home services: Photography, chefs and home services with starting prices by city.",
-        "Mobile experience: Bottom navigation, a card feed and a full-screen assistant on phones."
+            "Search across Canada: Buy, rent or find services, with filters for home type, price, beds and baths.",
+            "Featured and latest listings: Featured homes at the top, then a sortable feed of new listings.",
+            "Split view: Browse listing cards side by side with the map.",
+            "Map search: Price pins with layers for education, shopping, food, transport, healthcare and more.",
+            "Listing detail: Photo gallery, price, estimated monthly mortgage, property and building details, rooms and contacts.",
+            "Advanced filters: Listed-since date and features such as garage, driveway, loft or penthouse.",
+            "Guglu AI assistant: Ask to buy, rent or find a service in your own words, with suggested questions to start from.",
+            "Rentals: A dedicated Rent view with monthly prices.",
+            "Home services: Photography, chefs and home services with starting prices by city.",
+            "Mobile experience: Bottom navigation, a card feed and a full-screen assistant on phones."
       ],
       "fi": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        6,
-        7,
-        8,
-        9,
-        10
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+      ],
+      "cases": [
+            {
+                  "name": "Buying a home",
+                  "text": "Start from featured homes or search by city, narrow with filters, compare in split view, then open the listing for details, rooms and agent contacts."
+            },
+            {
+                  "name": "Renting a home",
+                  "text": "Switch to the Rent view to browse monthly rentals with the same filters, map and listing details."
+            },
+            {
+                  "name": "Asking the AI assistant",
+                  "text": "Describe the home you want in plain language and let Guglu AI help narrow the results instead of setting every filter by hand."
+            },
+            {
+                  "name": "Preparing a home for sale",
+                  "text": "Open Services to book photography, drone shots, twilight shoots and floor plans from providers listed by city."
+            }
       ]
-    }
+}
   },
   "NS-05": {
     "vi": {
