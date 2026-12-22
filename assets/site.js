@@ -702,6 +702,19 @@
             appendFeatureImage(f2, im2, title + ' · ' + label);
           });
         });
+        if (card.dataset.galleryLayout === 'case-web-mobile') {
+          /* Ảnh desktop trước, mobile sau; đánh số lại để lưới không bị lệch hàng */
+          var portrait = function (fig) {
+            var img = fig.querySelector('img');
+            return Number(img.getAttribute('height')) > Number(img.getAttribute('width')) ? 1 : 0;
+          };
+          [].slice.call(vEl.col.querySelectorAll('.vw-fig'))
+            .sort(function (a, b) { return portrait(a) - portrait(b); })
+            .forEach(function (fig, n) {
+              fig.querySelector('.code').textContent = String(n + 1).padStart(2, '0');
+              vEl.col.appendChild(fig);
+            });
+        }
         showViewer();
         if (window.gsap && !reduce.matches) gsap.fromTo(vEl.col, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
       }
