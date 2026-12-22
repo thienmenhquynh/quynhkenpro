@@ -303,6 +303,30 @@
       }
     }
 
+    if (detail.motion && detail.motion.items && detail.motion.items.length) {
+      var motion = section('voice-motion', detail.motion.title);
+      motion.classList.add('project-voice-motion');
+      if (detail.motion.text) motion.appendChild(checklist(detail.motion.text));
+      var strip = element('ul', 'vm-strip');
+      strip.setAttribute('role', 'list');
+      strip.tabIndex = 0;
+      strip.setAttribute('aria-label', detail.motion.title);
+      detail.motion.items.forEach(function (entry) {
+        var item = element('li', 'vm-item');
+        var shot = element('figure', 'vm-shot');
+        var img = element('img');
+        img.src = entry.image; img.alt = entry.name; img.loading = 'lazy'; img.decoding = 'async';
+        img.width = 640; img.height = 1077;
+        shot.appendChild(img);
+        item.appendChild(shot);
+        item.appendChild(element('h4', '', entry.name));
+        item.appendChild(element('p', '', entry.text));
+        strip.appendChild(item);
+      });
+      motion.appendChild(strip);
+      if (detail.motion.url) motion.appendChild(external(detail.motion.url, detail.motion.cta, 'btn btn-secondary'));
+    }
+
     if (detail.roadmap && detail.roadmap.length) {
       var roadmap = section('roadmap', t('Lộ trình', 'Roadmap'));
       var rail = element('ol', 'nr-roadmap-rail project-story-roadmap');

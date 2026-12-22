@@ -1007,3 +1007,15 @@ a.work-link.is-static[href^="/du-an/"] { cursor:pointer; }
   .vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] > .vw-fig { grid-column:1 / -1; }
   .vw-story:not([hidden]) ~ .vw-gallery [data-gallery-layout="case-web-mobile"] > .vw-fig:has(> img[width="780"]) { grid-column:span 3; }
 }
+
+/* Guglu Voice Motion: five phone mockups, swipe horizontally when they do not fit */
+.project-voice-motion .vm-strip{display:flex;gap:18px;overflow-x:auto;list-style:none;margin:20px -4px 22px;padding:4px 4px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.project-voice-motion .vm-item{flex:1 0 176px;scroll-snap-align:start}
+.project-voice-motion .vm-item h4{margin:12px 0 4px;font-size:15px}
+.project-voice-motion .vm-item p{margin:0;font-size:13px;line-height:1.5;opacity:.75}
+.project-voice-motion .vm-shot{margin:0}
+.project-voice-motion .vm-shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
+@media (max-width:640px){
+  .project-voice-motion .vm-strip{scroll-snap-type:x mandatory}
+  .project-voice-motion .vm-item{flex:0 0 min(64vw,240px)}
+}

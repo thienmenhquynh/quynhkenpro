@@ -362,6 +362,39 @@ window.PRODUCT_DETAILS = {
       "r": "",
       "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
       "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
+      "motion": {
+        "title": "Voice Motion",
+        "text": "When someone talks to the Guglu AI assistant, the background reacts to how loud they speak. Five prototype looks were explored on the same Talk screen.\nSwipe through the five options, or open the live prototype to try them with a sample voice or your own microphone.",
+        "items": [
+          {
+            "image": "/assets/optimized/feat/guglu-vm-1-breathing-glow.webp",
+            "name": "1 · Breathing glow",
+            "text": "The screen's soft colours swell and brighten as the voice gets louder."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-2-sound-waves.webp",
+            "name": "2 · Sound waves",
+            "text": "Three blurred waves rise and roll faster with each word."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-3-ripples.webp",
+            "name": "3 · Ripples from the bar",
+            "text": "Soft rings spread from the message box on every loud syllable."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-4-rising-horizon.webp",
+            "name": "4 · Rising horizon",
+            "text": "A band of light climbs from the bottom with the volume, with a bright crest."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-5-edge-glow.webp",
+            "name": "5 · Edge glow",
+            "text": "Light runs round the screen edge and thickens as you speak."
+          }
+        ],
+        "url": "https://guglu-ai-options.vercel.app/voice-motion",
+        "cta": "Try Voice Motion"
+      },
       "cases": [
         {
           "name": "Buying a home",
@@ -397,6 +430,39 @@ window.PRODUCT_DETAILS = {
       "r": "",
       "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
       "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
+      "motion": {
+        "title": "Voice Motion",
+        "text": "When someone talks to the Guglu AI assistant, the background reacts to how loud they speak. Five prototype looks were explored on the same Talk screen.\nSwipe through the five options, or open the live prototype to try them with a sample voice or your own microphone.",
+        "items": [
+          {
+            "image": "/assets/optimized/feat/guglu-vm-1-breathing-glow.webp",
+            "name": "1 · Breathing glow",
+            "text": "The screen's soft colours swell and brighten as the voice gets louder."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-2-sound-waves.webp",
+            "name": "2 · Sound waves",
+            "text": "Three blurred waves rise and roll faster with each word."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-3-ripples.webp",
+            "name": "3 · Ripples from the bar",
+            "text": "Soft rings spread from the message box on every loud syllable."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-4-rising-horizon.webp",
+            "name": "4 · Rising horizon",
+            "text": "A band of light climbs from the bottom with the volume, with a bright crest."
+          },
+          {
+            "image": "/assets/optimized/feat/guglu-vm-5-edge-glow.webp",
+            "name": "5 · Edge glow",
+            "text": "Light runs round the screen edge and thickens as you speak."
+          }
+        ],
+        "url": "https://guglu-ai-options.vercel.app/voice-motion",
+        "cta": "Try Voice Motion"
+      },
       "cases": [
         {
           "name": "Buying a home",
