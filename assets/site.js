@@ -659,6 +659,7 @@
         vEl.col.classList.add('is-feat');
         delete vEl.col.dataset.galleryLayout;
         var card = pcards[i];
+        if (card.dataset.galleryLayout) vEl.col.dataset.galleryLayout = card.dataset.galleryLayout;
         fillFeat(i);
         vEl.col.innerHTML = '';
         var detailCover = card.getAttribute('data-detail-cover');
