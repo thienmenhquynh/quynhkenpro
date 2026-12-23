@@ -357,8 +357,33 @@ window.PRODUCT_DETAILS = {
           "Areas in one app: Buy, Rent and Services"
         ]
       ],
-      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.",
-      "s": [],
+      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.\nTraffic figures below are Similarweb estimates for guglu.ca, November 2026.",
+      "s": [
+        [
+          "2.9K",
+          "Monthly visits to guglu.ca (Similarweb est., Nov 2026)"
+        ],
+        [
+          "#2,124",
+          "Rank in Canada's Real Estate category"
+        ],
+        [
+          "100%",
+          "Of visits come from Canada"
+        ],
+        [
+          "31.94%",
+          "Bounce rate"
+        ],
+        [
+          "1.93",
+          "Pages per visit"
+        ],
+        [
+          "39.6%",
+          "Of visits from organic search"
+        ]
+      ],
       "r": "",
       "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
       "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
@@ -425,8 +450,33 @@ window.PRODUCT_DETAILS = {
           "Areas in one app: Buy, Rent and Services"
         ]
       ],
-      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.",
-      "s": [],
+      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.\nTraffic figures below are Similarweb estimates for guglu.ca, November 2026.",
+      "s": [
+        [
+          "2.9K",
+          "Monthly visits to guglu.ca (Similarweb est., Nov 2026)"
+        ],
+        [
+          "#2,124",
+          "Rank in Canada's Real Estate category"
+        ],
+        [
+          "100%",
+          "Of visits come from Canada"
+        ],
+        [
+          "31.94%",
+          "Bounce rate"
+        ],
+        [
+          "1.93",
+          "Pages per visit"
+        ],
+        [
+          "39.6%",
+          "Of visits from organic search"
+        ]
+      ],
       "r": "",
       "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
       "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
