@@ -357,11 +357,11 @@ window.PRODUCT_DETAILS = {
           "Areas in one app: Buy, Rent and Services"
         ]
       ],
-      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.\nTraffic figures below are Similarweb estimates for guglu.ca, November 2026.",
+      "d": "A Canadian real estate marketplace for buying, renting and home services.\nSearch as a list, split view or map, and ask the Guglu AI assistant in plain language.\nTraffic figures: Similarweb estimates, Nov 2026.",
       "s": [
         [
           "2.9K",
-          "Monthly visits to guglu.ca (Similarweb est., Nov 2026)"
+          "Monthly visits (Similarweb est., Nov 2026)"
         ],
         [
           "#2,124",
@@ -385,36 +385,36 @@ window.PRODUCT_DETAILS = {
         ]
       ],
       "r": "",
-      "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
-      "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
+      "a": "Buyers: Search homes for sale and narrow with filters or AI.\nRenters: Browse monthly rentals.\nSellers: Book photos, drone shots and floor plans.\nRealtors and agents: Feature listings and get enquiries.\nBrokers and lawyers: Listed as contacts on each listing.\nService providers: Get listed by city with starting prices.",
+      "problem": "Home search is spread across listing sites, maps, agents and service providers.\nGuglu Homes brings them into one experience on desktop and mobile.",
       "motion": {
         "title": "Voice Motion",
-        "text": "When someone talks to the Guglu AI assistant, the background reacts to how loud they speak. Five prototype looks were explored on the same Talk screen.\nSwipe through the five options, or open the live prototype to try them with a sample voice or your own microphone.",
+        "text": "The background reacts to how loud you speak to the AI assistant. Five looks explored: swipe through them or try the live prototype.",
         "items": [
           {
             "image": "/assets/optimized/feat/guglu-vm-1-breathing-glow.webp",
             "name": "1 · Breathing glow",
-            "text": "The screen's soft colours swell and brighten as the voice gets louder."
+            "text": "Soft colours swell with your voice."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-2-sound-waves.webp",
             "name": "2 · Sound waves",
-            "text": "Three blurred waves rise and roll faster with each word."
+            "text": "Three waves rise with each word."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-3-ripples.webp",
             "name": "3 · Ripples from the bar",
-            "text": "Soft rings spread from the message box on every loud syllable."
+            "text": "Rings spread from the message box."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-4-rising-horizon.webp",
             "name": "4 · Rising horizon",
-            "text": "A band of light climbs from the bottom with the volume, with a bright crest."
+            "text": "A band of light climbs with the volume."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-5-edge-glow.webp",
             "name": "5 · Edge glow",
-            "text": "Light runs round the screen edge and thickens as you speak."
+            "text": "Light runs round the screen edge."
           }
         ],
         "url": "https://guglu-ai-options.vercel.app/voice-motion",
@@ -423,19 +423,19 @@ window.PRODUCT_DETAILS = {
       "cases": [
         {
           "name": "Buying a home",
-          "text": "Start from featured homes or search by city, narrow with filters, compare in split view, then open the listing for details, rooms and agent contacts."
+          "text": "Search by city, filter, compare in split view, open the listing."
         },
         {
           "name": "Renting a home",
-          "text": "Switch to the Rent view to browse monthly rentals with the same filters, map and listing details."
+          "text": "Switch to Rent and browse with the same filters and map."
         },
         {
           "name": "Asking the AI assistant",
-          "text": "Describe the home you want in plain language and let Guglu AI help narrow the results instead of setting every filter by hand."
+          "text": "Describe the home you want and let the AI narrow results."
         },
         {
           "name": "Preparing a home for sale",
-          "text": "Open Services to book photography, drone shots, twilight shoots and floor plans from providers listed by city."
+          "text": "Book photography, drone shots and floor plans in Services."
         }
       ]
     },
@@ -450,11 +450,11 @@ window.PRODUCT_DETAILS = {
           "Areas in one app: Buy, Rent and Services"
         ]
       ],
-      "d": "Guglu Homes is a Canadian real estate marketplace that puts buying, renting and home services in one place.\nBuyers and renters search as a list, in split view or on the map, open a detailed listing page and ask the Guglu AI assistant in plain language.\nA Services area connects owners and tenants with photographers, chefs and other home professionals.\nTraffic figures below are Similarweb estimates for guglu.ca, November 2026.",
+      "d": "A Canadian real estate marketplace for buying, renting and home services.\nSearch as a list, split view or map, and ask the Guglu AI assistant in plain language.\nTraffic figures: Similarweb estimates, Nov 2026.",
       "s": [
         [
           "2.9K",
-          "Monthly visits to guglu.ca (Similarweb est., Nov 2026)"
+          "Monthly visits (Similarweb est., Nov 2026)"
         ],
         [
           "#2,124",
@@ -478,36 +478,36 @@ window.PRODUCT_DETAILS = {
         ]
       ],
       "r": "",
-      "a": "Buyers: Search homes for sale across Canada as a list, in split view or on the map, and narrow results with filters and the AI assistant.\nRenters: Browse monthly rentals in a dedicated Rent view.\nSellers: Find listing photography, drone photos, twilight shoots and floor plans to prepare a home for sale.\nRealtors and agents: Feature listings and receive enquiries through the contact form on each listing page.\nMortgage brokers and lawyers: Appear as contacts on each listing page for buyers who need financing or legal help.\nService providers: Photographers, chefs and other home service pros are listed by city with starting prices.",
-      "problem": "Home search in Canada is spread across listing sites, map tools, agent contacts and separate service providers.\nBuyers and renters repeat the same filters on each site, and have to jump between tools to compare homes, see them on a map and find help with photos, legal or mortgage questions.\nGuglu Homes brings these steps into one consistent experience on desktop and mobile.",
+      "a": "Buyers: Search homes for sale and narrow with filters or AI.\nRenters: Browse monthly rentals.\nSellers: Book photos, drone shots and floor plans.\nRealtors and agents: Feature listings and get enquiries.\nBrokers and lawyers: Listed as contacts on each listing.\nService providers: Get listed by city with starting prices.",
+      "problem": "Home search is spread across listing sites, maps, agents and service providers.\nGuglu Homes brings them into one experience on desktop and mobile.",
       "motion": {
         "title": "Voice Motion",
-        "text": "When someone talks to the Guglu AI assistant, the background reacts to how loud they speak. Five prototype looks were explored on the same Talk screen.\nSwipe through the five options, or open the live prototype to try them with a sample voice or your own microphone.",
+        "text": "The background reacts to how loud you speak to the AI assistant. Five looks explored: swipe through them or try the live prototype.",
         "items": [
           {
             "image": "/assets/optimized/feat/guglu-vm-1-breathing-glow.webp",
             "name": "1 · Breathing glow",
-            "text": "The screen's soft colours swell and brighten as the voice gets louder."
+            "text": "Soft colours swell with your voice."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-2-sound-waves.webp",
             "name": "2 · Sound waves",
-            "text": "Three blurred waves rise and roll faster with each word."
+            "text": "Three waves rise with each word."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-3-ripples.webp",
             "name": "3 · Ripples from the bar",
-            "text": "Soft rings spread from the message box on every loud syllable."
+            "text": "Rings spread from the message box."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-4-rising-horizon.webp",
             "name": "4 · Rising horizon",
-            "text": "A band of light climbs from the bottom with the volume, with a bright crest."
+            "text": "A band of light climbs with the volume."
           },
           {
             "image": "/assets/optimized/feat/guglu-vm-5-edge-glow.webp",
             "name": "5 · Edge glow",
-            "text": "Light runs round the screen edge and thickens as you speak."
+            "text": "Light runs round the screen edge."
           }
         ],
         "url": "https://guglu-ai-options.vercel.app/voice-motion",
@@ -516,19 +516,19 @@ window.PRODUCT_DETAILS = {
       "cases": [
         {
           "name": "Buying a home",
-          "text": "Start from featured homes or search by city, narrow with filters, compare in split view, then open the listing for details, rooms and agent contacts."
+          "text": "Search by city, filter, compare in split view, open the listing."
         },
         {
           "name": "Renting a home",
-          "text": "Switch to the Rent view to browse monthly rentals with the same filters, map and listing details."
+          "text": "Switch to Rent and browse with the same filters and map."
         },
         {
           "name": "Asking the AI assistant",
-          "text": "Describe the home you want in plain language and let Guglu AI help narrow the results instead of setting every filter by hand."
+          "text": "Describe the home you want and let the AI narrow results."
         },
         {
           "name": "Preparing a home for sale",
-          "text": "Open Services to book photography, drone shots, twilight shoots and floor plans from providers listed by city."
+          "text": "Book photography, drone shots and floor plans in Services."
         }
       ]
     }
