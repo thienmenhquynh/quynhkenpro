@@ -786,7 +786,7 @@ p, li, small { text-wrap:pretty; }
   section, .hero { padding:32px 0; }
   .pf-intro { position:static; }
   .area[hidden] { display:flex !important; }
-  .work[hidden] { display:block !important; }
+  .work[hidden]:not([data-off]) { display:block !important; }
   .viewer, .work-hover { display:none !important; }
 }
 

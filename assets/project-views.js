@@ -70,7 +70,7 @@
     { key: 're', vi: 'Bất động sản', en: 'Real estate' },
     { key: 'archive', vi: 'Dự án khác', en: 'Other projects' }
   ];
-  var sources = Array.from(root.querySelectorAll('.pcards .pcard, .works-list > .work'));
+  var sources = Array.from(root.querySelectorAll('.pcards .pcard, .works-list > .work:not([data-off])'));
   function english() { return window.I18N && I18N.lang === 'en'; }
   function label(vi, en) { return english() ? en : vi; }
   function text(source, selector) {

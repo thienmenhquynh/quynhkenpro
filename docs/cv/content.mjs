@@ -10,7 +10,7 @@ export const vi = {
     languages: 'Ngôn ngữ', extra: 'Hoạt động khác', experience: 'Kinh nghiệm làm việc',
     previous: 'Kinh nghiệm trước đó', portfolio: 'Sản phẩm tiêu biểu tại NetSpace',
     leadership: 'Lãnh đạo & vận hành', method: 'Vibe Design trong thực tế',
-    selectedDesign: 'Case study thiết kế', aiProjects: 'Dự án tích hợp AI', domains: 'Danh mục 25 sản phẩm · 4 mảng', process: 'Cách tôi làm việc',
+    selectedDesign: 'Case study thiết kế', aiProjects: 'Dự án tích hợp AI', domains: 'Sản phẩm trọng tâm theo lĩnh vực', process: 'Cách tôi làm việc',
   },
   education: [
     ['Arena Multimedia', '2010 – 2012 · Chuyên gia Nghệ thuật Đa phương tiện · Thủ khoa khóa II'],
@@ -33,10 +33,10 @@ export const vi = {
     'Chủ trì UAT và nghiệm thu trước production. Đào tạo đội ngũ dùng AI và chốt yêu cầu với Dev bằng prototype chạy được trước sprint.',
   ],
   domains: [
-    ['Truyền thông', '8 sản phẩm · NetCMS, NetStory, NetEvent, NetRace, MXH Góc Nhìn Mới'],
-    ['AI & hạ tầng dùng chung', '5 sản phẩm · NetAgent, NetSocial, Crawler Big Data, Matrix'],
-    ['KOL / MCN', '5 sản phẩm · Kol.gov.vn, Kolhub.vn, KOLSafety'],
-    ['Bất động sản', '7 sản phẩm · Thiên Việt, Nhadat247, NetRoom'],
+    ['Sự kiện', 'NetRace, NetFoto'],
+    ['Truyền thông', 'NetCMS, NetStory'],
+    ['KOL / MCN', 'Kol.gov.vn, KOLSafety'],
+    ['Bất động sản', 'Nhadat247'],
   ],
   history: [
     {
@@ -95,12 +95,12 @@ export const vi = {
   },
   aiMethod: [
     {
-      title: 'Vibe Design cho danh mục NetSpace',
+      title: 'Vibe Design từ ý tưởng đến sprint',
       body: 'Dựng giao diện và prototype chạy được bằng Claude Code, Lovable, v0. Kiểm chứng với người dùng và các bên liên quan, rồi chốt yêu cầu với Dev trước sprint.',
     },
     {
-      title: 'NetAgent & hạ tầng AI dùng chung',
-      body: 'Định hướng NetAgent (trợ lý AI), NetSocial (tòa soạn hội tụ), Crawler Big Data và Matrix chat/call cho danh mục sản phẩm.',
+      title: 'AI trong sản phẩm',
+      body: 'NetRace Photo tìm ảnh bằng BIB và khuôn mặt. NetStory tạo e-magazine ngay trong NetCMS. KOLSafety quét nội dung và cảnh báo vi phạm.',
     },
   ],
 };
@@ -116,7 +116,7 @@ export const en = {
     languages: 'Languages', extra: 'Additional activities', experience: 'Work experience',
     previous: 'Previous experience', portfolio: 'Selected NetSpace products',
     leadership: 'Leadership & operations', method: 'Vibe Design in practice',
-    selectedDesign: 'Design case studies', aiProjects: 'AI-powered projects', domains: '25 products across four areas', process: 'How I work',
+    selectedDesign: 'Design case studies', aiProjects: 'AI-powered projects', domains: 'Core products by domain', process: 'How I work',
   },
   education: [
     ['Arena Multimedia', '2010 – 2012 · Multimedia Arts Specialist · Valedictorian, Class II'],
@@ -139,10 +139,10 @@ export const en = {
     'Lead UAT and sign off releases. Train the team to use AI and use working prototypes to agree requirements with developers before each sprint.',
   ],
   domains: [
-    ['Media', '8 products · NetCMS, NetStory, NetEvent, NetRace, MXH Góc Nhìn Mới'],
-    ['AI & shared infrastructure', '5 products · NetAgent, NetSocial, Crawler Big Data, Matrix'],
-    ['KOL / MCN', '5 products · Kol.gov.vn, Kolhub.vn, KOLSafety'],
-    ['Real estate', '7 products · Thiên Việt, Nhadat247, NetRoom'],
+    ['Events', 'NetRace, NetFoto'],
+    ['Media', 'NetCMS, NetStory'],
+    ['KOL / MCN', 'Kol.gov.vn, KOLSafety'],
+    ['Real estate', 'Nhadat247'],
   ],
   history: [
     {
@@ -201,12 +201,12 @@ export const en = {
   },
   aiMethod: [
     {
-      title: 'Vibe Design for the NetSpace portfolio',
+      title: 'Vibe Design from idea to sprint',
       body: 'Build working interfaces and prototypes with Claude Code, Lovable and v0. Validate them with users and stakeholders, then agree requirements with developers before a sprint.',
     },
     {
-      title: 'NetAgent & shared AI infrastructure',
-      body: 'Set direction for NetAgent (AI assistant), NetSocial (converged newsroom), Crawler Big Data and Matrix chat and calls.',
+      title: 'AI inside products',
+      body: 'NetRace Photo finds photos by BIB and face. NetStory generates e-magazines inside NetCMS. KOLSafety scans content and flags violations.',
     },
   ],
 };
@@ -215,9 +215,9 @@ export const profiles = [
   {
     lang: 'vi', role: 'Product Manager · Product Owner', type: 'product',
     file: 'Hoang-Xuan-Quynh-CV.pdf', path: '/',
-    summary: 'Hơn 10 năm làm sản phẩm số, trong đó 4 năm sở hữu sản phẩm ở các mảng B2B SaaS, marketplace, truyền thông, KOL/MCN và bất động sản. Hiện quản lý 25 sản phẩm và dẫn dắt Khối Công nghệ 28–30 người tại NetSpace. Tập trung vào product discovery, ưu tiên danh mục theo dữ liệu, monetization, Trust & Safety và AI-assisted prototyping.',
-    stats: [['10+', 'Năm làm sản phẩm số'], ['4', 'Năm sở hữu sản phẩm'], ['25', 'Sản phẩm tại NetSpace'], ['28–30', 'Nhân sự dẫn dắt']],
-    current: 'Sở hữu chiến lược và roadmap cho danh mục 25 sản phẩm trên bốn mảng. Dẫn dắt Khối Công nghệ 28–30 người gồm PO, UI/UX, Frontend, Backend và Tester. Chịu trách nhiệm theo dõi kết quả sau phát hành.',
+    summary: 'Hơn 10 năm làm sản phẩm số, trong đó 4 năm sở hữu sản phẩm ở các mảng B2B SaaS, marketplace, truyền thông, KOL/MCN và bất động sản. Hiện dẫn dắt Khối Công nghệ 28–30 người tại NetSpace, trọng tâm là NetRace, Kol.gov.vn và NetCMS. Tập trung vào product discovery, ưu tiên theo dữ liệu, monetization, Trust & Safety và AI-assisted prototyping.',
+    stats: [['10+', 'Năm làm sản phẩm số'], ['4', 'Năm sở hữu sản phẩm'], ['20.000+', 'Truy cập Kol.gov.vn tuần đầu'], ['28–30', 'Nhân sự dẫn dắt']],
+    current: 'Sở hữu chiến lược và roadmap, trọng tâm là NetRace, Kol.gov.vn và NetCMS. Dẫn dắt Khối Công nghệ 28–30 người gồm PO, UI/UX, Frontend, Backend và Tester. Chịu trách nhiệm theo dõi kết quả sau phát hành.',
     skills: [
       ['Product Strategy', 'Discovery · Roadmap · Prioritization · MVP · Go-to-market · User research'],
       ['Delivery', 'Backlog · Epic · User Story · Acceptance criteria · PRD/BRD · Agile/Scrum · UAT'],
@@ -230,9 +230,9 @@ export const profiles = [
   {
     lang: 'vi', role: 'Senior / Lead Product Designer', type: 'design',
     file: 'Hoang-Xuan-Quynh-CV-Designer.pdf', path: '/designer',
-    summary: 'Hơn 10 năm thiết kế sản phẩm số, từ fintech, game và SaaS đến truyền thông và bất động sản. Từng dẫn dắt đội thiết kế tại KiotViet. Hiện định hướng UX cho danh mục 25 sản phẩm tại NetSpace, chuẩn hóa giao diện bằng Design System và dùng AI để dựng prototype chạy được trước khi bàn giao cho Dev.',
-    stats: [['10+', 'Năm thiết kế sản phẩm'], ['200K+', 'Người dùng Weeboo'], ['10K+', 'Chủ shop kích hoạt website'], ['25', 'Sản phẩm định hướng UX']],
-    current: 'Dẫn dắt UX/UI cho 25 sản phẩm và chuẩn hóa giao diện web, mobile bằng Design System. Với NetRace, định phạm vi pilot và thiết kế trải nghiệm nền tảng đa bên cho vận động viên, ban tổ chức và nhiếp ảnh gia, từ web bán vé đến cổng check-in NetRace OS và luồng tìm ảnh. Phối hợp 4 PO, Dev và QA để review thiết kế và chốt yêu cầu bằng prototype.',
+    summary: 'Hơn 10 năm thiết kế sản phẩm số, từ fintech, game và SaaS đến truyền thông và bất động sản. Từng dẫn dắt đội thiết kế tại KiotViet. Hiện định hướng UX cho NetRace, Kol.gov.vn, NetCMS và KOLSafety tại NetSpace, chuẩn hóa giao diện bằng Design System và dùng AI để dựng prototype chạy được trước khi bàn giao cho Dev.',
+    stats: [['10+', 'Năm thiết kế sản phẩm'], ['200K+', 'Người dùng Weeboo'], ['10K+', 'Chủ shop kích hoạt website'], ['30K+', 'Ảnh NetRace qua 3 giải']],
+    current: 'Dẫn dắt UX/UI cho các sản phẩm trọng tâm và chuẩn hóa giao diện web, mobile bằng Design System. Với NetRace, định phạm vi pilot và thiết kế trải nghiệm nền tảng đa bên cho vận động viên, ban tổ chức và nhiếp ảnh gia, từ web bán vé đến cổng check-in NetRace OS và luồng tìm ảnh. Phối hợp 4 PO, Dev và QA để review thiết kế và chốt yêu cầu bằng prototype.',
     currentResult: 'NetRace Photo hoàn thiện trong 1 sprint và xử lý 30.000+ ảnh qua 3 giải. Marketplace Nhadat247 đạt 3.000+ tài khoản mới trong 30 ngày.',
     skills: [
       ['UX & Research', 'User research · Persona · User flow · Information architecture · Wireframe · Usability test'],
@@ -248,10 +248,6 @@ export const profiles = [
     cases: [
       { title: 'KiotViet Web', body: 'Website bán hàng và Page Builder kéo thả cho chủ shop.', result: '10.000+ chủ shop kích hoạt website.' },
       { title: 'Weeboo', body: 'Truyện tranh, tiểu thuyết và trải nghiệm mua trong ứng dụng.', result: '200.000+ người dùng.' },
-      { title: 'Salala', body: 'Ứng dụng AI Edge Computing và Sharing Economy.' },
-      { title: 'TuneFM', body: 'Ứng dụng truyện audio, radio và podcast.' },
-      { title: 'Đọc Báo 24h', body: 'Tin tức 24/7, gợi ý theo người dùng.' },
-      { title: 'MetaZone', body: 'Game xây thành phố NFT trong metaverse.' },
     ],
     leadership: [
       'Dẫn dắt các buổi đánh giá thiết kế (design critique) và hướng dẫn designer trong đội.',
@@ -264,9 +260,9 @@ export const profiles = [
   {
     lang: 'en', role: 'Product Manager · Product Owner', type: 'product',
     file: 'Hoang-Xuan-Quynh-CV-EN.pdf', path: '/en',
-    summary: 'I have spent over 10 years building digital products, including four years owning products across B2B SaaS, marketplaces, media, KOL/MCN and real estate. At NetSpace, I manage 25 products and lead a 28–30 person technology division. I focus on product discovery, data-informed prioritisation, monetisation, Trust & Safety and AI-assisted prototyping.',
-    stats: [['10+', 'Years in digital products'], ['4', 'Years of product ownership'], ['25', 'Products at NetSpace'], ['28–30', 'People led']],
-    current: 'Own the strategy and roadmap for 25 products across four areas. Lead a 28–30 person division across product ownership, UI/UX, frontend, backend and testing. Track outcomes after launch.',
+    summary: 'I have spent over 10 years building digital products, including four years owning products across B2B SaaS, marketplaces, media, KOL/MCN and real estate. At NetSpace, I lead a 28–30 person technology division focused on NetRace, Kol.gov.vn and NetCMS. I focus on product discovery, data-informed prioritisation, monetisation, Trust & Safety and AI-assisted prototyping.',
+    stats: [['10+', 'Years in digital products'], ['4', 'Years of product ownership'], ['20,000+', 'Kol.gov.vn first-week visitors'], ['28–30', 'People led']],
+    current: 'Own strategy and roadmap, focused on NetRace, Kol.gov.vn and NetCMS. Lead a 28–30 person division across product ownership, UI/UX, frontend, backend and testing. Track outcomes after launch.',
     skills: [
       ['Product Strategy', 'Discovery · Roadmaps · Prioritisation · MVP · Go-to-market · User research'],
       ['Delivery', 'Backlogs · Epics · User stories · Acceptance criteria · PRDs/BRDs · Agile/Scrum · UAT'],
@@ -279,9 +275,9 @@ export const profiles = [
   {
     lang: 'en', role: 'Senior / Lead Product Designer', type: 'design',
     file: 'Hoang-Xuan-Quynh-CV-Designer-EN.pdf', path: '/en/designer',
-    summary: 'I have spent over 10 years designing digital products across fintech, games, SaaS, media and real estate. I led the design team at KiotViet. At NetSpace, I lead UX direction for 25 products, standardise interfaces with a design system and use AI to build working prototypes before handoff.',
-    stats: [['10+', 'Years in product design'], ['200K+', 'Weeboo users'], ['10K+', 'Merchants activated a website'], ['25', 'Products with UX direction']],
-    current: 'Lead UX/UI for 25 products and standardise web and mobile interfaces with a design system. Scope the NetRace pilot and design its multi-sided platform for runners, organisers and photographers across the ticketing website, NetRace OS check-in portal and photo search. Review designs with four product owners, engineering and QA, and agree requirements through prototypes.',
+    summary: 'I have spent over 10 years designing digital products across fintech, games, SaaS, media and real estate. I led the design team at KiotViet. At NetSpace, I lead UX direction for NetRace, Kol.gov.vn, NetCMS and KOLSafety, standardise interfaces with a design system and use AI to build working prototypes before handoff.',
+    stats: [['10+', 'Years in product design'], ['200K+', 'Weeboo users'], ['10K+', 'Merchants activated a website'], ['30K+', 'NetRace photos across 3 races']],
+    current: 'Lead UX/UI for core products and standardise web and mobile interfaces with a design system. Scope the NetRace pilot and design its multi-sided platform for runners, organisers and photographers across the ticketing website, NetRace OS check-in portal and photo search. Review designs with four product owners, engineering and QA, and agree requirements through prototypes.',
     currentResult: 'NetRace Photo was built in one sprint and processed 30,000+ photos across three races. The Nhadat247 marketplace reached 3,000+ new accounts in 30 days.',
     skills: [
       ['UX & Research', 'User research · Personas · User flows · Information architecture · Wireframing · Usability testing'],
@@ -297,10 +293,6 @@ export const profiles = [
     cases: [
       { title: 'KiotViet Web', body: 'Storefronts and a drag-and-drop page builder for merchants.', result: '10,000+ merchants activated a website.' },
       { title: 'Weeboo', body: 'Comics, novels and an in-app purchase experience.', result: '200,000+ users.' },
-      { title: 'Salala', body: 'An AI edge computing and sharing economy app.' },
-      { title: 'TuneFM', body: 'An app for audio stories, radio and podcasts.' },
-      { title: 'Đọc Báo 24h', body: 'Round-the-clock news with personalised recommendations.' },
-      { title: 'MetaZone', body: 'A game for building an NFT city in the metaverse.' },
     ],
     leadership: [
       'Lead design critiques and mentor designers on the team.',
@@ -314,8 +306,8 @@ export const profiles = [
     lang: 'vi', role: 'AI Product Builder · Product Manager', type: 'ai',
     file: 'Hoang-Xuan-Quynh-CV-AI-Product.pdf', path: '/ai-product?lang=vi',
     summary: 'Product Manager với hơn 10 năm làm sản phẩm số và 4 năm sở hữu sản phẩm. Tôi dùng Claude Code, Lovable và v0 để biến ý tưởng thành prototype chạy được rồi kiểm chứng với người dùng thật. Đã đưa AI vào luồng tìm ảnh NetRace, tạo e-magazine trong NetStory và quy trình của Khối Công nghệ 28–30 người.',
-    stats: [['20.000+', 'Truy cập Kol.gov.vn tuần đầu'], ['30.000+', 'Ảnh qua 3 giải NetRace'], ['3.000+', 'Tài khoản Nhadat247 / 30 ngày'], ['25', 'Sản phẩm sở hữu']],
-    current: 'Sở hữu end-to-end danh mục 25 sản phẩm, gồm AI dùng chung (NetAgent, NetStory, Crawler Big Data). Dẫn dắt Khối Công nghệ 28–30 người và chịu trách nhiệm kết quả với người dùng thật.',
+    stats: [['20.000+', 'Truy cập Kol.gov.vn tuần đầu'], ['30.000+', 'Ảnh qua 3 giải NetRace'], ['3.000+', 'Tài khoản Nhadat247 / 30 ngày'], ['28–30', 'Nhân sự dẫn dắt']],
+    current: 'Sở hữu end-to-end các sản phẩm AI trọng tâm: NetRace Photo, NetStory và KOLSafety. Dẫn dắt Khối Công nghệ 28–30 người và chịu trách nhiệm kết quả với người dùng thật.',
     skills: [
       ['AI & Vibe Design', 'Claude Code · Lovable · v0 / Bolt · AI-assisted prototyping · LLM / AI Agent · AI workflow'],
       ['Product', 'Discovery · Prioritization · MVP · Roadmap · Go-to-market'],
@@ -329,8 +321,8 @@ export const profiles = [
     lang: 'en', role: 'AI Product Builder · Product Manager', type: 'ai',
     file: 'Hoang-Xuan-Quynh-CV-AI-Product-EN.pdf', path: '/ai-product',
     summary: 'Product Manager with 10+ years in digital products and four years owning products. I use Claude Code, Lovable and v0 to build working prototypes, then validate them with real users. I have brought AI into NetRace photo search, NetStory’s e-magazine tools, and the workflow of a 28–30 person technology division.',
-    stats: [['20,000+', 'Kol.gov.vn first-week visitors'], ['30,000+', 'NetRace photos across 3 races'], ['3,000+', 'Nhadat247 accounts / 30 days'], ['25', 'Products owned']],
-    current: 'Own a portfolio of 25 products end to end, including shared AI products such as NetAgent, NetStory and Crawler Big Data. Lead a 28–30 person technology division and own outcomes with real users.',
+    stats: [['20,000+', 'Kol.gov.vn first-week visitors'], ['30,000+', 'NetRace photos across 3 races'], ['3,000+', 'Nhadat247 accounts / 30 days'], ['28–30', 'People led']],
+    current: 'Own the core AI products end to end: NetRace Photo, NetStory and KOLSafety. Lead a 28–30 person technology division and own outcomes with real users.',
     skills: [
       ['AI & Vibe Design', 'Claude Code · Lovable · v0 / Bolt · AI-assisted prototyping · LLM / AI Agent · AI workflow'],
       ['Product', 'Discovery · Prioritisation · MVP · Roadmap · Go-to-market'],

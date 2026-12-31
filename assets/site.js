@@ -192,7 +192,7 @@
   })();
 
   /* ---------- Case study (trang Dự án): bộ lọc + trình xem kiểu Behance ---------- */
-  var workLinks = $$('a.work-link');   // thẻ NetSpace (div) không mở trình xem
+  var workLinks = $$('a.work-link:not([data-page])');   // thẻ NetSpace (div) không mở trình xem
   var viewer = $('#viewer');
   if ($$('.work').length) {
     var wState = { domain: 'all', plat: 'all' };
@@ -200,7 +200,7 @@
     function applyWorks() {
       var shown = [];
       $$('.works-list .work, .pcard[data-domain]').forEach(function (w) {
-        var on = (wState.domain === 'all' || w.getAttribute('data-domain') === wState.domain) &&
+        var on = !w.hasAttribute('data-off') && (wState.domain === 'all' || w.getAttribute('data-domain') === wState.domain) &&
                  (wState.plat === 'all' || (w.getAttribute('data-plat') || '').split(' ').indexOf(wState.plat) !== -1);
         w.hidden = !on; if (on) shown.push(w);
       });
@@ -228,7 +228,7 @@
       else arr.sort(function (a, b) { return a.getAttribute('data-idx') - b.getAttribute('data-idx'); });
       arr.sort(function (a, b) { return lastProjectRank(a) - lastProjectRank(b); });
       arr.forEach(function (li) { wList.appendChild(li); });
-      workLinks = $$('a.work-link');
+      workLinks = $$('a.work-link:not([data-page])');
     }
     var fD = $('#f-domain'), fP = $('#f-plat'), fS = $('#f-sort');
     if (fD) fD.addEventListener('change', function () { wState.domain = fD.value; applyWorks(); });
